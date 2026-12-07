@@ -6,6 +6,10 @@
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="3_0w1fp"]
 [ext_resource type="PackedScene" uid="uid://ojfq37qxbyui" path="res://player_fighter/dashboard.tscn" id="5_0w1fp"]
 
+[sub_resource type="Curve" id="Curve_0w1fp"]
+_data = [Vector2(0, 0.20105547), 0.0, 0.0, 0, 0, Vector2(1, 1), 2.2969162, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="Resource" id="Resource_884nk"]
 script = ExtResource("2_t80jd")
 
@@ -14,6 +18,8 @@ script = ExtResource("3_0w1fp")
 
 [node name="Cockpit" type="Node3D" unique_id=256868047]
 script = ExtResource("1_t80jd")
+throttle_increment = 2500.0
+throttle_speed = SubResource("Curve_0w1fp")
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=141057640 node_paths=PackedStringArray("look_at_target")]
 script = ExtResource("1_c64bt")
@@ -29,5 +35,5 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="CamLookTarget" type="Node3D" parent="." unique_id=862819904]
 
-[node name="Dashboard" parent="." unique_id=582782527 instance=ExtResource("5_0w1fp")]
+[node name="Dashboard" parent="CamLookTarget" unique_id=582782527 instance=ExtResource("5_0w1fp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, -2)

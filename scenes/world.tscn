@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bh23r46ykm2m7"]
 
+[ext_resource type="Script" uid="uid://cr1y3f8dmh3fv" path="res://scripts/world.gd" id="1_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://dcwrvraijtbyh" path="res://addons/kenney_prototype_textures/green/texture_01.png" id="1_nnsk1"]
 [ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://player_fighter/cockpit.tscn" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -28,6 +30,7 @@ orientation = 1
 data = PackedVector3Array(5000, 0, 5000, -5000, 0, 5000, 5000, 0, -5000, -5000, 0, 5000, -5000, 0, -5000, 5000, 0, -5000)
 
 [node name="World" type="Node3D" unique_id=115269088]
+script = ExtResource("1_4wyf3")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1866319374]
 environment = SubResource("Environment_k0juu")
@@ -46,3 +49,8 @@ shape = SubResource("ConcavePolygonShape3D_pybca")
 
 [node name="Cockpit" parent="." unique_id=256868047 instance=ExtResource("2_rwgxs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 376.1952, 0)
+mouse_sensitivity = 0.1
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=386058876]
+
+[node name="Main" parent="UI" unique_id=1378360412 instance=ExtResource("4_k0juu")]
