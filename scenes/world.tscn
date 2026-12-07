@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bh23r46ykm2m7"]
+
+[ext_resource type="Texture2D" uid="uid://dcwrvraijtbyh" path="res://addons/kenney_prototype_textures/green/texture_01.png" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://player_fighter/cockpit.tscn" id="2_rwgxs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_4wyf3"]
+sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
+
+[sub_resource type="Environment" id="Environment_k0juu"]
+background_mode = 2
+sky = SubResource("Sky_4wyf3")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mi8v4"]
+albedo_texture = ExtResource("1_nnsk1")
+uv1_scale = Vector3(100, 100, 100)
+
+[sub_resource type="QuadMesh" id="QuadMesh_lmksl"]
+material = SubResource("StandardMaterial3D_mi8v4")
+size = Vector2(10000, 10000)
+orientation = 1
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_pybca"]
+data = PackedVector3Array(5000, 0, 5000, -5000, 0, 5000, 5000, 0, -5000, -5000, 0, 5000, -5000, 0, -5000, 5000, 0, -5000)
+
+[node name="World" type="Node3D" unique_id=115269088]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1866319374]
+environment = SubResource("Environment_k0juu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1086806401]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=956256017]
+mesh = SubResource("QuadMesh_lmksl")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=326693017]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=881790430]
+shape = SubResource("ConcavePolygonShape3D_pybca")
+
+[node name="Cockpit" parent="." unique_id=256868047 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 376.1952, 0)

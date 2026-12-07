@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ojfq37qxbyui"]
+
+[node name="Dashboard" type="Node3D" unique_id=582782527]
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="." unique_id=1414990603]
+transform = Transform3D(-4.3711385e-08, 0, 3, 0, 1, 0, -0.99999994, 0, -1.3113416e-07, 1.5, 0, 0)
+polygon = PackedVector2Array(0, 0, 1, 1, 1, 1, 1, 0)
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="." unique_id=2022636017]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 3, 0.5, 0, 2)
+polygon = PackedVector2Array(0, 0, 1, 1, 1, 1, 1, 0)
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="." unique_id=1371373180]
+transform = Transform3D(-0.99999994, 0, -2.6226832e-07, 0, 1, 0, 8.742277e-08, 0, -3, -0.5, 0, -1)
+polygon = PackedVector2Array(0, 0, 1, 1, 1, 1, 1, 0)
