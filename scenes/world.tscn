@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -42,6 +43,11 @@ data = PackedVector3Array(5000, 0, 5000, -5000, 0, 5000, 5000, 0, -5000, -5000, 
 albedo_texture = ExtResource("2_k0juu")
 uv1_scale = Vector3(100, 100, 100)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w7kh3"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
 [node name="World" type="Node3D" unique_id=115269088]
 script = ExtResource("1_4wyf3")
 
@@ -53,7 +59,7 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=725853886 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 376.1952, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
 script = ExtResource("2_4mrxx")
 follow_mode = 2
 follow_target = NodePath("../Cockpit")
@@ -68,29 +74,61 @@ align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Camera3D" type="Camera3D" parent="PhantomCamera3D" unique_id=938123978]
+far = 15000.0
 
-[node name="Ground" type="MeshInstance3D" parent="." unique_id=956256017]
+[node name="Terrain" type="Node" parent="." unique_id=232508606]
+
+[node name="Ground" type="MeshInstance3D" parent="Terrain" unique_id=956256017]
 mesh = SubResource("QuadMesh_lmksl")
 surface_material_override/0 = SubResource("StandardMaterial3D_qfnet")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=326693017]
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain/Ground" unique_id=326693017]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=881790430]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Ground/StaticBody3D" unique_id=881790430]
 shape = SubResource("ConcavePolygonShape3D_pybca")
 
-[node name="Ground2" type="MeshInstance3D" parent="." unique_id=1120338798]
+[node name="Ground2" type="MeshInstance3D" parent="Terrain" unique_id=1120338798]
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
 mesh = SubResource("QuadMesh_lmksl")
 surface_material_override/0 = SubResource("StandardMaterial3D_71j4m")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Ground2" unique_id=1089057167]
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain/Ground2" unique_id=1089057167]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground2/StaticBody3D" unique_id=1832739307]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Ground2/StaticBody3D" unique_id=1832739307]
 shape = SubResource("ConcavePolygonShape3D_pybca")
 
+[node name="CSGBox3D" type="CSGBox3D" parent="Terrain" unique_id=896718782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 560, 1000, 0)
+size = Vector3(500, 2000, 500)
+material = SubResource("StandardMaterial3D_w7kh3")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Terrain" unique_id=973792404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4103, 1000, -3902)
+size = Vector3(500, 2000, 500)
+material = SubResource("StandardMaterial3D_w7kh3")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Terrain" unique_id=980244523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3584, 500, 2449)
+size = Vector3(500, 1000, 500)
+material = SubResource("StandardMaterial3D_w7kh3")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Terrain" unique_id=601848667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 500, 1125)
+size = Vector3(500, 1000, 500)
+material = SubResource("StandardMaterial3D_w7kh3")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Terrain" unique_id=2020364711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 750, 2819)
+size = Vector3(500, 1500, 500)
+material = SubResource("StandardMaterial3D_w7kh3")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Terrain" unique_id=1519891159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2520, 375, -2908)
+size = Vector3(500, 750, 500)
+material = SubResource("StandardMaterial3D_w7kh3")
+
 [node name="Cockpit" parent="." unique_id=256868047 instance=ExtResource("2_rwgxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 376.1952, 0)
-mouse_sensitivity = 0.1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=386058876]
 

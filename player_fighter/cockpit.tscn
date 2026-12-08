@@ -4,16 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://ojfq37qxbyui" path="res://player_fighter/dashboard.tscn" id="5_0w1fp"]
 
 [sub_resource type="Curve" id="Curve_0w1fp"]
-_data = [Vector2(0, 0.20105547), 0.0, 0.0, 0, 0, Vector2(1, 1), 2.2969162, 0.0, 0, 0]
-point_count = 2
+_data = [Vector2(0, 0.3), 0.0, 1.723146, 0, 0, Vector2(0.45, 0.15), -3.4017117, 0.0, 0, 0, Vector2(0.55, 0.15), 0.0, 4.025377, 0, 0, Vector2(1, 0.75162053), 0.05116102, 0.0, 0, 0]
+point_count = 4
 
 [node name="Cockpit" type="Node3D" unique_id=256868047]
 script = ExtResource("1_t80jd")
+max_throttle = 2500.0
 throttle_increment = 2500.0
 throttle_speed = SubResource("Curve_0w1fp")
-roll_speed = 1.5
-yaw_speed = 1.5
-mouse_sensitivity = 100.0
+roll_speed = 1.75
+yaw_speed = 0.65
+pitch_speed = 50.0
+pitch_decay_speed = 1.05
 
 [node name="Dashboard" parent="." unique_id=582782527 instance=ExtResource("5_0w1fp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, -2)
