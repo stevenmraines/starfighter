@@ -6,13 +6,14 @@ class_name LaserBolt
 @onready var ttl_timer := $TTLTimer
 
 var target : Node3D
+var target_position : Vector3
 var fired := false
 
 
 func fire(t : Node3D) -> void:
 	target = t
-	#global_transform.basis = Basis.looking_at(target.position).orthonormalized()
-	look_at(target.global_position)
+	target_position = target.global_position
+	look_at(target_position)
 	fired = true
 	ttl_timer.start()
 	visible = true
@@ -22,8 +23,7 @@ func _physics_process(delta: float) -> void:
 	if ! fired:
 		return
 	
-	if (target.global_position - global_position).length() <= 3.0:
-		print("pos reached")
+	if (target_position - global_position).length() <= 3.0:
 		queue_free()
 		return
 	
@@ -32,5 +32,4 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_ttl_timer_timeout() -> void:
-	print("ttl expired")
 	queue_free()

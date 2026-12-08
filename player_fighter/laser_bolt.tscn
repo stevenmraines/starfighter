@@ -3,14 +3,14 @@
 [ext_resource type="Script" uid="uid://b6jyby71r10qn" path="res://player_fighter/laser_bolt.gd" id="1_nffx5"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_o41lq"]
-radius = 0.05
-height = 1.0
+radius = 0.075
+height = 6.0
 radial_segments = 12
 rings = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nffx5"]
 transparency = 1
-albedo_color = Color(0.29411766, 1, 0, 0.6784314)
+albedo_color = Color(0.29411766, 1, 0, 1)
 emission_enabled = true
 emission = Color(0.29411766, 1, 0, 1)
 emission_energy_multiplier = 2.5
@@ -20,7 +20,7 @@ data = PackedVector3Array(0, 0.5, 0, 0, 0.5, 0, 0, 0.4933, -0.024999999, 0, 0.5,
 
 [node name="LaserBolt" type="Node3D" unique_id=7703289]
 script = ExtResource("1_nffx5")
-speed = 50.0
+speed = 400.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=241591244]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

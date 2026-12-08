@@ -47,11 +47,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LaserCrossPoint" unique_id=2036370402]
+visible = false
 mesh = SubResource("SphereMesh_c64bt")
 surface_material_override/0 = SubResource("StandardMaterial3D_t80jd")
 
 [node name="LaserFireRateTimer" type="Timer" parent="." unique_id=1348840398]
-wait_time = 0.25
+wait_time = 0.15
 one_shot = true
 
 [node name="LaserOverheatTimer" type="Timer" parent="." unique_id=1869845267]

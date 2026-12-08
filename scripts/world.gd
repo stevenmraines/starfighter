@@ -22,9 +22,9 @@ func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
 	ui.set_throttle(percentage_of_max_throttle)
 
 
-func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Vector3, target: Node3D) -> void:
+func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, target: Node3D) -> void:
 	laser_bolts_container.add_child(laser_bolt)
-	laser_bolt.global_position = origin
+	laser_bolt.global_position = origin.global_position
 	laser_bolt.fire(target)
 
 

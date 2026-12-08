@@ -2,7 +2,7 @@ extends Node3D
 
 signal throttle_changed(percentage_of_max_throttle : float)
 signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
-signal laser_fired(laser_bolt : LaserBolt, origin : Vector3, target : Node3D)
+signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target : Node3D)
 
 @export_category("Movement")
 @export var max_throttle := 1000.0
@@ -64,6 +64,13 @@ func _input(event : InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("Close Game"):
 		get_tree().quit()
+	
+	if event.is_action_released("Boost Laser Cooldown") \
+			and laser_heat > 0 \
+			and laser_overheat_timer.time_left == 0:
+		laser_heat = max(0, laser_heat - laser_cooldown_rate)
+		laser_overheat_changed.emit(laser_heat)
+		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:
@@ -176,8 +183,7 @@ func _fire_laser() -> void:
 	if current_laser_index >= laser_indices.size():
 		current_laser_index = 0
 	
-	var laser_origin = laser_indices[current_laser_index].global_position
-	laser_fired.emit(laser_bolt, laser_origin, laser_cross_point)
+	laser_fired.emit(laser_bolt, laser_indices[current_laser_index], laser_cross_point)
 	
 	laser_heat = min(100, laser_heat + laser_overheat_amount)
 	laser_overheat_changed.emit(laser_heat)
