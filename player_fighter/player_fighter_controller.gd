@@ -5,12 +5,14 @@ signal throttle_changed(percentage_of_max_throttle : float)
 @export var max_throttle := 1000.0
 @export var throttle_increment := 10.0
 @export var throttle_speed : Curve
-
 @export var roll_speed := 100.0
+@export var roll_increment := 15.0
 @export var yaw_speed := 3.0
-
 @export var pitch_speed := 20.0
 @export var pitch_decay_speed := 100.0
+@export var ascend_descend_speed := 500.0
+# TODO Implement this
+#@export var ascend_descend_decay_speed := 100.0
 @export var invert_x := true
 @export var invert_y := true
 
@@ -58,37 +60,40 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	var roll_direction = -1 if Input.is_action_pressed("Roll Port") else 0 \
 		+ 1 if Input.is_action_pressed("Roll Starboard") else 0
+	var roll_axis = -global_basis.z.normalized()
+	var roll_rotation = delta * roll_speed * roll_direction
 	
 	if roll_direction != 0:
-		global_transform.basis = global_basis.rotated( \
-			-global_basis.z, \
-			delta * roll_speed * roll_direction \
-		)
-	
-	# TODO Make roll angle gradually settle relative to some roll_increment when input stops
+		global_transform.basis = global_basis.rotated(roll_axis, roll_rotation)
+	else:
+		pass
+		# TODO Make roll angle gradually settle relative to some roll_increment when input stops
+		#print(global_basis.y)
 	
 	############################################################################
 	# HANDLE PITCH AND YAW
 	############################################################################
-	if ! invert_x:
-		mouse_movement.x = -mouse_movement.x
-	
-	if ! invert_y:
-		mouse_movement.y = -mouse_movement.y
-	
 	var pitch_axis = basis.x.normalized()
-	var pitch_direction = mouse_movement.y
+	var pitch_direction = -1 * mouse_movement.y if ! invert_y else mouse_movement.y
 	var pitch_rotation = delta * pitch_direction * (1 / pitch_speed)
 	global_transform.basis = global_basis.rotated(pitch_axis, pitch_rotation)
 	
 	var yaw_axis = basis.y.normalized()
-	var yaw_direction = 1 if Input.is_action_pressed("Yaw Port") else 0 \
-		+ -1 if Input.is_action_pressed("Yaw Starboard") else 0
+	var yaw_direction = Input.get_axis("Yaw Port", "Yaw Starboard")
+	if ! invert_x:
+		yaw_direction = yaw_direction * -1
 	var yaw_rotation = delta * yaw_speed * yaw_direction
 	global_transform.basis = global_basis.rotated(yaw_axis, yaw_rotation)
 	
 	# Make pitch speed gradually return to 0 when input stops
-	mouse_movement *= 1 / pitch_decay_speed
+	mouse_movement.y *= 1 / pitch_decay_speed
+	
+	############################################################################
+	# HANDLE VERTICAL ASCEND/DESCEND
+	############################################################################
+	# FIXME Use get_axis with roll code
+	var vertical_direction = Input.get_axis("Descend", "Ascend")
+	global_position += global_basis.y * delta * ascend_descend_speed * vertical_direction
 	
 	############################################################################
 	# HANDLE FORWARD MOVEMENT
