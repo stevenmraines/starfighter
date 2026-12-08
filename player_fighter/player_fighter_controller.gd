@@ -8,7 +8,8 @@ signal throttle_changed(percentage_of_max_throttle : float)
 @export var roll_speed := 100.0
 @export var roll_increment := 15.0
 @export var yaw_speed := 3.0
-@export var pitch_speed := 20.0
+@export var mouse_pitch_speed := 50.0
+@export var joypad_pitch_speed := 250.0
 @export var pitch_decay_speed := 100.0
 @export var ascend_descend_speed := 500.0
 # TODO Implement this
@@ -17,6 +18,7 @@ signal throttle_changed(percentage_of_max_throttle : float)
 @export var invert_y := true
 
 var mouse_movement := Vector2.ZERO
+var joypad_movement := Vector2.ZERO
 var throttle := 0.0
 
 
@@ -75,6 +77,11 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	var pitch_axis = basis.x.normalized()
 	var pitch_direction = -1 * mouse_movement.y if ! invert_y else mouse_movement.y
+	var pitch_speed = mouse_pitch_speed
+	var joypad_pitch_axis = Input.get_axis("Pitch Down", "Pitch Up")
+	if joypad_pitch_axis != 0:
+		pitch_direction = -1 * joypad_pitch_axis if invert_y else joypad_pitch_axis
+		pitch_speed = joypad_pitch_speed
 	var pitch_rotation = delta * pitch_direction * (1 / pitch_speed)
 	global_transform.basis = global_basis.rotated(pitch_axis, pitch_rotation)
 	

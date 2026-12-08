@@ -14,7 +14,7 @@ throttle_increment = 2500.0
 throttle_speed = SubResource("Curve_0w1fp")
 roll_speed = 1.75
 yaw_speed = 0.65
-pitch_speed = 50.0
+joypad_pitch_speed = 0.5
 pitch_decay_speed = 1.05
 invert_x = false
 
