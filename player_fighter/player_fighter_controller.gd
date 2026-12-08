@@ -1,7 +1,10 @@
 extends Node3D
 
 signal throttle_changed(percentage_of_max_throttle : float)
+signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
+signal laser_fired(laser_bolt : LaserBolt, origin : Vector3, target : Node3D)
 
+@export_category("Movement")
 @export var max_throttle := 1000.0
 @export var throttle_increment := 10.0
 @export var throttle_speed : Curve
@@ -17,13 +20,40 @@ signal throttle_changed(percentage_of_max_throttle : float)
 @export var invert_x := true
 @export var invert_y := true
 
+@export_category("Weapons")
+@export var laser_bolt_scene : PackedScene
+@export var laser_fire_rate := 0.5
+@export var laser_overheat_amount := 4.0
+@export var laser_cooldown_rate := 2.0
+
+@onready var laser_tl := $LaserTL
+@onready var laser_tr := $LaserTR
+@onready var laser_bl := $LaserBL
+@onready var laser_br := $LaserBR
+@onready var laser_cross_point := $LaserCrossPoint
+@onready var laser_fire_rate_timer := $LaserFireRateTimer
+@onready var laser_overheat_timer := $LaserOverheatTimer
+
+# Movement
 var mouse_movement := Vector2.ZERO
 var joypad_movement := Vector2.ZERO
 var throttle := 0.0
 
+# Weapons
+var laser_bolts := []
+var current_laser_index := 0
+var laser_indices := {}
+var laser_heat := 0.0
+
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	laser_indices = {
+		0: laser_tl,
+		1: laser_tr,
+		2: laser_bl,
+		3: laser_br,
+	}
+	_spawn_in_laser_bolts()
 
 
 func _input(event : InputEvent) -> void:
@@ -37,6 +67,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	############################################################################
+	# HANDLE LASER COOLDOWN
+	############################################################################
+	if laser_overheat_timer.time_left == 0 and laser_heat > 0:
+		laser_heat = max(0, laser_heat - delta * laser_cooldown_rate)
+		laser_overheat_changed.emit(laser_heat)
+	
+	############################################################################
+	# HANDLE LASER FIRE
+	############################################################################
+	if Input.is_action_pressed("Fire Primary Weapon") and _can_fire_laser():
+		_fire_laser()
+	
 	############################################################################
 	# THROTTLE UP/DOWN
 	############################################################################
@@ -60,8 +103,7 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	# HANDLE ROLL
 	############################################################################
-	var roll_direction = -1 if Input.is_action_pressed("Roll Port") else 0 \
-		+ 1 if Input.is_action_pressed("Roll Starboard") else 0
+	var roll_direction = Input.get_axis("Roll Port", "Roll Starboard")
 	var roll_axis = -global_basis.z.normalized()
 	var roll_rotation = delta * roll_speed * roll_direction
 	
@@ -98,7 +140,6 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	# HANDLE VERTICAL ASCEND/DESCEND
 	############################################################################
-	# FIXME Use get_axis with roll code
 	var vertical_direction = Input.get_axis("Descend", "Ascend")
 	global_position += global_basis.y * delta * ascend_descend_speed * vertical_direction
 	
@@ -108,3 +149,41 @@ func _physics_process(delta: float) -> void:
 	global_position += -global_basis.z * throttle * delta
 	
 	global_transform.basis = global_basis.orthonormalized()
+
+
+func _spawn_in_laser_bolts() -> void:
+	for i in range(4):
+		var laser_bolt = laser_bolt_scene.instantiate()
+		laser_bolts.append(laser_bolt)
+		laser_bolt.visible = false
+
+
+func _can_fire_laser() -> bool:
+	return laser_fire_rate_timer.time_left == 0 \
+		and laser_overheat_timer.time_left == 0
+
+
+# FIXME This doesn't seem to work while throttle is above 0 for some reason
+func _fire_laser() -> void:
+	laser_fire_rate_timer.start()
+	
+	if laser_bolts.size() == 0:
+		_spawn_in_laser_bolts()
+	
+	var laser_bolt = laser_bolts.pop_back() as LaserBolt
+	current_laser_index += 1
+	
+	if current_laser_index >= laser_indices.size():
+		current_laser_index = 0
+	
+	var laser_origin = laser_indices[current_laser_index].global_position
+	laser_fired.emit(laser_bolt, laser_origin, laser_cross_point)
+	
+	laser_heat = min(100, laser_heat + laser_overheat_amount)
+	laser_overheat_changed.emit(laser_heat)
+	
+	if laser_heat >= 100:
+		laser_overheat_timer.start()
+	
+	if laser_bolts.size() == 0:
+		_spawn_in_laser_bolts()

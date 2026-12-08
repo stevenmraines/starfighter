@@ -1,10 +1,31 @@
 [gd_scene format=3 uid="uid://ojfq37qxbyui"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lxk8a"]
+transparency = 1
+albedo_color = Color(0.5137255, 0.78431374, 1, 0.22745098)
+
 [node name="Dashboard" type="Node3D" unique_id=582782527]
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="." unique_id=1414990603]
 transform = Transform3D(-4.3711385e-08, 0, 3, 0, 1, 0, -0.99999994, 0, -1.3113416e-07, 1.5, 0, 0)
 polygon = PackedVector2Array(0, 0, 1, 1, 1, 1, 1, 0)
+
+[node name="FrontWindow" type="CSGPolygon3D" parent="." unique_id=506790713]
+transform = Transform3D(4.3711385e-08, 8.742278e-08, -3, 3.8213705e-15, -1, -2.6226832e-07, -0.99999994, 0, -1.3113416e-07, -1.5, 2, 0)
+polygon = PackedVector2Array(-1, -1, 1, 1, 1, 1, 1, 0)
+material = SubResource("StandardMaterial3D_lxk8a")
+
+[node name="LeftWindow" type="CSGPolygon3D" parent="." unique_id=776518760]
+transform = Transform3D(4.3711385e-08, 8.7422784e-08, -3, 3.821371e-15, -1, -2.6226834e-07, -0.99999994, 8.4703295e-22, -1.3113416e-07, -1.4251962, 2, 0)
+polygon = PackedVector2Array(-1, -1, -1, 1, 1, 1)
+depth = 0.01
+material = SubResource("StandardMaterial3D_lxk8a")
+
+[node name="RightWindow" type="CSGPolygon3D" parent="." unique_id=1825025999]
+transform = Transform3D(4.3711385e-08, 8.7422784e-08, -3, 3.821371e-15, -1, -2.6226834e-07, -0.99999994, 8.4703295e-22, -1.3113416e-07, 1.4247813, 2, 0)
+polygon = PackedVector2Array(-1, -1, -1, 1, 1, 1)
+depth = 0.01
+material = SubResource("StandardMaterial3D_lxk8a")
 
 [node name="CSGPolygon3D2" type="CSGPolygon3D" parent="." unique_id=2022636017]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 3, 0.5, 0, 2)

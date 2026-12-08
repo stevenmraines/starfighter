@@ -5,6 +5,9 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u7n8c"]
 bg_color = Color(0.20174119, 0.6241303, 0.9999978, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5cxw"]
+bg_color = Color(1, 0.2, 0, 1)
+
 [node name="Control" type="Control" unique_id=1378360412]
 layout_mode = 3
 anchors_preset = 15
@@ -12,22 +15,42 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_u7n8c")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=788280621]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1503309612]
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = 12
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -27.0
-offset_right = 346.0
+grow_horizontal = 2
 grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=788280621]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/margin_left = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="ThrottleProgressBar" type="ProgressBar" parent="MarginContainer" unique_id=1964813675]
+[node name="ThrottleProgressBar" type="ProgressBar" parent="HBoxContainer/MarginContainer" unique_id=1964813675]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_styles/fill = SubResource("StyleBoxFlat_u7n8c")
+
+[node name="MarginContainer3" type="MarginContainer" parent="HBoxContainer" unique_id=2060455944]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=811601236]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="LaserOverheatProgressBar" type="ProgressBar" parent="HBoxContainer/MarginContainer2" unique_id=2052959829]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_f5cxw")

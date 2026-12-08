@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://dbx3kkvpant0w"]
 
 [ext_resource type="Script" uid="uid://dwlur86t1hqlf" path="res://player_fighter/player_fighter_controller.gd" id="1_t80jd"]
+[ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://player_fighter/laser_bolt.tscn" id="2_c64bt"]
 [ext_resource type="PackedScene" uid="uid://ojfq37qxbyui" path="res://player_fighter/dashboard.tscn" id="5_0w1fp"]
 
 [sub_resource type="Curve" id="Curve_0w1fp"]
-_data = [Vector2(0, 0.3), 0.0, 1.723146, 0, 0, Vector2(0.45, 0.15), -3.4017117, 0.0, 0, 0, Vector2(0.55, 0.15), 0.0, 4.025377, 0, 0, Vector2(1, 0.75162053), 0.05116102, 0.0, 0, 0]
+_data = [Vector2(0, 0.3), 0.0, 1.723146, 0, 0, Vector2(0.475, 0.15), -3.4017117, 0.0, 0, 0, Vector2(0.525, 0.15), 0.0, 4.025377, 0, 0, Vector2(1, 0.75162053), 0.05116102, 0.0, 0, 0]
 point_count = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_c64bt"]
+radius = 1.5
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t80jd"]
+albedo_color = Color(1, 0, 0, 1)
 
 [node name="Cockpit" type="Node3D" unique_id=256868047]
 script = ExtResource("1_t80jd")
@@ -17,6 +25,35 @@ yaw_speed = 0.65
 joypad_pitch_speed = 0.5
 pitch_decay_speed = 1.05
 invert_x = false
+laser_bolt_scene = ExtResource("2_c64bt")
+laser_cooldown_rate = 4.0
 
 [node name="Dashboard" parent="." unique_id=582782527 instance=ExtResource("5_0w1fp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, -2)
+
+[node name="LaserTL" type="Node3D" parent="." unique_id=660347305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 0)
+
+[node name="LaserTR" type="Node3D" parent="." unique_id=1252425772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
+
+[node name="LaserBL" type="Node3D" parent="." unique_id=2025201883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -1, 0)
+
+[node name="LaserBR" type="Node3D" parent="." unique_id=805971046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, 0)
+
+[node name="LaserCrossPoint" type="Node3D" parent="." unique_id=850534041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LaserCrossPoint" unique_id=2036370402]
+mesh = SubResource("SphereMesh_c64bt")
+surface_material_override/0 = SubResource("StandardMaterial3D_t80jd")
+
+[node name="LaserFireRateTimer" type="Timer" parent="." unique_id=1348840398]
+wait_time = 0.25
+one_shot = true
+
+[node name="LaserOverheatTimer" type="Timer" parent="." unique_id=1869845267]
+wait_time = 5.0
+one_shot = true
