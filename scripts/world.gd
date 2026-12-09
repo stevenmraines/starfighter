@@ -51,6 +51,8 @@ func _on_laser_bolt_hit(_collider : Object, collision_point : Vector3, collision
 
 
 func _on_cockpit_target_ahead_selected(target : Node3D):
+	if current_target:
+		_on_cockpit_target_cleared()
 	current_target = target
 	var target_shader_material = ShaderMaterial.new()
 	target_shader_material.shader = target_shader

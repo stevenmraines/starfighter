@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://bfq216xddmkoc"]
 
 [ext_resource type="Script" uid="uid://cowc5tjdfq5kv" path="res://scripts/ui.gd" id="1_u7n8c"]
+[ext_resource type="Shader" uid="uid://dufxj6rpkl18g" path="res://shaders/ui_white.gdshader" id="2_aac20"]
+[ext_resource type="Texture2D" uid="uid://0k213xa6uqdp" path="res://icons/17.png" id="3_g5kmx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u7n8c"]
 bg_color = Color(0.20174119, 0.6241303, 0.9999978, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5cxw"]
 bg_color = Color(1, 0.2, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0dwhk"]
+shader = ExtResource("2_aac20")
 
 [node name="Control" type="Control" unique_id=1378360412]
 layout_mode = 3
@@ -54,3 +59,19 @@ theme_override_constants/margin_bottom = 25
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_f5cxw")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=714515265]
+material = SubResource("ShaderMaterial_0dwhk")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_g5kmx")

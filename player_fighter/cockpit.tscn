@@ -28,6 +28,9 @@ height = 3.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t80jd"]
 albedo_color = Color(1, 0, 0, 1)
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ii7n3"]
+points = PackedVector3Array(0, 0, 0, -500, -500, -3005, 500, -500, -3005, -500, 500, -3005, 500, 500, -3005)
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qsh1d"]
 streams_count = 1
 stream_0/stream = ExtResource("6_mebpt")
@@ -76,12 +79,11 @@ visible = false
 mesh = SubResource("SphereMesh_c64bt")
 surface_material_override/0 = SubResource("StandardMaterial3D_t80jd")
 
-[node name="TargetSelectRaycast" type="RayCast3D" parent="." unique_id=945124525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14054036, -5)
-target_position = Vector3(0, 0, -3000)
+[node name="TargetSelectShapecast" type="ShapeCast3D" parent="." unique_id=224361986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+shape = SubResource("ConvexPolygonShape3D_ii7n3")
+target_position = Vector3(0, 0, 0)
 collision_mask = 3
-hit_from_inside = true
-collide_with_areas = true
 
 [node name="SFXPlayers" type="Node" parent="." unique_id=1397907345]
 

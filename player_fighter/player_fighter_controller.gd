@@ -35,7 +35,7 @@ signal target_cleared
 @onready var laser_bl := $LaserBL
 @onready var laser_br := $LaserBR
 @onready var laser_cross_point := $LaserCrossPoint
-@onready var target_select_raycast := $TargetSelectRaycast
+@onready var target_select_raycast := $TargetSelectShapecast
 @onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
 @onready var laser_overheat_timer := $Timers/LaserOverheatTimer
 @onready var throttle_up_sfx_timer := $Timers/ThrottleUpSFXTimer
@@ -216,8 +216,23 @@ func _physics_process(delta: float) -> void:
 	# HANDLE TARGETING
 	############################################################################
 	if Input.is_action_just_released("Target Ahead"):
+		target_select_raycast.force_shapecast_update()
 		if target_select_raycast.is_colliding():
-			target_ahead_selected.emit(target_select_raycast.get_collider())
+			# TODO This is decent, but I should look into that InfallibleCode video about object targeting
+			var closest_collider
+			for i in range(target_select_raycast.get_collision_count()):
+				var collider = target_select_raycast.get_collider(i)
+				if ! closest_collider:
+					closest_collider = collider
+					continue
+				var collider_position = collider.global_position
+				var collider_distance \
+					= (collider_position - global_position).length()
+				var closest_collider_distance \
+					= (closest_collider.global_position - global_position).length()
+				if closest_collider_distance > collider_distance:
+					closest_collider = collider
+			target_ahead_selected.emit(closest_collider)
 
 
 func _spawn_in_laser_bolts() -> void:
