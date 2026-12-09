@@ -12,7 +12,8 @@ signal target_cleared
 @export var throttle_increment := 10.0
 @export var throttle_speed : Curve
 @export var roll_speed := 100.0
-@export var roll_increment := 15.0
+@export var roll_snap_increment := 15.0
+@export var roll_snap_duration := 0.2
 @export var yaw_speed := 3.0
 @export var mouse_pitch_speed := 50.0
 @export var joypad_pitch_speed := 250.0
@@ -36,10 +37,15 @@ signal target_cleared
 @onready var laser_br := $LaserBR
 @onready var laser_cross_point := $LaserCrossPoint
 @onready var target_select_raycast := $TargetSelectShapecast
+
+# Timers
 @onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
 @onready var laser_overheat_timer := $Timers/LaserOverheatTimer
 @onready var throttle_up_sfx_timer := $Timers/ThrottleUpSFXTimer
 @onready var throttle_down_sfx_timer := $Timers/ThrottleDownSFXTimer
+@onready var roll_snap_timer := $Timers/RollSnapTimer
+
+# Audio
 @onready var laser_bolt_sfx_player := $SFXPlayers/LaserBoltSFXPlayer
 @onready var throttle_up_sfx_player := $SFXPlayers/ThrottleUpSFXPlayer
 @onready var throttle_down_sfx_player := $SFXPlayers/ThrottleDownSFXPlayer
@@ -55,6 +61,8 @@ var joypad_movement := Vector2.ZERO
 var throttle := 0.0
 var initial_pitch := 0.0
 var initial_roll := 0.0
+var previous_roll_direction := 0.0
+var roll_tween : Tween
 
 # Weapons
 var laser_bolts := []
@@ -91,6 +99,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_released("Level Out"):
 		var tween = get_tree().create_tween()
+		tween.set_parallel()
 		tween.tween_property(self, "rotation:x", initial_pitch, level_out_duration)
 		tween.tween_property(self, "rotation:z", initial_roll, level_out_duration)
 		get_viewport().set_input_as_handled()
@@ -160,11 +169,30 @@ func _physics_process(delta: float) -> void:
 	var roll_rotation = delta * roll_speed * roll_direction
 	
 	if roll_direction != 0:
+		# We're still rolling
+		if roll_snap_timer.time_left > 0:
+			roll_snap_timer.stop()
+			if roll_tween and roll_tween.is_running():
+				roll_tween.kill()
 		global_transform.basis = global_basis.rotated(roll_axis, roll_rotation)
-	else:
-		pass
-		# TODO Make roll angle gradually settle relative to some roll_increment when input stops
-		#print(global_basis.y)
+		previous_roll_direction = roll_direction
+	elif previous_roll_direction != 0 and roll_snap_timer.time_left == 0:
+		# We've finished rolling, time to snap
+		var up_diff = rad_to_deg(acos(global_basis.y.dot(Vector3.UP)))
+		var mod = fmod(up_diff, roll_snap_increment)
+		if mod != 0:
+			var right_diff = rad_to_deg(acos(global_basis.x.dot(Vector3.UP)))
+			var to_left = right_diff < 90.0
+			var num_of_roll_snap_increments = roundi(up_diff / roll_snap_increment)
+			var roll_angle = roll_snap_increment * num_of_roll_snap_increments
+			roll_angle *= 1 if to_left else -1
+			roll_tween = get_tree().create_tween()
+			roll_tween.tween_property(self, "rotation:z", deg_to_rad(roll_angle), roll_snap_duration) \
+				# TODO This would look good on pitch and yaw as well maybe
+				.set_trans(Tween.TRANS_SPRING) \
+				.set_ease(Tween.EASE_OUT)
+			roll_snap_timer.start(roll_snap_duration)
+			previous_roll_direction = 0
 	
 	############################################################################
 	# HANDLE PITCH AND YAW

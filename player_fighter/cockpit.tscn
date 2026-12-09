@@ -43,10 +43,11 @@ max_throttle = 2000.0
 throttle_increment = 2500.0
 throttle_speed = SubResource("Curve_0w1fp")
 roll_speed = 1.75
+roll_snap_duration = 0.3
 yaw_speed = 0.65
 joypad_pitch_speed = 0.5
 pitch_decay_speed = 1.05
-level_out_duration = 0.6
+level_out_duration = 1.2
 invert_x = false
 laser_bolt_scene = ExtResource("2_c64bt")
 laser_overheat_amount = 2.0
@@ -137,6 +138,9 @@ one_shot = true
 
 [node name="ThrottleDownSFXTimer" type="Timer" parent="Timers" unique_id=113690712]
 wait_time = 2.0
+one_shot = true
+
+[node name="RollSnapTimer" type="Timer" parent="Timers" unique_id=361448501]
 one_shot = true
 
 [connection signal="timeout" from="Timers/LaserOverheatTimer" to="." method="_on_laser_overheat_timer_timeout"]
