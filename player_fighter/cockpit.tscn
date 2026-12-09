@@ -84,7 +84,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_t80jd")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 shape = SubResource("ConvexPolygonShape3D_ii7n3")
 target_position = Vector3(0, 0, 0)
-collision_mask = 3
+collision_mask = 8
+collide_with_areas = true
 
 [node name="SFXPlayers" type="Node" parent="." unique_id=1397907345]
 

@@ -98,6 +98,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	
 	if event.is_action_released("Level Out"):
+		# FIXME Kill this tween if we touch the controls, like we're doing with the roll tween
 		var tween = get_tree().create_tween()
 		tween.set_parallel()
 		tween.tween_property(self, "rotation:x", initial_pitch, level_out_duration)
@@ -181,10 +182,12 @@ func _physics_process(delta: float) -> void:
 		var up_diff = rad_to_deg(acos(global_basis.y.dot(Vector3.UP)))
 		var mod = fmod(up_diff, roll_snap_increment)
 		if mod != 0:
+			# FIXME This is still a bit buggy sometimes, maybe because to_left isn't taking roll_direction into account?
 			var right_diff = rad_to_deg(acos(global_basis.x.dot(Vector3.UP)))
 			var to_left = right_diff < 90.0
 			var num_of_roll_snap_increments = roundi(up_diff / roll_snap_increment)
 			var roll_angle = roll_snap_increment * num_of_roll_snap_increments
+			#print("up_diff: %f, to_left: %s, num_snap_inc: %d, angle: %f" % [up_diff, "true" if to_left else "false", num_of_roll_snap_increments, roll_angle])
 			roll_angle *= 1 if to_left else -1
 			roll_tween = get_tree().create_tween()
 			roll_tween.tween_property(self, "rotation:z", deg_to_rad(roll_angle), roll_snap_duration) \

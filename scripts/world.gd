@@ -64,5 +64,6 @@ func _on_cockpit_target_ahead_selected(target : Node3D):
 
 
 func _on_cockpit_target_cleared():
-	current_target.material.next_pass = null
+	if current_target:
+		current_target.material.next_pass = null
 	current_target = null
