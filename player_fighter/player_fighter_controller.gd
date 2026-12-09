@@ -148,19 +148,19 @@ func _physics_process(delta: float) -> void:
 	
 	throttle = new_throttle
 	
-	if throttling_up and (throttle / max_throttle) * 100 >= 55 and throttle_up_sfx_timer.time_left == 0:
+	if throttling_up and throttle < max_throttle and (throttle / max_throttle) * 100 >= 50 and throttle_up_sfx_timer.time_left == 0:
 		throttle_up_sfx_player.play()
 		throttle_up_sfx_timer.start()
+	
+	if throttling_down and throttle > 0 and (throttle / max_throttle) * 100 < 50 and throttle_down_sfx_timer.time_left == 0:
+		throttle_down_sfx_player.play()
+		throttle_down_sfx_timer.start()
 	
 	if throttling_up and (throttle / max_throttle) * 100 >= 90 and ! boost_sfx_player.playing:
 		boost_sfx_player.play()
 	
 	if throttling_down and (throttle / max_throttle) * 100 < 90 and boost_sfx_player.playing:
-		boost_sfx_player.stop()
-	
-	if throttling_down and (throttle / max_throttle) * 100 < 45 and throttle_down_sfx_timer.time_left == 0:
-		throttle_down_sfx_player.play()
-		throttle_down_sfx_timer.start()
+		_fade_out(boost_sfx_player, Tween.TRANS_LINEAR, Tween.EASE_OUT, 1.5)
 	
 	############################################################################
 	# HANDLE ROLL
@@ -305,3 +305,14 @@ func _fire_laser() -> void:
 
 func _on_laser_overheat_timer_timeout():
 	laser_cooldown_begin_sfx_player.play()
+
+
+# TODO Move this to a helper class somewhere
+func _fade_out(stream_player : AudioStreamPlayer, trans := Tween.TRANS_LINEAR, ease := Tween.EASE_IN, duration := 0.5):
+	var tween = get_tree().create_tween() \
+		.tween_property(stream_player, "volume_db", -80, duration) \
+		.set_ease(ease) \
+		.set_trans(trans)
+
+func _on_TweenOut_tween_completed(object, key):
+	object.stop()

@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://player_fighter/laser_bolt.tscn" id="2_c64bt"]
 [ext_resource type="AudioStream" uid="uid://o2o87m5x4fge" path="res://sound_effects/sci-fi_spaceship_background_room_tone_hum_loop_03.wav" id="4_t80jd"]
 [ext_resource type="PackedScene" uid="uid://ojfq37qxbyui" path="res://player_fighter/dashboard.tscn" id="5_0w1fp"]
-[ext_resource type="AudioStream" uid="uid://bak45ltoptdep" path="res://sound_effects/sci-fi_power_up_object_01.wav" id="6_884nk"]
 [ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://sound_effects/sci-fi_weapon_laser_small_03.wav" id="6_mebpt"]
-[ext_resource type="AudioStream" uid="uid://bh73f8lndsv66" path="res://sound_effects/sci-fi_power_down_object_01.wav" id="7_mebpt"]
+[ext_resource type="AudioStream" uid="uid://dk62nu7lx0cue" path="res://sound_effects/TECH CHARGER Power Up 03.wav" id="7_mjrw6"]
 [ext_resource type="AudioStream" uid="uid://coupup1qkxd5k" path="res://sound_effects/alarm_siren_warning_01_doubled.mp3" id="8_ii7n3"]
+[ext_resource type="AudioStream" uid="uid://b3icdgyesvmg6" path="res://sound_effects/TECH CHARGER Power Down 02.wav" id="8_pyrtv"]
 [ext_resource type="AudioStream" uid="uid://c4m7yy7rhpnd7" path="res://sound_effects/laser_overheat.mp3" id="8_qsh1d"]
 [ext_resource type="AudioStream" uid="uid://jhpmpxlsi807" path="res://sound_effects/sci-fi_vehicle_spaceship_jet_engine_loop3.wav" id="10_vu1bt"]
 [ext_resource type="AudioStream" uid="uid://bemloinmrd1qh" path="res://sound_effects/sci-fi_forcefield_hum_loop_02.wav" id="11_ii7n3"]
@@ -32,6 +32,8 @@ albedo_color = Color(1, 0, 0, 1)
 points = PackedVector3Array(0, 0, 0, -500, -500, -3005, 500, -500, -3005, -500, 500, -3005, 500, 500, -3005)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qsh1d"]
+playback_mode = 1
+random_pitch = 2.0670643
 streams_count = 1
 stream_0/stream = ExtResource("6_mebpt")
 
@@ -99,12 +101,10 @@ stream = SubResource("AudioStreamRandomizer_qsh1d")
 volume_db = -10.493
 
 [node name="ThrottleUpSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1703928284]
-stream = ExtResource("6_884nk")
-volume_db = -6.528
+stream = ExtResource("7_mjrw6")
 
 [node name="ThrottleDownSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=74797187]
-stream = ExtResource("7_mebpt")
-volume_db = -6.528
+stream = ExtResource("8_pyrtv")
 
 [node name="LaserOverheatSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1873907795]
 stream = ExtResource("8_ii7n3")
@@ -115,7 +115,7 @@ volume_db = -8.907
 
 [node name="BoostSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=559321616]
 stream = ExtResource("10_vu1bt")
-volume_db = -20.704
+volume_db = -11.997
 
 [node name="AscendSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1575876488]
 stream = ExtResource("11_ii7n3")
