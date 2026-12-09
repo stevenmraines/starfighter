@@ -44,5 +44,4 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_ttl_timer_timeout() -> void:
-	print("goodbye")
 	queue_free()

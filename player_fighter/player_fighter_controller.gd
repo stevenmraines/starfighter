@@ -32,8 +32,18 @@ signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target : Node3D, fir
 @onready var laser_bl := $LaserBL
 @onready var laser_br := $LaserBR
 @onready var laser_cross_point := $LaserCrossPoint
-@onready var laser_fire_rate_timer := $LaserFireRateTimer
-@onready var laser_overheat_timer := $LaserOverheatTimer
+@onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
+@onready var laser_overheat_timer := $Timers/LaserOverheatTimer
+@onready var throttle_up_sfx_timer := $Timers/ThrottleUpSFXTimer
+@onready var throttle_down_sfx_timer := $Timers/ThrottleDownSFXTimer
+@onready var laser_bolt_sfx_player := $SFXPlayers/LaserBoltSFXPlayer
+@onready var throttle_up_sfx_player := $SFXPlayers/ThrottleUpSFXPlayer
+@onready var throttle_down_sfx_player := $SFXPlayers/ThrottleDownSFXPlayer
+@onready var laser_overheat_sfx_player := $SFXPlayers/LaserOverheatSFXPlayer
+@onready var laser_cooldown_begin_sfx_player := $SFXPlayers/LaserCooldownBeginSFXPlayer
+@onready var boost_sfx_player := $SFXPlayers/BoostSFXPlayer
+@onready var ascend_sfx_player := $SFXPlayers/AscendSFXPlayer
+@onready var descend_sfx_player := $SFXPlayers/DescendSFXPlayer
 
 # Movement
 var mouse_movement := Vector2.ZERO
@@ -99,14 +109,18 @@ func _physics_process(delta: float) -> void:
 	# THROTTLE UP/DOWN
 	############################################################################
 	var new_throttle = throttle
+	var throttling_up = false
+	var throttling_down = false
 	
 	if Input.is_action_pressed("Throttle Up"):
 		new_throttle += delta * throttle_increment \
 			* throttle_speed.sample(new_throttle / max_throttle)
+		throttling_up = true
 	
 	if Input.is_action_pressed("Throttle Down"):
 		new_throttle -= delta * throttle_increment \
 			* throttle_speed.sample(new_throttle / max_throttle)
+		throttling_down = true
 	
 	new_throttle = clampf(new_throttle, 0, max_throttle)
 	
@@ -114,6 +128,20 @@ func _physics_process(delta: float) -> void:
 		throttle_changed.emit((new_throttle / max_throttle) * 100)
 	
 	throttle = new_throttle
+	
+	if throttling_up and (throttle / max_throttle) * 100 >= 55 and throttle_up_sfx_timer.time_left == 0:
+		throttle_up_sfx_player.play()
+		throttle_up_sfx_timer.start()
+	
+	if throttling_up and (throttle / max_throttle) * 100 >= 90 and ! boost_sfx_player.playing:
+		boost_sfx_player.play()
+	
+	if throttling_down and (throttle / max_throttle) * 100 < 90 and boost_sfx_player.playing:
+		boost_sfx_player.stop()
+	
+	if throttling_down and (throttle / max_throttle) * 100 < 45 and throttle_down_sfx_timer.time_left == 0:
+		throttle_down_sfx_player.play()
+		throttle_down_sfx_timer.start()
 	
 	############################################################################
 	# HANDLE ROLL
@@ -158,6 +186,16 @@ func _physics_process(delta: float) -> void:
 	var vertical_direction = Input.get_axis("Descend", "Ascend")
 	global_position += global_basis.y * delta * ascend_descend_speed * vertical_direction
 	
+	if vertical_direction > 0 and ! ascend_sfx_player.playing:
+		ascend_sfx_player.play()
+	
+	if vertical_direction < 0 and ! descend_sfx_player.playing:
+		descend_sfx_player.play()
+	
+	if vertical_direction == 0 and (ascend_sfx_player.playing or descend_sfx_player.playing):
+		ascend_sfx_player.stop()
+		descend_sfx_player.stop()
+	
 	############################################################################
 	# HANDLE FORWARD MOVEMENT
 	############################################################################
@@ -178,7 +216,6 @@ func _can_fire_laser() -> bool:
 		and laser_overheat_timer.time_left == 0
 
 
-# FIXME This doesn't seem to work while throttle is above 0 for some reason
 func _fire_laser() -> void:
 	laser_fire_rate_timer.start()
 	
@@ -192,12 +229,17 @@ func _fire_laser() -> void:
 		current_laser_index = 0
 	
 	laser_fired.emit(laser_bolt, laser_indices[current_laser_index], laser_cross_point, self)
-	
+	laser_bolt_sfx_player.play()
 	laser_heat = min(100, laser_heat + laser_overheat_amount)
 	laser_overheat_changed.emit(laser_heat)
 	
 	if laser_heat >= 100:
 		laser_overheat_timer.start()
+		laser_overheat_sfx_player.play()
 	
 	if laser_bolts.size() == 0:
 		_spawn_in_laser_bolts()
+
+
+func _on_laser_overheat_timer_timeout():
+	laser_cooldown_begin_sfx_player.play()

@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://dounen65h0ov5"]
 
+[ext_resource type="AudioStream" uid="uid://c2i74n302x2u1" path="res://sound_effects/sci-fi_explosion_02.wav" id="1_2gol0"]
+[ext_resource type="AudioStream" uid="uid://djdoly8qw2xsi" path="res://sound_effects/sci-fi_explosion_04.wav" id="2_s2oci"]
+[ext_resource type="AudioStream" uid="uid://cfe2r7nnc0b4i" path="res://sound_effects/sci-fi_explosion_06.wav" id="3_7jjfk"]
+
 [sub_resource type="Curve" id="Curve_muxsr"]
 _data = [Vector2(0, 0.50130033), 0.0, 3.3133936, 0, 0, Vector2(0.25255102, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.4131393, 0.0, 0, 0]
 point_count = 3
@@ -22,6 +26,12 @@ emission_energy_multiplier = 2.5
 [sub_resource type="SphereMesh" id="SphereMesh_pmcau"]
 material = SubResource("StandardMaterial3D_sswtm")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_r2ayk"]
+streams_count = 3
+stream_0/stream = ExtResource("1_2gol0")
+stream_1/stream = ExtResource("2_s2oci")
+stream_2/stream = ExtResource("3_7jjfk")
+
 [node name="Explosion" type="GPUParticles3D" unique_id=1808616371]
 emitting = false
 amount = 1
@@ -29,3 +39,8 @@ one_shot = true
 transform_align = 1
 process_material = SubResource("ParticleProcessMaterial_muxsr")
 draw_pass_1 = SubResource("SphereMesh_pmcau")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2114987333]
+stream = SubResource("AudioStreamRandomizer_r2ayk")
+autoplay = true
+attenuation_filter_db = 0.0
