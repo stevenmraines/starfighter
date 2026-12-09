@@ -20,6 +20,7 @@ sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
 [sub_resource type="Environment" id="Environment_k0juu"]
 background_mode = 2
 sky = SubResource("Sky_4wyf3")
+ambient_light_sky_contribution = 0.5
 tonemap_mode = 2
 
 [sub_resource type="Resource" id="Resource_e3hyu"]
@@ -56,6 +57,7 @@ environment = SubResource("Environment_k0juu")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1086806401]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 0.0
 shadow_enabled = true
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=725853886 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
@@ -83,6 +85,8 @@ mesh = SubResource("QuadMesh_lmksl")
 surface_material_override/0 = SubResource("StandardMaterial3D_qfnet")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Terrain/Ground" unique_id=326693017]
+collision_layer = 2
+collision_mask = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Ground/StaticBody3D" unique_id=881790430]
 shape = SubResource("ConcavePolygonShape3D_pybca")
@@ -93,37 +97,57 @@ mesh = SubResource("QuadMesh_lmksl")
 surface_material_override/0 = SubResource("StandardMaterial3D_71j4m")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Terrain/Ground2" unique_id=1089057167]
+collision_layer = 2
+collision_mask = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Ground2/StaticBody3D" unique_id=1832739307]
 shape = SubResource("ConcavePolygonShape3D_pybca")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Terrain" unique_id=896718782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 560, 1000, 0)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
 size = Vector3(500, 2000, 500)
 material = SubResource("StandardMaterial3D_w7kh3")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="Terrain" unique_id=973792404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4103, 1000, -3902)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
 size = Vector3(500, 2000, 500)
 material = SubResource("StandardMaterial3D_w7kh3")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Terrain" unique_id=980244523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3584, 500, 2449)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
 size = Vector3(500, 1000, 500)
 material = SubResource("StandardMaterial3D_w7kh3")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="Terrain" unique_id=601848667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 500, 1125)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
 size = Vector3(500, 1000, 500)
 material = SubResource("StandardMaterial3D_w7kh3")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="Terrain" unique_id=2020364711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 750, 2819)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
 size = Vector3(500, 1500, 500)
 material = SubResource("StandardMaterial3D_w7kh3")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Terrain" unique_id=1519891159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2520, 375, -2908)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
 size = Vector3(500, 750, 500)
 material = SubResource("StandardMaterial3D_w7kh3")
 
@@ -131,6 +155,8 @@ material = SubResource("StandardMaterial3D_w7kh3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
 
 [node name="LaserBoltsContainer" type="Node3D" parent="." unique_id=1070767696]
+
+[node name="CollisionFXContainer" type="Node3D" parent="." unique_id=1181451511]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=386058876]
 

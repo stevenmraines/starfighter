@@ -1,17 +1,24 @@
 extends Node3D
 class_name LaserBolt
 
-@export var speed := 1000.0
+signal hit(collider : Object, collision_point : Vector3, collision_fx_scene : PackedScene)
 
+@export var speed := 1000.0
+@export var collision_fx_scene : PackedScene
+
+@onready var shapecast := $ShapeCast3D
 @onready var ttl_timer := $TTLTimer
 
 var target : Node3D
 var target_position : Vector3
 var fired := false
+var firer : Node3D
 
 
-func fire(t : Node3D) -> void:
+func fire(t : Node3D, f : Node3D) -> void:
 	target = t
+	firer = f
+	shapecast.add_exception(firer)
 	target_position = target.global_position
 	look_at(target_position)
 	fired = true
@@ -23,7 +30,12 @@ func _physics_process(delta: float) -> void:
 	if ! fired:
 		return
 	
-	if (target_position - global_position).length() <= 3.0:
+	shapecast.force_shapecast_update()
+	if shapecast.is_colliding():
+		for i in range(shapecast.get_collision_count()):
+			var collider = shapecast.get_collider(i)
+			var hit_point = shapecast.get_collision_point(i)
+			hit.emit(collider, hit_point, collision_fx_scene)
 		queue_free()
 		return
 	
@@ -32,4 +44,5 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_ttl_timer_timeout() -> void:
+	print("goodbye")
 	queue_free()

@@ -15,36 +15,44 @@ height = 3.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t80jd"]
 albedo_color = Color(1, 0, 0, 1)
 
-[node name="Cockpit" type="Node3D" unique_id=256868047]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c64bt"]
+radius = 2.0
+height = 6.0
+
+[node name="Cockpit" type="CharacterBody3D" unique_id=79140730]
+collision_mask = 7
+motion_mode = 1
 script = ExtResource("1_t80jd")
-max_throttle = 2500.0
+max_throttle = 2000.0
 throttle_increment = 2500.0
 throttle_speed = SubResource("Curve_0w1fp")
 roll_speed = 1.75
 yaw_speed = 0.65
 joypad_pitch_speed = 0.5
 pitch_decay_speed = 1.05
+level_out_duration = 0.6
 invert_x = false
 laser_bolt_scene = ExtResource("2_c64bt")
+laser_overheat_amount = 2.0
 laser_cooldown_rate = 4.0
 
 [node name="Dashboard" parent="." unique_id=582782527 instance=ExtResource("5_0w1fp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, -2)
 
 [node name="LaserTL" type="Node3D" parent="." unique_id=660347305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, 0)
 
 [node name="LaserTR" type="Node3D" parent="." unique_id=1252425772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 0)
 
 [node name="LaserBL" type="Node3D" parent="." unique_id=2025201883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -1, 0)
 
 [node name="LaserBR" type="Node3D" parent="." unique_id=805971046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -1, 0)
 
 [node name="LaserCrossPoint" type="Node3D" parent="." unique_id=850534041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -360)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LaserCrossPoint" unique_id=2036370402]
 visible = false
@@ -58,3 +66,7 @@ one_shot = true
 [node name="LaserOverheatTimer" type="Timer" parent="." unique_id=1869845267]
 wait_time = 5.0
 one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2137486822]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1)
+shape = SubResource("CapsuleShape3D_c64bt")

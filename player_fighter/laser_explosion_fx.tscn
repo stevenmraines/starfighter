@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dounen65h0ov5"]
+
+[sub_resource type="Curve" id="Curve_muxsr"]
+_data = [Vector2(0, 0.50130033), 0.0, 3.3133936, 0, 0, Vector2(0.25255102, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.4131393, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_sswtm"]
+curve = SubResource("Curve_muxsr")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_muxsr"]
+gravity = Vector3(0, 0, 0)
+scale_max = 75.0
+scale_curve = SubResource("CurveTexture_sswtm")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sswtm"]
+transparency = 1
+albedo_color = Color(1, 0.27058825, 0, 0.7529412)
+emission_enabled = true
+emission = Color(0.9529412, 0.10980392, 0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_pmcau"]
+material = SubResource("StandardMaterial3D_sswtm")
+
+[node name="Explosion" type="GPUParticles3D" unique_id=1808616371]
+emitting = false
+amount = 1
+one_shot = true
+transform_align = 1
+process_material = SubResource("ParticleProcessMaterial_muxsr")
+draw_pass_1 = SubResource("SphereMesh_pmcau")

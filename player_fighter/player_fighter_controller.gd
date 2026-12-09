@@ -2,7 +2,7 @@ extends Node3D
 
 signal throttle_changed(percentage_of_max_throttle : float)
 signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
-signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target : Node3D)
+signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target : Node3D, firer : Node3D)
 
 @export_category("Movement")
 @export var max_throttle := 1000.0
@@ -15,6 +15,7 @@ signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target : Node3D)
 @export var joypad_pitch_speed := 250.0
 @export var pitch_decay_speed := 100.0
 @export var ascend_descend_speed := 500.0
+@export var level_out_duration := 1.0
 # TODO Implement this
 #@export var ascend_descend_decay_speed := 100.0
 @export var invert_x := true
@@ -38,6 +39,8 @@ signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target : Node3D)
 var mouse_movement := Vector2.ZERO
 var joypad_movement := Vector2.ZERO
 var throttle := 0.0
+var initial_pitch := 0.0
+var initial_roll := 0.0
 
 # Weapons
 var laser_bolts := []
@@ -71,6 +74,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		laser_heat = max(0, laser_heat - laser_cooldown_rate)
 		laser_overheat_changed.emit(laser_heat)
 		get_viewport().set_input_as_handled()
+	
+	if event.is_action_released("Level Out"):
+		var tween = get_tree().create_tween()
+		tween.tween_property(self, "rotation:x", initial_pitch, level_out_duration)
+		tween.tween_property(self, "rotation:z", initial_roll, level_out_duration)
 
 
 func _physics_process(delta: float) -> void:
@@ -183,7 +191,7 @@ func _fire_laser() -> void:
 	if current_laser_index >= laser_indices.size():
 		current_laser_index = 0
 	
-	laser_fired.emit(laser_bolt, laser_indices[current_laser_index], laser_cross_point)
+	laser_fired.emit(laser_bolt, laser_indices[current_laser_index], laser_cross_point, self)
 	
 	laser_heat = min(100, laser_heat + laser_overheat_amount)
 	laser_overheat_changed.emit(laser_heat)
