@@ -21,7 +21,6 @@ sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
 [sub_resource type="Environment" id="Environment_k0juu"]
 background_mode = 2
 sky = SubResource("Sky_4wyf3")
-ambient_light_sky_contribution = 0.5
 tonemap_mode = 2
 
 [sub_resource type="Resource" id="Resource_e3hyu"]
@@ -44,6 +43,31 @@ data = PackedVector3Array(5000, 0, 5000, -5000, 0, 5000, 5000, 0, -5000, -5000, 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71j4m"]
 albedo_texture = ExtResource("2_k0juu")
 uv1_scale = Vector3(100, 100, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e3hyu"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5onr"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jhx03"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o8fc1"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xo05s"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w7kh3"]
 albedo_texture = ExtResource("7_7r4gi")
@@ -104,47 +128,47 @@ collision_mask = 5
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Ground2/StaticBody3D" unique_id=1832739307]
 shape = SubResource("ConcavePolygonShape3D_pybca")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Terrain" unique_id=896718782]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 560, 1000, 0)
+[node name="CSGBox3D" type="CSGBox3D" parent="Terrain" unique_id=896718782 groups=["Targets"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 606.46497, 1033.0767, -45.97461)
 use_collision = true
 collision_layer = 2
 collision_mask = 5
 size = Vector3(500, 2000, 500)
-material = SubResource("StandardMaterial3D_w7kh3")
+material = SubResource("StandardMaterial3D_e3hyu")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Terrain" unique_id=973792404]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Terrain" unique_id=973792404 groups=["Targets"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4103, 1000, -3902)
 use_collision = true
 collision_layer = 2
 collision_mask = 5
 size = Vector3(500, 2000, 500)
-material = SubResource("StandardMaterial3D_w7kh3")
+material = SubResource("StandardMaterial3D_q5onr")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Terrain" unique_id=980244523]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Terrain" unique_id=980244523 groups=["Targets"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3584, 500, 2449)
 use_collision = true
 collision_layer = 2
 collision_mask = 5
 size = Vector3(500, 1000, 500)
-material = SubResource("StandardMaterial3D_w7kh3")
+material = SubResource("StandardMaterial3D_jhx03")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="Terrain" unique_id=601848667]
+[node name="CSGBox3D5" type="CSGBox3D" parent="Terrain" unique_id=601848667 groups=["Targets"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 500, 1125)
 use_collision = true
 collision_layer = 2
 collision_mask = 5
 size = Vector3(500, 1000, 500)
-material = SubResource("StandardMaterial3D_w7kh3")
+material = SubResource("StandardMaterial3D_o8fc1")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="Terrain" unique_id=2020364711]
+[node name="CSGBox3D6" type="CSGBox3D" parent="Terrain" unique_id=2020364711 groups=["Targets"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 750, 2819)
 use_collision = true
 collision_layer = 2
 collision_mask = 5
 size = Vector3(500, 1500, 500)
-material = SubResource("StandardMaterial3D_w7kh3")
+material = SubResource("StandardMaterial3D_xo05s")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Terrain" unique_id=1519891159]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Terrain" unique_id=1519891159 groups=["Targets"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2520, 375, -2908)
 use_collision = true
 collision_layer = 2
@@ -170,3 +194,5 @@ autoplay = true
 
 [connection signal="laser_fired" from="Cockpit" to="." method="_on_cockpit_laser_fired"]
 [connection signal="laser_overheat_changed" from="Cockpit" to="." method="_on_cockpit_laser_overheat_changed"]
+[connection signal="target_ahead_selected" from="Cockpit" to="." method="_on_cockpit_target_ahead_selected"]
+[connection signal="target_cleared" from="Cockpit" to="." method="_on_cockpit_target_cleared"]

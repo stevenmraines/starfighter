@@ -76,6 +76,13 @@ visible = false
 mesh = SubResource("SphereMesh_c64bt")
 surface_material_override/0 = SubResource("StandardMaterial3D_t80jd")
 
+[node name="TargetSelectRaycast" type="RayCast3D" parent="." unique_id=945124525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14054036, -5)
+target_position = Vector3(0, 0, -3000)
+collision_mask = 3
+hit_from_inside = true
+collide_with_areas = true
+
 [node name="SFXPlayers" type="Node" parent="." unique_id=1397907345]
 
 [node name="AmbientHumSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=50437695]

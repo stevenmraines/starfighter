@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bc0om5cg2ja42"]
+
+[ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="1_q3wtd"]
+
+[resource]
+albedo_texture = ExtResource("1_q3wtd")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)

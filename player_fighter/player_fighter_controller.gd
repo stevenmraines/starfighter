@@ -3,6 +3,9 @@ extends Node3D
 signal throttle_changed(percentage_of_max_throttle : float)
 signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
 signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target : Node3D, firer : Node3D)
+signal target_cycled
+signal target_ahead_selected(target : Node3D)
+signal target_cleared
 
 @export_category("Movement")
 @export var max_throttle := 1000.0
@@ -32,6 +35,7 @@ signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target : Node3D, fir
 @onready var laser_bl := $LaserBL
 @onready var laser_br := $LaserBR
 @onready var laser_cross_point := $LaserCrossPoint
+@onready var target_select_raycast := $TargetSelectRaycast
 @onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
 @onready var laser_overheat_timer := $Timers/LaserOverheatTimer
 @onready var throttle_up_sfx_timer := $Timers/ThrottleUpSFXTimer
@@ -89,6 +93,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		var tween = get_tree().create_tween()
 		tween.tween_property(self, "rotation:x", initial_pitch, level_out_duration)
 		tween.tween_property(self, "rotation:z", initial_roll, level_out_duration)
+		get_viewport().set_input_as_handled()
+	
+	if event.is_action_released("Clear Target"):
+		target_cleared.emit()
+		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:
@@ -202,6 +211,13 @@ func _physics_process(delta: float) -> void:
 	global_position += -global_basis.z * throttle * delta
 	
 	global_transform.basis = global_basis.orthonormalized()
+	
+	############################################################################
+	# HANDLE TARGETING
+	############################################################################
+	if Input.is_action_just_released("Target Ahead"):
+		if target_select_raycast.is_colliding():
+			target_ahead_selected.emit(target_select_raycast.get_collider())
 
 
 func _spawn_in_laser_bolts() -> void:
