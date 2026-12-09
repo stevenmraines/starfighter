@@ -23,6 +23,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	if event.is_action_released("Mute"):
+		var bus_id = AudioServer.get_bus_index("Master")
+		AudioServer.set_bus_mute(bus_id, ! AudioServer.is_bus_mute(bus_id))
 
 
 func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
