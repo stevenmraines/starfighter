@@ -1,4 +1,4 @@
-extends Node3D
+extends CharacterBody3D
 
 signal throttle_changed(percentage_of_max_throttle : float)
 signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
@@ -20,8 +20,7 @@ signal target_cleared
 @export var pitch_decay_speed := 100.0
 @export var ascend_descend_speed := 500.0
 @export var level_out_duration := 1.0
-# TODO Implement this
-#@export var ascend_descend_decay_speed := 100.0
+@export var velocity_decay_speed := 50.0
 @export var invert_x := true
 @export var invert_y := true
 
@@ -171,6 +170,7 @@ func _physics_process(delta: float) -> void:
 	
 	if roll_direction != 0:
 		# We're still rolling
+		# FIXME Do we need a timer for this? Wouldn't a tween make more sense? Wait, why did I do a tween AND a timer??
 		if roll_snap_timer.time_left > 0:
 			roll_snap_timer.stop()
 			if roll_tween and roll_tween.is_running():
@@ -200,7 +200,7 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	# HANDLE PITCH AND YAW
 	############################################################################
-	var pitch_axis = basis.x.normalized()
+	var pitch_axis = global_basis.x
 	var pitch_direction = -1 * mouse_movement.y if ! invert_y else mouse_movement.y
 	var pitch_speed = mouse_pitch_speed
 	var joypad_pitch_axis = Input.get_axis("Pitch Down", "Pitch Up")
@@ -210,7 +210,7 @@ func _physics_process(delta: float) -> void:
 	var pitch_rotation = delta * pitch_direction * (1 / pitch_speed)
 	global_transform.basis = global_basis.rotated(pitch_axis, pitch_rotation)
 	
-	var yaw_axis = basis.y.normalized()
+	var yaw_axis = global_basis.y
 	var yaw_direction = Input.get_axis("Yaw Port", "Yaw Starboard")
 	if ! invert_x:
 		yaw_direction = yaw_direction * -1
@@ -224,7 +224,8 @@ func _physics_process(delta: float) -> void:
 	# HANDLE VERTICAL ASCEND/DESCEND
 	############################################################################
 	var vertical_direction = Input.get_axis("Descend", "Ascend")
-	global_position += global_basis.y * delta * ascend_descend_speed * vertical_direction
+	# TODO Maybe this should slowly tween you into a leveled out orientation?
+	velocity += delta * global_basis.y * ascend_descend_speed * vertical_direction
 	
 	if vertical_direction > 0 and ! ascend_sfx_player.playing:
 		ascend_sfx_player.play()
@@ -239,9 +240,7 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	# HANDLE FORWARD MOVEMENT
 	############################################################################
-	global_position += -global_basis.z * throttle * delta
-	
-	global_transform.basis = global_basis.orthonormalized()
+	velocity += -global_basis.z * throttle * delta
 	
 	############################################################################
 	# HANDLE TARGETING
@@ -264,6 +263,12 @@ func _physics_process(delta: float) -> void:
 				if closest_collider_distance > collider_distance:
 					closest_collider = collider
 			target_ahead_selected.emit(closest_collider)
+	
+	global_transform.basis = global_basis.orthonormalized()
+	
+	velocity = lerp(velocity, Vector3.ZERO, delta * velocity_decay_speed)
+	
+	move_and_slide()
 
 
 func _spawn_in_laser_bolts() -> void:
