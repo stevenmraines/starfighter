@@ -189,7 +189,7 @@ func _physics_process(delta: float) -> void:
 		var up_diff = rad_to_deg(acos(global_basis.y.dot(Vector3.UP)))
 		var mod = fmod(up_diff, roll_snap_increment)
 		if mod != 0:
-			# FIXME This is still a bit buggy sometimes, maybe because to_left isn't taking roll_direction into account?
+			# FIXME This is still a bit buggy sometimes, seems like it happens when the pitch is not leveled out
 			var right_diff = rad_to_deg(acos(global_basis.x.dot(Vector3.UP)))
 			var to_left = right_diff < 90.0
 			var num_of_roll_snap_increments = roundi(up_diff / roll_snap_increment)
