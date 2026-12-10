@@ -191,7 +191,7 @@ align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Camera3D" type="Camera3D" parent="PhantomCamera3D" unique_id=938123978]
-far = 15000.0
+far = 20000.0
 
 [node name="Cockpit" parent="." unique_id=256868047 instance=ExtResource("2_rwgxs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)

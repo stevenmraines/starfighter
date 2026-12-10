@@ -219,6 +219,7 @@ func _physics_process(delta: float) -> void:
 	
 	var yaw_axis = global_basis.y
 	if Input.is_action_pressed("Yaw Port"):
+		# FIXME Invert x is broken
 		yaw_direction = -1 * -1 if ! invert_x else 1
 	if Input.is_action_pressed("Yaw Starboard"):
 		yaw_direction = 1 * -1 if ! invert_x else 1
