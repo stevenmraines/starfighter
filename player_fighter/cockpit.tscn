@@ -47,6 +47,7 @@ throttle_speed = SubResource("Curve_0w1fp")
 roll_speed = 1.75
 roll_snap_duration = 0.3
 yaw_speed = 0.65
+yaw_decay_speed = 0.925
 joypad_pitch_speed = 0.5
 pitch_decay_speed = 1.05
 level_out_duration = 1.2
@@ -57,7 +58,7 @@ laser_overheat_amount = 2.0
 laser_cooldown_rate = 4.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2137486822]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1.5)
 shape = SubResource("CapsuleShape3D_c64bt")
 
 [node name="Dashboard" parent="." unique_id=582782527 instance=ExtResource("5_0w1fp")]

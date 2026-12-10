@@ -15,6 +15,7 @@ signal target_cleared
 @export var roll_snap_increment := 15.0
 @export var roll_snap_duration := 0.2
 @export var yaw_speed := 3.0
+@export var yaw_decay_speed := 0.95
 @export var mouse_pitch_speed := 50.0
 @export var joypad_pitch_speed := 250.0
 @export var pitch_decay_speed := 100.0
@@ -62,6 +63,7 @@ var initial_pitch := 0.0
 var initial_roll := 0.0
 var previous_roll_direction := 0.0
 var roll_tween : Tween
+var yaw_direction := 0.0
 
 # Weapons
 var laser_bolts := []
@@ -211,11 +213,16 @@ func _physics_process(delta: float) -> void:
 	global_transform.basis = global_basis.rotated(pitch_axis, pitch_rotation)
 	
 	var yaw_axis = global_basis.y
-	var yaw_direction = Input.get_axis("Yaw Port", "Yaw Starboard")
-	if ! invert_x:
-		yaw_direction = yaw_direction * -1
-	var yaw_rotation = delta * yaw_speed * yaw_direction
-	global_transform.basis = global_basis.rotated(yaw_axis, yaw_rotation)
+	if Input.is_action_pressed("Yaw Port"):
+		yaw_direction = -1 * -1 if ! invert_x else 1
+	if Input.is_action_pressed("Yaw Starboard"):
+		yaw_direction = 1 * -1 if ! invert_x else 1
+	if absf(yaw_direction) >= 0.05:
+		var yaw_rotation = delta * yaw_speed * yaw_direction
+		global_transform.basis = global_basis.rotated(yaw_axis, yaw_rotation)
+		yaw_direction *= yaw_decay_speed
+	else:
+		yaw_direction = 0
 	
 	# Make pitch speed gradually return to 0 when input stops
 	mouse_movement.y *= 1 / pitch_decay_speed
