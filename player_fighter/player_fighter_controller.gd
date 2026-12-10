@@ -268,7 +268,16 @@ func _physics_process(delta: float) -> void:
 	
 	velocity = lerp(velocity, Vector3.ZERO, delta * velocity_decay_speed)
 	
-	move_and_slide()
+	var collisions = move_and_collide(velocity * delta)
+	
+	if collisions:
+		for i in range(collisions.get_collision_count()):
+			var normal = collisions.get_normal(i)
+			var collision_speed = velocity.length()
+			var collision_rotation = deg_to_rad(90) * delta * collision_speed
+			velocity = velocity.bounce(normal)
+			# FIXME Figure out a more sophisticated way to get this rotation
+			global_transform.basis = global_basis.rotated(velocity.normalized(), collision_rotation)
 
 
 func _spawn_in_laser_bolts() -> void:
