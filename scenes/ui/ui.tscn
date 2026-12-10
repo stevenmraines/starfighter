@@ -2,7 +2,23 @@
 
 [ext_resource type="Script" uid="uid://cowc5tjdfq5kv" path="res://scripts/ui.gd" id="1_u7n8c"]
 [ext_resource type="Shader" uid="uid://dufxj6rpkl18g" path="res://shaders/ui_white.gdshader" id="2_aac20"]
+[ext_resource type="Shader" uid="uid://flqjg2um1tng" path="res://shaders/speed_boost.gdshader" id="2_g5kmx"]
 [ext_resource type="Texture2D" uid="uid://0k213xa6uqdp" path="res://icons/17.png" id="3_g5kmx"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_g5kmx"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0dwhk"]
+noise = SubResource("FastNoiseLite_g5kmx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pfayw"]
+shader = ExtResource("2_g5kmx")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/noise = SubResource("NoiseTexture2D_0dwhk")
+shader_parameter/sample_radius_speed_modifier = 50.0
+shader_parameter/sample_radius_amplitude_modifier = 1.0
+shader_parameter/line_color = Color(1, 1, 1, 0)
+shader_parameter/center_radius = 0.150000007125
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u7n8c"]
 bg_color = Color(0.20174119, 0.6241303, 0.9999978, 1)
@@ -22,6 +38,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_u7n8c")
+
+[node name="SpeedBoostVFX" type="ColorRect" parent="." unique_id=1261756422]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_pfayw")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1503309612]
 layout_mode = 1

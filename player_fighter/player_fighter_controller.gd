@@ -11,6 +11,7 @@ signal target_cleared
 @export var max_throttle := 1000.0
 @export var throttle_increment := 10.0
 @export var throttle_speed : Curve
+@export_range(0.0, 100.0, 5.0) var throttle_boost_activation_percentage := 90.0
 @export var roll_speed := 100.0
 @export var roll_snap_increment := 15.0
 @export var roll_snap_duration := 0.2
@@ -149,18 +150,22 @@ func _physics_process(delta: float) -> void:
 	
 	throttle = new_throttle
 	
-	if throttling_up and throttle < max_throttle and (throttle / max_throttle) * 100 >= 50 and throttle_up_sfx_timer.time_left == 0:
+	if throttling_up and throttle < max_throttle and (throttle / max_throttle) * 100 >= 55 and throttle_up_sfx_timer.time_left == 0:
 		throttle_up_sfx_player.play()
 		throttle_up_sfx_timer.start()
 	
-	if throttling_down and throttle > 0 and (throttle / max_throttle) * 100 < 50 and throttle_down_sfx_timer.time_left == 0:
+	if throttling_down and throttle > 0 and (throttle / max_throttle) * 100 < 65 and throttle_down_sfx_timer.time_left == 0:
 		throttle_down_sfx_player.play()
 		throttle_down_sfx_timer.start()
 	
-	if throttling_up and (throttle / max_throttle) * 100 >= 90 and ! boost_sfx_player.playing:
+	# FIXME Really, the speed boost effect should be tied to your actual speed, not just what the throttle is set to
+	if throttling_up and (throttle / max_throttle) * 100 >= throttle_boost_activation_percentage \
+			and ! boost_sfx_player.playing:
+		# FIXME This seems buggy, doesn't always play when you'd expect
 		boost_sfx_player.play()
 	
-	if throttling_down and (throttle / max_throttle) * 100 < 90 and boost_sfx_player.playing:
+	if throttling_down and (throttle / max_throttle) * 100 < throttle_boost_activation_percentage \
+			and boost_sfx_player.playing:
 		_fade_out(boost_sfx_player, Tween.TRANS_LINEAR, Tween.EASE_OUT, 1.5)
 	
 	############################################################################

@@ -9,10 +9,12 @@ extends Node3D
 
 var targets := []
 var current_target : Node3D
+var throttle_boost_activation_percentage : float
 
 
 func _ready() -> void:
 	player_fighter.connect("throttle_changed", _update_ui_throttle)
+	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	targets = get_tree().get_nodes_in_group("Targets")
 
@@ -31,6 +33,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
 	ui.set_throttle(percentage_of_max_throttle)
+	if percentage_of_max_throttle >= throttle_boost_activation_percentage \
+			and ! ui.is_speed_boost_vfx_shown():
+		ui.show_speed_boost_vfx()
+	if percentage_of_max_throttle < throttle_boost_activation_percentage \
+			and ui.is_speed_boost_vfx_shown():
+		ui.show_speed_boost_vfx(false)
 
 
 func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_target: Node3D, firer: Node3D) -> void:

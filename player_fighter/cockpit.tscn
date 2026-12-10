@@ -21,13 +21,6 @@ point_count = 4
 radius = 2.0
 height = 6.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_c64bt"]
-radius = 1.5
-height = 3.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t80jd"]
-albedo_color = Color(1, 0, 0, 1)
-
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ii7n3"]
 points = PackedVector3Array(0, 0, 0, -500, -500, -3005, 500, -500, -3005, -500, 500, -3005, 500, 500, -3005)
 
@@ -78,11 +71,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -1, 0)
 
 [node name="LaserCrossPoint" type="Node3D" parent="." unique_id=850534041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -360)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="LaserCrossPoint" unique_id=2036370402]
-visible = false
-mesh = SubResource("SphereMesh_c64bt")
-surface_material_override/0 = SubResource("StandardMaterial3D_t80jd")
 
 [node name="TargetSelectShapecast" type="ShapeCast3D" parent="." unique_id=224361986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
