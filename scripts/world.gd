@@ -5,10 +5,8 @@ extends Node3D
 @onready var laser_bolts_container := $LaserBoltsContainer
 @onready var collision_fx_container := $CollisionFXContainer
 @onready var ui := $UI/Main
-@onready var target_shader := load("res://shaders/targeted.gdshader")
 
 var targets := []
-var current_target : Node3D
 var throttle_boost_activation_percentage : float
 
 
@@ -41,11 +39,10 @@ func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
 		ui.show_speed_boost_vfx(false)
 
 
-func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_target: Node3D, firer: Node3D) -> void:
+func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, target: Node3D, firer: Node3D) -> void:
 	laser_bolts_container.add_child(laser_bolt)
 	laser_bolt.global_position = origin.global_position
 	laser_bolt.hit.connect(_on_laser_bolt_hit)
-	var target = current_target if current_target else default_target
 	laser_bolt.fire(target, firer)
 
 
@@ -62,16 +59,9 @@ func _on_laser_bolt_hit(_collider : Object, collision_point : Vector3, collision
 	collision_fx_emitter.queue_free()
 
 
-func _on_cockpit_target_ahead_selected(target : Node3D):
-	if current_target:
-		_on_cockpit_target_cleared()
-	current_target = target
-	var target_shader_material = ShaderMaterial.new()
-	target_shader_material.shader = target_shader
-	current_target.material.next_pass = target_shader_material
+func _on_cockpit_target_selected(target):
+	ui.set_selected_target(target)
 
 
-func _on_cockpit_target_cleared():
-	if current_target:
-		current_target.material.next_pass = null
-	current_target = null
+func _on_cockpit_target_cleared(_target):
+	ui.clear_selected_target()

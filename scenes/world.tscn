@@ -428,5 +428,5 @@ autoplay = true
 
 [connection signal="laser_fired" from="Cockpit" to="." method="_on_cockpit_laser_fired"]
 [connection signal="laser_overheat_changed" from="Cockpit" to="." method="_on_cockpit_laser_overheat_changed"]
-[connection signal="target_ahead_selected" from="Cockpit" to="." method="_on_cockpit_target_ahead_selected"]
 [connection signal="target_cleared" from="Cockpit" to="." method="_on_cockpit_target_cleared"]
+[connection signal="target_selected" from="Cockpit" to="." method="_on_cockpit_target_selected"]

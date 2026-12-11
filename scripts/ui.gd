@@ -6,6 +6,7 @@ extends Control
 @onready var speed_boost_vfx := %SpeedBoostVFX
 @onready var throttle_progress_bar := %ThrottleProgressBar
 @onready var laser_overheat_progress_bar := %LaserOverheatProgressBar
+@onready var target_label := %TargetLabel
 
 
 func set_throttle(percentage_of_max_throttle : float) -> void:
@@ -26,3 +27,11 @@ func show_speed_boost_vfx(show := true) -> void:
 
 func is_speed_boost_vfx_shown() -> bool:
 	return speed_boost_vfx.material.get_shader_parameter("line_color").a > 0
+
+
+func set_selected_target(target : Node3D) -> void:
+	target_label.text = target.name
+
+
+func clear_selected_target() -> void:
+	target_label.text = ""

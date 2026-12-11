@@ -3,9 +3,9 @@ extends CharacterBody3D
 signal throttle_changed(percentage_of_max_throttle : float)
 signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
 signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target : Node3D, firer : Node3D)
-signal target_cycled
-signal target_ahead_selected(target : Node3D)
-signal target_cleared
+signal target_selected(target : Node3D)
+signal target_cleared(target : Node3D)
+signal targets_cycled
 
 @export_category("Movement")
 @export var max_throttle := 1000.0
@@ -37,7 +37,9 @@ signal target_cleared
 @onready var laser_bl := $LaserBL
 @onready var laser_br := $LaserBR
 @onready var laser_cross_point := $LaserCrossPoint
-@onready var target_select_raycast := $TargetSelectShapecast
+@onready var target_select_shapecast := $TargetSelectShapecast
+@onready var target_candidate_highlight_shader := load("res://shaders/target_candidate.gdshader")
+@onready var target_shader := load("res://shaders/targeted.gdshader")
 
 # Timers
 @onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
@@ -71,6 +73,8 @@ var laser_bolts := []
 var current_laser_index := 0
 var laser_indices := {}
 var laser_heat := 0.0
+var target_candidates := []
+var target : Node3D
 
 
 func _ready() -> void:
@@ -108,7 +112,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	
 	if event.is_action_released("Clear Target"):
-		target_cleared.emit()
+		if target:
+			target.material.next_pass = null
+		target_cleared.emit(target)
+		target = null
 		get_viewport().set_input_as_handled()
 
 
@@ -166,7 +173,7 @@ func _physics_process(delta: float) -> void:
 	
 	if throttling_down and (throttle / max_throttle) * 100 < throttle_boost_activation_percentage \
 			and boost_sfx_player.playing:
-		_fade_out(boost_sfx_player, Tween.TRANS_LINEAR, Tween.EASE_OUT, 1.5)
+		Util.fade_out_volume(boost_sfx_player, Tween.TRANS_LINEAR, Tween.EASE_OUT, 1.5)
 	
 	############################################################################
 	# HANDLE ROLL
@@ -258,25 +265,54 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	# HANDLE TARGETING
 	############################################################################
-	if Input.is_action_just_released("Target Ahead"):
-		target_select_raycast.force_shapecast_update()
-		if target_select_raycast.is_colliding():
-			# TODO This is decent, but I should look into that InfallibleCode video about object targeting
-			var closest_collider
-			for i in range(target_select_raycast.get_collision_count()):
-				var collider = target_select_raycast.get_collider(i)
-				if ! closest_collider:
-					closest_collider = collider
-					continue
-				var collider_position = collider.global_position
-				var collider_distance \
-					= (collider_position - global_position).length()
-				var closest_collider_distance \
-					= (closest_collider.global_position - global_position).length()
-				if closest_collider_distance > collider_distance:
-					closest_collider = collider
-			target_ahead_selected.emit(closest_collider)
+	target_select_shapecast.force_shapecast_update()
+	if target_select_shapecast.is_colliding():
+		for i in range(target_candidates.size()):
+			var candidate = target_candidates[i]
+			candidate.material.next_pass = null
+		target_candidates.clear()
+		
+		# Targeting will grab anything hit by the shapecast cone and then select
+		# the object closest to the targeting reticle.
+		var collider_closest_to_reticle : Object = null
+		var greatest_dot := 0.0
+		
+		for i in range(target_select_shapecast.get_collision_count()):
+			var collider = target_select_shapecast.get_collider(i)
+			
+			if ! target:
+				target_candidates.append(collider)
+				var shader_mat = ShaderMaterial.new()
+				shader_mat.shader = target_candidate_highlight_shader
+				collider.material.next_pass = shader_mat
+			
+			if Input.is_action_just_released("Target Ahead"):
+				if ! collider_closest_to_reticle:
+					collider_closest_to_reticle = collider
+				var collision_point = target_select_shapecast.get_collision_point(i)
+				Util.debug_raycast(target_select_shapecast.global_position, collision_point, 100)
+				var to_collider = (collision_point - target_select_shapecast.global_position).normalized()
+				var shapecast_length = _get_target_select_shapecast_length()
+				var to_shapecast_end = ((target_select_shapecast.global_position \
+					+ -target_select_shapecast.global_basis.z * shapecast_length) - target_select_shapecast.global_position).normalized()
+				var collider_dot = to_shapecast_end.dot(to_collider)
+				if collider_dot > greatest_dot:
+					collider_closest_to_reticle = collider
+					greatest_dot = collider_dot
+				
+				# Target chosen, clear old target if it exists
+				if target:
+					target.material.next_pass = null
+				target = collider_closest_to_reticle
+				target_selected.emit(target)
+				var target_shader_material = ShaderMaterial.new()
+				target_shader_material.shader = target_shader
+				# FIXME This doesn't always get applied for some reason
+				target.material.next_pass = target_shader_material
 	
+	############################################################################
+	# APPLY VELOCITY AND CHECK FOR COLLISIONS
+	############################################################################
 	global_transform.basis = global_basis.orthonormalized()
 	
 	velocity = lerp(velocity, Vector3.ZERO, delta * velocity_decay_speed)
@@ -317,7 +353,12 @@ func _fire_laser() -> void:
 	if current_laser_index >= laser_indices.size():
 		current_laser_index = 0
 	
-	laser_fired.emit(laser_bolt, laser_indices[current_laser_index], laser_cross_point, self)
+	laser_fired.emit( \
+		laser_bolt, \
+		laser_indices[current_laser_index], \
+		target if target else laser_cross_point, \
+		self \
+	)
 	laser_bolt_sfx_player.play()
 	laser_heat = min(100, laser_heat + laser_overheat_amount)
 	laser_overheat_changed.emit(laser_heat)
@@ -334,12 +375,11 @@ func _on_laser_overheat_timer_timeout():
 	laser_cooldown_begin_sfx_player.play()
 
 
-# TODO Move this to a helper class somewhere
-func _fade_out(stream_player : AudioStreamPlayer, trans := Tween.TRANS_LINEAR, ease := Tween.EASE_IN, duration := 0.5):
-	var tween = get_tree().create_tween() \
-		.tween_property(stream_player, "volume_db", -80, duration) \
-		.set_ease(ease) \
-		.set_trans(trans)
-
-func _on_TweenOut_tween_completed(object, key):
-	object.stop()
+func _get_target_select_shapecast_length() -> float:
+	var shapecast_length = 0.0
+	for i in range(target_select_shapecast.shape.points.size()):
+		var point = target_select_shapecast.shape.points[i]
+		var point_length = absf(point.z)
+		if point_length > shapecast_length:
+			shapecast_length = point_length
+	return shapecast_length
