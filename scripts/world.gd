@@ -1,12 +1,18 @@
 extends Node3D
 
+@onready var camera := $Camera3D
 @onready var terrain := $Terrain
 @onready var player_fighter := $Cockpit
 @onready var laser_bolts_container := $LaserBoltsContainer
 @onready var collision_fx_container := $CollisionFXContainer
+@onready var targeting_raycast := $TargetingRaycast
+@onready var refresh_targets_timer := $Timers/RefreshTargetsTimer
 @onready var ui := $UI/Main
+@onready var target_candidate_shader := load("res://shaders/target_candidate.gdshader")
+@onready var targeted_shader := load("res://shaders/targeted.gdshader")
 
 var targets := []
+var target : Node3D
 var throttle_boost_activation_percentage : float
 
 
@@ -14,7 +20,7 @@ func _ready() -> void:
 	player_fighter.connect("throttle_changed", _update_ui_throttle)
 	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	targets = get_tree().get_nodes_in_group("Targets")
+	_refresh_targets()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -29,6 +35,76 @@ func _unhandled_input(event: InputEvent) -> void:
 		AudioServer.set_bus_mute(bus_id, ! AudioServer.is_bus_mute(bus_id))
 
 
+func _refresh_targets() -> void:
+	targets.clear()
+	var target_candidates = get_tree().get_nodes_in_group("Targets")
+	var viewport_size = get_viewport().get_visible_rect().size
+	
+	for i in range(target_candidates.size()):
+		var candidate = target_candidates[i]
+		var behind = camera.is_position_behind(candidate.global_position)
+		var candidate_screen_space_position = camera.unproject_position(candidate.global_position)
+		# FIXME Not sure this is working, seems like some farther candidates can't be selected
+		var targeting_range = player_fighter.targeting_range
+		var screen_point = Vector2(viewport_size.x / 2, viewport_size.y / 2)
+		var screen_center_position = camera.project_position(screen_point, targeting_range)
+		var screen_to_candidate_distance = (candidate.global_position - screen_center_position).length()
+		var x_position = absf(candidate_screen_space_position.x)
+		var y_position = absf(candidate_screen_space_position.y)
+		
+		if behind or x_position > viewport_size.x or y_position > viewport_size.y \
+				or screen_to_candidate_distance > targeting_range:
+			continue
+		
+		targets.append(candidate)
+
+
+func _set_target_candidates_shaders(highlighted : bool) -> void:
+	var next_pass = null
+	
+	for candidate in targets:
+		if candidate == target:
+			continue
+		
+		if highlighted:
+			var shader_material = ShaderMaterial.new()
+			shader_material.shader = target_candidate_shader
+			next_pass = shader_material
+		
+		candidate.material.next_pass = next_pass
+
+
+func _choose_target_from_candidates() -> void:
+	var candidate_with_best_dot : Node3D = null
+	var best_dot := 0.0
+	var viewport_size = get_viewport().get_visible_rect().size
+	var screen_center = Vector2(viewport_size.x / 2, viewport_size.y / 2)
+	var targeting_range = player_fighter.targeting_range
+	
+	for candidate in targets:
+		var screen_center_world = camera.project_position(screen_center, 0)
+		var targeting_range_endpoint = camera.project_position(screen_center, targeting_range)
+		var screen_normal = camera.project_ray_normal(screen_center)
+		var to_candidate = (candidate.global_position - screen_center_world).normalized()
+		var candidate_dot = to_candidate.dot(screen_normal)
+		
+		# Check if the object is actually visible and not obscured by another object
+		targeting_raycast.position = screen_center_world
+		targeting_raycast.target_position = targeting_raycast.to_local(targeting_range_endpoint)
+		targeting_raycast.force_raycast_update()
+		
+		if ! targeting_raycast.is_colliding() \
+				or targeting_raycast.get_collider() != candidate:
+			continue
+		
+		if candidate_dot > best_dot:
+			best_dot = candidate_dot
+			candidate_with_best_dot = candidate
+	
+	if candidate_with_best_dot:
+		target = candidate_with_best_dot
+
+
 func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
 	ui.set_throttle(percentage_of_max_throttle)
 	if percentage_of_max_throttle >= throttle_boost_activation_percentage \
@@ -39,11 +115,11 @@ func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
 		ui.show_speed_boost_vfx(false)
 
 
-func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, target: Node3D, firer: Node3D) -> void:
+func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_target: Node3D, firer: Node3D) -> void:
 	laser_bolts_container.add_child(laser_bolt)
 	laser_bolt.global_position = origin.global_position
 	laser_bolt.hit.connect(_on_laser_bolt_hit)
-	laser_bolt.fire(target, firer)
+	laser_bolt.fire(target if target else default_target, firer)
 
 
 func _on_cockpit_laser_overheat_changed(percentage_of_max_laser_overheat: float) -> void:
@@ -63,5 +139,32 @@ func _on_cockpit_target_selected(target):
 	ui.set_selected_target(target)
 
 
-func _on_cockpit_target_cleared(_target):
+func _on_cockpit_target_cleared():
+	if target:
+		target.material.next_pass = null
+	target = null
 	ui.clear_selected_target()
+
+
+func _on_cockpit_targeting_button_pressed() -> void:
+	if refresh_targets_timer.time_left == 0:
+		refresh_targets_timer.start()
+
+
+func _on_cockpit_targeting_button_released() -> void:
+	refresh_targets_timer.stop()
+	_set_target_candidates_shaders(false)
+
+
+func _on_refresh_targets_timer_timeout() -> void:
+	_set_target_candidates_shaders(false)
+	_refresh_targets()
+	_set_target_candidates_shaders(true)
+	_choose_target_from_candidates()
+	
+	if target:
+		ui.set_selected_target(target)
+		# FIXME Just saw a bug where this was being applied to more than one object, I think it happens if you're holding T and Q/E and then release T when the previous target is off-screen
+		var shader_material = ShaderMaterial.new()
+		shader_material.shader = targeted_shader
+		target.material.next_pass = shader_material

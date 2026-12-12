@@ -13,7 +13,8 @@ func _on_TweenOut_tween_completed(object, _key):
 	object.stop()
 
 
-func debug_raycast(position : Vector3, target : Vector3, width := 50, parent : Node3D = null) -> void:
+## target_position should just be the global_position of the thing you want it pointed at
+func debug_raycast(position : Vector3, target_position : Vector3, width := 50, ttl := 5.0, parent : Node3D = null) -> void:
 	if ! get_tree().debug_collisions_hint:
 		ProjectSettings.set_setting("debug/shapes/collision/draw_2d_outlines", true)
 	var raycast = RayCast3D.new()
@@ -21,7 +22,7 @@ func debug_raycast(position : Vector3, target : Vector3, width := 50, parent : N
 		parent = get_tree().current_scene
 	parent.add_child(raycast)
 	raycast.global_position = position
-	raycast.target_position = raycast.to_local(target)
+	raycast.target_position = raycast.to_local(target_position)
 	raycast.debug_shape_thickness = width
 	raycast.force_raycast_update()
-	get_tree().create_tween().tween_callback(raycast.queue_free).set_delay(5.0)
+	get_tree().create_tween().tween_callback(raycast.queue_free).set_delay(ttl)

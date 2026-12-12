@@ -29,6 +29,10 @@ window/size/viewport_height=1080
 
 enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
+[global_group]
+
+Targets=""
+
 [input]
 
 "Throttle Up"={
