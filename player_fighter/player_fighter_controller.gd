@@ -31,6 +31,7 @@ signal targets_cycled
 @export var laser_fire_rate := 0.5
 @export var laser_overheat_amount := 4.0
 @export var laser_cooldown_rate := 2.0
+@export_range(0.0, 1.0, 0.01) var targeting_dot_product_threshold := 0.95
 
 @onready var laser_tl := $LaserTL
 @onready var laser_tr := $LaserTR
@@ -267,47 +268,50 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	target_select_shapecast.force_shapecast_update()
 	if target_select_shapecast.is_colliding():
+		# Targeting will grab anything hit by the shapecast cone and then select
+		# what it thinks is the "best" target by comparing the distance to the
+		# player and the dot product between the reticle and the object being targeted.
 		for i in range(target_candidates.size()):
-			var candidate = target_candidates[i]
-			candidate.material.next_pass = null
+			var candidate = target_candidates[i].collider
+			if candidate != target:
+				candidate.material.next_pass = null
 		target_candidates.clear()
 		
-		# Targeting will grab anything hit by the shapecast cone and then select
-		# the object closest to the targeting reticle.
-		var collider_closest_to_reticle : Object = null
-		var greatest_dot := 0.0
-		
+		# First we need to get all the target candidates and their data
+		# FIXME Our shapecast is colliding at positions that makes it hard to predict what object will be selected, might be better to just grab every object visible to the camera with a raycast and not worry about distance
 		for i in range(target_select_shapecast.get_collision_count()):
 			var collider = target_select_shapecast.get_collider(i)
+			var collider_distance = (collider.global_position - target_select_shapecast.global_position).length()
+			var collision_point = target_select_shapecast.get_collision_point(i)
+			var to_collider = (collision_point - target_select_shapecast.global_position).normalized()
+			var shapecast_length = _get_target_select_shapecast_length()
+			var to_shapecast_end = ((target_select_shapecast.global_position \
+				+ -target_select_shapecast.global_basis.z * shapecast_length) - target_select_shapecast.global_position).normalized()
+			var collider_dot = to_shapecast_end.dot(to_collider)
+			
+			var collider_data = {
+				"collider": collider,
+				"distance": collider_distance,
+				"dot": collider_dot,
+			}
 			
 			if ! target:
-				target_candidates.append(collider)
+				target_candidates.append(collider_data)
 				var shader_mat = ShaderMaterial.new()
 				shader_mat.shader = target_candidate_highlight_shader
 				collider.material.next_pass = shader_mat
+		
+		if Input.is_action_just_released("Target Ahead"):
+			# Clear old target first, if it exists
+			if target:
+				target.material.next_pass = null
 			
-			if Input.is_action_just_released("Target Ahead"):
-				if ! collider_closest_to_reticle:
-					collider_closest_to_reticle = collider
-				var collision_point = target_select_shapecast.get_collision_point(i)
-				Util.debug_raycast(target_select_shapecast.global_position, collision_point, 100)
-				var to_collider = (collision_point - target_select_shapecast.global_position).normalized()
-				var shapecast_length = _get_target_select_shapecast_length()
-				var to_shapecast_end = ((target_select_shapecast.global_position \
-					+ -target_select_shapecast.global_basis.z * shapecast_length) - target_select_shapecast.global_position).normalized()
-				var collider_dot = to_shapecast_end.dot(to_collider)
-				if collider_dot > greatest_dot:
-					collider_closest_to_reticle = collider
-					greatest_dot = collider_dot
-				
-				# Target chosen, clear old target if it exists
-				if target:
-					target.material.next_pass = null
-				target = collider_closest_to_reticle
+			target = _choose_target()
+			
+			if target:
 				target_selected.emit(target)
 				var target_shader_material = ShaderMaterial.new()
 				target_shader_material.shader = target_shader
-				# FIXME This doesn't always get applied for some reason
 				target.material.next_pass = target_shader_material
 	
 	############################################################################
@@ -383,3 +387,29 @@ func _get_target_select_shapecast_length() -> float:
 		if point_length > shapecast_length:
 			shapecast_length = point_length
 	return shapecast_length
+
+
+func _choose_target() -> Node3D:
+	var chosen_target : Node3D = null
+	
+	if target_candidates.size() == 0:
+		return chosen_target
+	
+	var target_closest_to_player : Dictionary
+	var target_closest_to_reticle : Dictionary
+	
+	for i in range(target_candidates.size()):
+		var candidate = target_candidates[i]
+		
+		if ! target_closest_to_player or candidate.distance < target_closest_to_player.distance:
+			target_closest_to_player = candidate
+		
+		if ! target_closest_to_reticle or candidate.dot > target_closest_to_reticle.dot:
+			target_closest_to_reticle = candidate
+	
+	if target_closest_to_reticle.dot > targeting_dot_product_threshold:
+		chosen_target = target_closest_to_reticle.collider
+	else:
+		chosen_target = target_closest_to_player.collider
+	
+	return chosen_target
