@@ -179,35 +179,37 @@ func _physics_process(delta: float) -> void:
 	var roll_direction = Input.get_axis("Roll Port", "Roll Starboard")
 	var roll_axis = -global_basis.z.normalized()
 	var roll_rotation = delta * roll_speed * roll_direction
+	global_transform.basis = global_basis.rotated(roll_axis, roll_rotation)
 	
-	if roll_direction != 0:
-		# We're still rolling
-		# FIXME Do we need a timer for this? Wouldn't a tween make more sense? Wait, why did I do a tween AND a timer??
-		if roll_snap_timer.time_left > 0:
-			roll_snap_timer.stop()
-			if roll_tween and roll_tween.is_running():
-				roll_tween.kill()
-		global_transform.basis = global_basis.rotated(roll_axis, roll_rotation)
-		previous_roll_direction = roll_direction
-	elif previous_roll_direction != 0 and roll_snap_timer.time_left == 0:
-		# We've finished rolling, time to snap
-		var up_diff = rad_to_deg(acos(global_basis.y.dot(Vector3.UP)))
-		var mod = fmod(up_diff, roll_snap_increment)
-		if mod != 0:
-			# FIXME This is still a bit buggy sometimes, seems like it happens when the pitch is not leveled out
-			var right_diff = rad_to_deg(acos(global_basis.x.dot(Vector3.UP)))
-			var to_left = right_diff < 90.0
-			var num_of_roll_snap_increments = roundi(up_diff / roll_snap_increment)
-			var roll_angle = roll_snap_increment * num_of_roll_snap_increments
-			#print("up_diff: %f, to_left: %s, num_snap_inc: %d, angle: %f" % [up_diff, "true" if to_left else "false", num_of_roll_snap_increments, roll_angle])
-			roll_angle *= 1 if to_left else -1
-			roll_tween = get_tree().create_tween()
-			roll_tween.tween_property(self, "rotation:z", deg_to_rad(roll_angle), roll_snap_duration) \
-				# TODO This would look good on pitch and yaw as well maybe
-				.set_trans(Tween.TRANS_SPRING) \
-				.set_ease(Tween.EASE_OUT)
-			roll_snap_timer.start(roll_snap_duration)
-			previous_roll_direction = 0
+	# TODO Uncomment all of this when I get it working
+	#if roll_direction != 0:
+		## We're still rolling
+		## FIXME Do we need a timer for this? Wouldn't a tween make more sense? Wait, why did I do a tween AND a timer??
+		#if roll_snap_timer.time_left > 0:
+			#roll_snap_timer.stop()
+			#if roll_tween and roll_tween.is_running():
+				#roll_tween.kill()
+		#global_transform.basis = global_basis.rotated(roll_axis, roll_rotation)
+		#previous_roll_direction = roll_direction
+	#elif previous_roll_direction != 0 and roll_snap_timer.time_left == 0:
+		## We've finished rolling, time to snap
+		#var up_diff = rad_to_deg(acos(global_basis.y.dot(Vector3.UP)))
+		#var mod = fmod(up_diff, roll_snap_increment)
+		#if mod != 0:
+			## FIXME This is still a bit buggy sometimes, seems like it happens when the pitch is not leveled out
+			#var right_diff = rad_to_deg(acos(global_basis.x.dot(Vector3.UP)))
+			#var to_left = right_diff < 90.0
+			#var num_of_roll_snap_increments = roundi(up_diff / roll_snap_increment)
+			#var roll_angle = roll_snap_increment * num_of_roll_snap_increments
+			##print("up_diff: %f, to_left: %s, num_snap_inc: %d, angle: %f" % [up_diff, "true" if to_left else "false", num_of_roll_snap_increments, roll_angle])
+			#roll_angle *= 1 if to_left else -1
+			#roll_tween = get_tree().create_tween()
+			#roll_tween.tween_property(self, "rotation:z", deg_to_rad(roll_angle), roll_snap_duration) \
+				## TODO This would look good on pitch and yaw as well maybe
+				#.set_trans(Tween.TRANS_SPRING) \
+				#.set_ease(Tween.EASE_OUT)
+			#roll_snap_timer.start(roll_snap_duration)
+			#previous_roll_direction = 0
 	
 	############################################################################
 	# HANDLE PITCH AND YAW
@@ -265,53 +267,6 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	if Input.is_action_pressed("Target Ahead"):
 		targeting_button_pressed.emit()
-	#target_select_shapecast.force_shapecast_update()
-	#if target_select_shapecast.is_colliding():
-		## Targeting will grab anything hit by the shapecast cone and then select
-		## what it thinks is the "best" target by comparing the distance to the
-		## player and the dot product between the reticle and the object being targeted.
-		#for i in range(target_candidates.size()):
-			#var candidate = target_candidates[i].collider
-			#if candidate != target:
-				#candidate.material.next_pass = null
-		#target_candidates.clear()
-		#
-		## First we need to get all the target candidates and their data
-		## FIXME Our shapecast is colliding at positions that makes it hard to predict what object will be selected, might be better to just grab every object visible to the camera with a raycast and not worry about distance
-		#for i in range(target_select_shapecast.get_collision_count()):
-			#var collider = target_select_shapecast.get_collider(i)
-			#var collider_distance = (collider.global_position - target_select_shapecast.global_position).length()
-			#var collision_point = target_select_shapecast.get_collision_point(i)
-			#var to_collider = (collision_point - target_select_shapecast.global_position).normalized()
-			#var shapecast_length = _get_target_select_shapecast_length()
-			#var to_shapecast_end = ((target_select_shapecast.global_position \
-				#+ -target_select_shapecast.global_basis.z * shapecast_length) - target_select_shapecast.global_position).normalized()
-			#var collider_dot = to_shapecast_end.dot(to_collider)
-			#
-			#var collider_data = {
-				#"collider": collider,
-				#"distance": collider_distance,
-				#"dot": collider_dot,
-			#}
-			#
-			#if ! target:
-				#target_candidates.append(collider_data)
-				#var shader_mat = ShaderMaterial.new()
-				#shader_mat.shader = target_candidate_highlight_shader
-				#collider.material.next_pass = shader_mat
-		#
-		#if Input.is_action_just_released("Target Ahead"):
-			## Clear old target first, if it exists
-			#if target:
-				#target.material.next_pass = null
-			#
-			#target = _choose_target()
-			#
-			#if target:
-				#target_selected.emit(target)
-				#var target_shader_material = ShaderMaterial.new()
-				#target_shader_material.shader = target_shader
-				#target.material.next_pass = target_shader_material
 	
 	############################################################################
 	# APPLY VELOCITY AND CHECK FOR COLLISIONS
