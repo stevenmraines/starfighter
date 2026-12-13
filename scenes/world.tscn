@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_w7kh3"]
 [ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://enemy_fighter/tie.tscn" id="7_q5onr"]
 [ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://music/Star Wars V - Hoth Battle soundtrack.mp3" id="9_w7kh3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
@@ -191,20 +192,31 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
 script = ExtResource("2_4mrxx")
 follow_mode = 2
-follow_target = NodePath("../Cockpit")
+follow_target = NodePath("../Entities/Cockpit")
 look_at_mode = 1
-look_at_target = NodePath("../Cockpit")
+look_at_target = NodePath("../Entities/Cockpit")
 tween_resource = SubResource("Resource_e3hyu")
 camera_3d_resource = SubResource("Resource_q5onr")
-up_target = NodePath("../Cockpit")
+up_target = NodePath("../Entities/Cockpit")
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
-[node name="Cockpit" parent="." unique_id=256868047 instance=ExtResource("2_rwgxs")]
+[node name="Entities" type="Node3D" parent="." unique_id=223574119]
+
+[node name="Cockpit" parent="Entities" unique_id=256868047 instance=ExtResource("2_rwgxs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
 targeting_range = 3000.0
+
+[node name="TieFighter" parent="Entities" unique_id=1386573940 instance=ExtResource("7_q5onr")]
+transform = Transform3D(19.999998, 0, -34.641014, 0, 40, 0, 34.641014, 0, 19.999998, 1697, 1843, -2215)
+
+[node name="TieFighter2" parent="Entities" unique_id=167485312 instance=ExtResource("7_q5onr")]
+transform = Transform3D(28.284271, 0, 28.284267, 0, 40, 0, -28.284267, 0, 28.284271, 47, 936, -3897)
+
+[node name="TieFighter3" parent="Entities" unique_id=341132757 instance=ExtResource("7_q5onr")]
+transform = Transform3D(-34.641014, 0, -19.999998, 0, 40.000004, 0, 19.999998, 0, -34.641014, 5750, 355, 38)
 
 [node name="LaserBoltsContainer" type="Node3D" parent="." unique_id=1070767696]
 
@@ -238,7 +250,7 @@ collision_mask = 5
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Ground2/StaticBody3D" unique_id=1832739307]
 shape = SubResource("ConcavePolygonShape3D_pybca")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Terrain" unique_id=896718782 groups=["Targets"]]
+[node name="CSGBox3D" type="CSGBox3D" parent="Terrain" unique_id=896718782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 606.46497, 1033.0767, -45.97461)
 use_collision = true
 collision_layer = 10
@@ -246,7 +258,7 @@ collision_mask = 5
 size = Vector3(500, 2000, 500)
 material = SubResource("StandardMaterial3D_w7kh3")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Terrain" unique_id=973792404 groups=["Targets"]]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Terrain" unique_id=973792404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4103, 1000, -3902)
 use_collision = true
 collision_layer = 10
@@ -254,7 +266,7 @@ collision_mask = 5
 size = Vector3(500, 2000, 500)
 material = SubResource("StandardMaterial3D_e3hyu")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Terrain" unique_id=980244523 groups=["Targets"]]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Terrain" unique_id=980244523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3584, 500, 2449)
 use_collision = true
 collision_layer = 10
@@ -262,7 +274,7 @@ collision_mask = 5
 size = Vector3(500, 1000, 500)
 material = SubResource("StandardMaterial3D_q5onr")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="Terrain" unique_id=601848667 groups=["Targets"]]
+[node name="CSGBox3D5" type="CSGBox3D" parent="Terrain" unique_id=601848667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 500, 1125)
 use_collision = true
 collision_layer = 10
@@ -270,7 +282,7 @@ collision_mask = 5
 size = Vector3(500, 1000, 500)
 material = SubResource("StandardMaterial3D_jhx03")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="Terrain" unique_id=2020364711 groups=["Targets"]]
+[node name="CSGBox3D6" type="CSGBox3D" parent="Terrain" unique_id=2020364711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 750, 2819)
 use_collision = true
 collision_layer = 10
@@ -278,7 +290,7 @@ collision_mask = 5
 size = Vector3(500, 1500, 500)
 material = SubResource("StandardMaterial3D_o8fc1")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Terrain" unique_id=1519891159 groups=["Targets"]]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Terrain" unique_id=1519891159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2520, 375, -2908)
 use_collision = true
 collision_layer = 10
@@ -286,7 +298,7 @@ collision_mask = 5
 size = Vector3(500, 750, 500)
 material = SubResource("StandardMaterial3D_xo05s")
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="Terrain" unique_id=1619867418 groups=["Targets"]]
+[node name="CSGBox3D7" type="CSGBox3D" parent="Terrain" unique_id=1619867418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -498, 750, -2908)
 use_collision = true
 collision_layer = 10
@@ -294,7 +306,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_dss4m")
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="Terrain" unique_id=557427528 groups=["Targets"]]
+[node name="CSGBox3D8" type="CSGBox3D" parent="Terrain" unique_id=557427528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1433, 750, -2908)
 use_collision = true
 collision_layer = 10
@@ -302,7 +314,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_7t5mc")
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="Terrain" unique_id=1908606386 groups=["Targets"]]
+[node name="CSGBox3D9" type="CSGBox3D" parent="Terrain" unique_id=1908606386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265, 750, -2257)
 use_collision = true
 collision_layer = 10
@@ -310,7 +322,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_lakw3")
 
-[node name="CSGBox3D10" type="CSGBox3D" parent="Terrain" unique_id=1947199614 groups=["Targets"]]
+[node name="CSGBox3D10" type="CSGBox3D" parent="Terrain" unique_id=1947199614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1200, 750, -2257)
 use_collision = true
 collision_layer = 10
@@ -318,7 +330,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_pm21f")
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="Terrain" unique_id=1457048963 groups=["Targets"]]
+[node name="CSGBox3D11" type="CSGBox3D" parent="Terrain" unique_id=1457048963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -665, 750, -1451)
 use_collision = true
 collision_layer = 10
@@ -326,7 +338,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_2lf6f")
 
-[node name="CSGBox3D12" type="CSGBox3D" parent="Terrain" unique_id=1949757476 groups=["Targets"]]
+[node name="CSGBox3D12" type="CSGBox3D" parent="Terrain" unique_id=1949757476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1600, 750, -1451)
 use_collision = true
 collision_layer = 10
@@ -334,7 +346,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_7iits")
 
-[node name="CSGBox3D13" type="CSGBox3D" parent="Terrain" unique_id=1129812281 groups=["Targets"]]
+[node name="CSGBox3D13" type="CSGBox3D" parent="Terrain" unique_id=1129812281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -432, 750, -800)
 use_collision = true
 collision_layer = 10
@@ -342,7 +354,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_oo54l")
 
-[node name="CSGBox3D14" type="CSGBox3D" parent="Terrain" unique_id=174563343 groups=["Targets"]]
+[node name="CSGBox3D14" type="CSGBox3D" parent="Terrain" unique_id=174563343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1367, 750, -800)
 use_collision = true
 collision_layer = 10
@@ -350,7 +362,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_kpybi")
 
-[node name="CSGBox3D15" type="CSGBox3D" parent="Terrain" unique_id=1743425680 groups=["Targets"]]
+[node name="CSGBox3D15" type="CSGBox3D" parent="Terrain" unique_id=1743425680]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -899.5, 750, 1292.5)
 use_collision = true
 collision_layer = 10
@@ -358,7 +370,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_ctatt")
 
-[node name="CSGBox3D16" type="CSGBox3D" parent="Terrain" unique_id=458846182 groups=["Targets"]]
+[node name="CSGBox3D16" type="CSGBox3D" parent="Terrain" unique_id=458846182]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -899.5, 750, 357.5)
 use_collision = true
 collision_layer = 10
@@ -366,7 +378,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_xgqkh")
 
-[node name="CSGBox3D17" type="CSGBox3D" parent="Terrain" unique_id=30704112 groups=["Targets"]]
+[node name="CSGBox3D17" type="CSGBox3D" parent="Terrain" unique_id=30704112]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -65.5, 750, 1806.5)
 use_collision = true
 collision_layer = 10
@@ -374,7 +386,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_munwf")
 
-[node name="CSGBox3D18" type="CSGBox3D" parent="Terrain" unique_id=1663287736 groups=["Targets"]]
+[node name="CSGBox3D18" type="CSGBox3D" parent="Terrain" unique_id=1663287736]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -65.5, 750, 871.5)
 use_collision = true
 collision_layer = 10
@@ -382,7 +394,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_ts3gi")
 
-[node name="CSGBox3D19" type="CSGBox3D" parent="Terrain" unique_id=88642943 groups=["Targets"]]
+[node name="CSGBox3D19" type="CSGBox3D" parent="Terrain" unique_id=88642943]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 818.5, 750, 2161.5)
 use_collision = true
 collision_layer = 10
@@ -390,7 +402,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_0nbtd")
 
-[node name="CSGBox3D20" type="CSGBox3D" parent="Terrain" unique_id=1534503844 groups=["Targets"]]
+[node name="CSGBox3D20" type="CSGBox3D" parent="Terrain" unique_id=1534503844]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 818.5, 750, 1226.5)
 use_collision = true
 collision_layer = 10
@@ -398,7 +410,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_37qwj")
 
-[node name="CSGBox3D21" type="CSGBox3D" parent="Terrain" unique_id=980101526 groups=["Targets"]]
+[node name="CSGBox3D21" type="CSGBox3D" parent="Terrain" unique_id=980101526]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1656.5, 750, 1851.5)
 use_collision = true
 collision_layer = 10
@@ -406,7 +418,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_navra")
 
-[node name="CSGBox3D22" type="CSGBox3D" parent="Terrain" unique_id=270047249 groups=["Targets"]]
+[node name="CSGBox3D22" type="CSGBox3D" parent="Terrain" unique_id=270047249]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1656.5, 750, 916.5)
 use_collision = true
 collision_layer = 10
@@ -414,7 +426,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_luhhm")
 
-[node name="CSGBox3D23" type="CSGBox3D" parent="Terrain" unique_id=175677446 groups=["Targets"]]
+[node name="CSGBox3D23" type="CSGBox3D" parent="Terrain" unique_id=175677446]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2657.5, 750, 1570.5)
 use_collision = true
 collision_layer = 10
@@ -422,7 +434,7 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_fh13f")
 
-[node name="CSGBox3D24" type="CSGBox3D" parent="Terrain" unique_id=995706319 groups=["Targets"]]
+[node name="CSGBox3D24" type="CSGBox3D" parent="Terrain" unique_id=995706319]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2657.5, 750, 635.5)
 use_collision = true
 collision_layer = 10
@@ -445,9 +457,9 @@ one_shot = true
 
 [node name="Main" parent="UI" unique_id=1378360412 instance=ExtResource("4_k0juu")]
 
-[connection signal="laser_fired" from="Cockpit" to="." method="_on_cockpit_laser_fired"]
-[connection signal="laser_overheat_changed" from="Cockpit" to="." method="_on_cockpit_laser_overheat_changed"]
-[connection signal="target_cleared" from="Cockpit" to="." method="_on_cockpit_target_cleared"]
-[connection signal="targeting_button_pressed" from="Cockpit" to="." method="_on_cockpit_targeting_button_pressed"]
-[connection signal="targeting_button_released" from="Cockpit" to="." method="_on_cockpit_targeting_button_released"]
+[connection signal="laser_fired" from="Entities/Cockpit" to="." method="_on_cockpit_laser_fired"]
+[connection signal="laser_overheat_changed" from="Entities/Cockpit" to="." method="_on_cockpit_laser_overheat_changed"]
+[connection signal="target_cleared" from="Entities/Cockpit" to="." method="_on_cockpit_target_cleared"]
+[connection signal="targeting_button_pressed" from="Entities/Cockpit" to="." method="_on_cockpit_targeting_button_pressed"]
+[connection signal="targeting_button_released" from="Entities/Cockpit" to="." method="_on_cockpit_targeting_button_released"]
 [connection signal="timeout" from="Timers/RefreshTargetsTimer" to="." method="_on_refresh_targets_timer_timeout"]

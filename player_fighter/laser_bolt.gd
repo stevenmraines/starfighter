@@ -1,8 +1,9 @@
 extends Node3D
 class_name LaserBolt
 
-signal hit(collider : Object, collision_point : Vector3, collision_fx_scene : PackedScene)
+signal hit(laser_bolt : LaserBolt, collider : Object, collision_point : Vector3, collision_fx_scene : PackedScene)
 
+@export var base_damage := 10.0
 @export var speed := 1000.0
 @export var collision_fx_scene : PackedScene
 
@@ -35,7 +36,7 @@ func _physics_process(delta: float) -> void:
 		for i in range(shapecast.get_collision_count()):
 			var collider = shapecast.get_collider(i)
 			var hit_point = shapecast.get_collision_point(i)
-			hit.emit(collider, hit_point, collision_fx_scene)
+			hit.emit(self, collider, hit_point, collision_fx_scene)
 		queue_free()
 		return
 	

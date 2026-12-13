@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dhu0l1qt37ndf"]
+
+[ext_resource type="Script" uid="uid://cqbnehpcvp7tu" path="res://enemy_fighter/tie_fighter.gd" id="1_py6ix"]
+[ext_resource type="PackedScene" uid="uid://c1kc0m7tkitww" path="res://enemy_fighter/tie_mesh.tscn" id="1_sqail"]
+[ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://sound_effects/Dynamite Explosion 1.mp3" id="3_2otqw"]
+[ext_resource type="AudioStream" uid="uid://dypvko31o26hw" path="res://sound_effects/EXPLOSION Bang Blast 02.wav" id="4_m7fab"]
+[ext_resource type="AudioStream" uid="uid://6gnhmdl1pijm" path="res://sound_effects/EXPLOSION Bang Blast 03.wav" id="5_7s5ad"]
+[ext_resource type="PackedScene" uid="uid://dounen65h0ov5" path="res://player_fighter/laser_explosion_fx.tscn" id="6_m7fab"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sqail"]
+radius = 0.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sqail"]
+size = Vector3(1, 5, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_py6ix"]
+size = Vector3(1, 5, 3.8)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6c10l"]
+streams_count = 3
+stream_0/stream = ExtResource("3_2otqw")
+stream_1/stream = ExtResource("4_m7fab")
+stream_2/stream = ExtResource("5_7s5ad")
+
+[node name="TieFighter" type="CharacterBody3D" unique_id=1386573940 groups=["Targets"]]
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 0, 0)
+collision_layer = 9
+collision_mask = 15
+script = ExtResource("1_py6ix")
+
+[node name="Mesh" parent="." unique_id=1761659965 instance=ExtResource("1_sqail")]
+
+[node name="CockpitCollisionShape" type="CollisionShape3D" parent="." unique_id=1528952726]
+shape = SubResource("SphereShape3D_sqail")
+
+[node name="LeftWingCollisionShape" type="CollisionShape3D" parent="." unique_id=1156515722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, 0)
+shape = SubResource("BoxShape3D_sqail")
+
+[node name="RightWingCollisionShape" type="CollisionShape3D" parent="." unique_id=291917470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 0)
+shape = SubResource("BoxShape3D_py6ix")
+
+[node name="SFXPlayers" type="Node3D" parent="." unique_id=960595412]
+
+[node name="ExplosionSFXPlayer" type="AudioStreamPlayer3D" parent="SFXPlayers" unique_id=905065275]
+stream = SubResource("AudioStreamRandomizer_6c10l")
+volume_db = 50.0
+
+[node name="ExplosionFXEmitter" parent="." unique_id=1808616371 instance=ExtResource("6_m7fab")]
+
+[editable path="Mesh"]

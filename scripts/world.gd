@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var camera := $Camera3D
 @onready var terrain := $Terrain
-@onready var player_fighter := $Cockpit
+@onready var player_fighter := $Entities/Cockpit
 @onready var laser_bolts_container := $LaserBoltsContainer
 @onready var collision_fx_container := $CollisionFXContainer
 @onready var targeting_raycast := $TargetingRaycast
@@ -44,16 +44,14 @@ func _refresh_targets() -> void:
 		var candidate = target_candidates[i]
 		var behind = camera.is_position_behind(candidate.global_position)
 		var candidate_screen_space_position = camera.unproject_position(candidate.global_position)
-		# FIXME Not sure this is working, seems like some farther candidates can't be selected
-		var targeting_range = player_fighter.targeting_range
 		var screen_point = Vector2(viewport_size.x / 2, viewport_size.y / 2)
-		var screen_center_position = camera.project_position(screen_point, targeting_range)
+		var screen_center_position = camera.project_position(screen_point, 0)
 		var screen_to_candidate_distance = (candidate.global_position - screen_center_position).length()
 		var x_position = absf(candidate_screen_space_position.x)
 		var y_position = absf(candidate_screen_space_position.y)
 		
 		if behind or x_position > viewport_size.x or y_position > viewport_size.y \
-				or screen_to_candidate_distance > targeting_range:
+				or screen_to_candidate_distance > player_fighter.targeting_range:
 			continue
 		
 		targets.append(candidate)
@@ -71,7 +69,10 @@ func _set_target_candidates_shaders(highlighted : bool) -> void:
 			shader_material.shader = target_candidate_shader
 			next_pass = shader_material
 		
-		candidate.material.next_pass = next_pass
+		if "apply_material" in candidate:
+			candidate.apply_material(next_pass)
+		else:
+			candidate.material.next_pass = next_pass
 
 
 func _choose_target_from_candidates() -> void:
@@ -126,7 +127,9 @@ func _on_cockpit_laser_overheat_changed(percentage_of_max_laser_overheat: float)
 	ui.set_laser_overheat(percentage_of_max_laser_overheat)
 
 
-func _on_laser_bolt_hit(_collider : Object, collision_point : Vector3, collision_fx_scene : PackedScene) -> void:
+func _on_laser_bolt_hit(laser_bolt : LaserBolt, collider : Object, collision_point : Vector3, collision_fx_scene : PackedScene) -> void:
+	if "take_damage" in collider:
+		collider.take_damage(laser_bolt.base_damage)
 	var collision_fx_emitter = collision_fx_scene.instantiate()
 	collision_fx_container.add_child(collision_fx_emitter)
 	collision_fx_emitter.global_position = collision_point
@@ -135,13 +138,16 @@ func _on_laser_bolt_hit(_collider : Object, collision_point : Vector3, collision
 	collision_fx_emitter.queue_free()
 
 
-func _on_cockpit_target_selected(target):
-	ui.set_selected_target(target)
+func _on_cockpit_target_selected(selected_target):
+	ui.set_selected_target(selected_target)
 
 
 func _on_cockpit_target_cleared():
 	if target:
-		target.material.next_pass = null
+		if "clear_material" in target:
+			target.clear_material()
+		else:
+			target.material.next_pass = null
 	target = null
 	ui.clear_selected_target()
 
@@ -167,4 +173,8 @@ func _on_refresh_targets_timer_timeout() -> void:
 		# FIXME Just saw a bug where this was being applied to more than one object, I think it happens if you're holding T and Q/E and then release T when the previous target is off-screen
 		var shader_material = ShaderMaterial.new()
 		shader_material.shader = targeted_shader
-		target.material.next_pass = shader_material
+		
+		if "apply_material" in target:
+			target.apply_material(shader_material)
+		else:
+			target.material.next_pass = shader_material
