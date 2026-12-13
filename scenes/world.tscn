@@ -183,6 +183,9 @@ camera_boost_noise_amplitude = 4.0
 camera_boost_noise_frequency = 8.0
 camera_hit_noise_amplitude = 8.0
 camera_hit_noise_frequency = 8.0
+camera_fighter_destroyed_noise_amplitude = 32.0
+camera_fighter_destroyed_noise_frequency = 8.0
+camera_fighter_destroyed_noise_distance = 1000.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1866319374]
 environment = SubResource("Environment_k0juu")

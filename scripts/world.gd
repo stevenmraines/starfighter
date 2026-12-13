@@ -6,6 +6,9 @@ extends Node3D
 @export var camera_boost_noise_frequency := 2.0
 @export var camera_hit_noise_amplitude := 30.0
 @export var camera_hit_noise_frequency := 4.0
+@export var camera_fighter_destroyed_noise_amplitude := 30.0
+@export var camera_fighter_destroyed_noise_frequency := 4.0
+@export var camera_fighter_destroyed_noise_distance := 30.0
 
 @onready var camera := $Camera3D
 @onready var cockpit_phantom_camera := $CockpitPhantomCamera
@@ -212,6 +215,7 @@ func _on_fighter_destroyed(fighter : Node3D) -> void:
 	if fighter == target:
 		_on_cockpit_target_cleared()
 	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)
+	_apply_camera_fighter_destroyed_noise(fighter)
 
 
 func _apply_camera_idle_noise() -> void:
@@ -225,7 +229,7 @@ func _apply_camera_idle_noise() -> void:
 			"amplitude", \
 			camera_idle_noise_amplitude, \
 			0.5 \
-		)
+		).set_ease(Tween.EASE_OUT)
 	get_tree().create_tween() \
 		.tween_property( \
 			cockpit_phantom_camera.noise, \
@@ -263,14 +267,59 @@ func _apply_camera_hit_noise() -> void:
 			"amplitude", \
 			camera_hit_noise_amplitude, \
 			0.1 \
-		)
+		).set_ease(Tween.EASE_OUT)
 	get_tree().create_tween() \
 		.tween_property( \
 			cockpit_phantom_camera.noise, \
 			"frequency", \
 			camera_hit_noise_frequency, \
 			0.1 \
-		)
+		).set_ease(Tween.EASE_OUT)
+
+
+func _apply_camera_fighter_destroyed_noise(fighter : Node3D) -> void:
+	var previous_amplitude = cockpit_phantom_camera.noise.amplitude
+	var previous_frequency = cockpit_phantom_camera.noise.frequency
+	var distance_to_fighter = (fighter.global_position - player_fighter.global_position).length()
+	var percentage_of_distance = distance_to_fighter / camera_fighter_destroyed_noise_distance
+	var amplitude = camera_fighter_destroyed_noise_amplitude \
+		* (1 - percentage_of_distance)
+	
+	var tween = get_tree().create_tween() \
+		.tween_property( \
+			cockpit_phantom_camera.noise, \
+			"amplitude", \
+			amplitude, \
+			0.1 \
+		).set_ease(Tween.EASE_OUT)
+	
+	get_tree().create_tween() \
+		.tween_property( \
+			cockpit_phantom_camera.noise, \
+			"frequency", \
+			camera_fighter_destroyed_noise_frequency, \
+			0.1 \
+		).set_ease(Tween.EASE_OUT)
+	
+	await tween.finished
+	cockpit_phantom_camera.noise.amplitude = previous_amplitude
+	cockpit_phantom_camera.noise.frequency = previous_frequency
+	
+	get_tree().create_tween() \
+		.tween_property( \
+			cockpit_phantom_camera.noise, \
+			"amplitude", \
+			previous_amplitude, \
+			1.0 \
+		).set_ease(Tween.EASE_IN)
+	
+	get_tree().create_tween() \
+		.tween_property( \
+			cockpit_phantom_camera.noise, \
+			"frequency", \
+			previous_frequency, \
+			1.0 \
+		).set_ease(Tween.EASE_IN)
 
 
 func _stop_camera_noise() -> void:
