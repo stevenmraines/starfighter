@@ -6,7 +6,11 @@ signal hit(laser_bolt : LaserBolt, collider : Object, collision_point : Vector3,
 @export var base_damage := 10.0
 @export var speed := 1000.0
 @export var collision_fx_scene : PackedScene
+@export var player_bolt_color := Color(1.0,0,0)
+@export var enemy_bolt_color := Color(0.29,1.0,0)
+@export var is_player_bolt := false
 
+@onready var mesh := $MeshInstance3D
 @onready var shapecast := $ShapeCast3D
 @onready var ttl_timer := $TTLTimer
 
@@ -14,6 +18,12 @@ var target : Node3D
 var target_position : Vector3
 var fired := false
 var firer : Node3D
+
+
+func _ready() -> void:
+	var bolt_color = player_bolt_color if is_player_bolt else enemy_bolt_color
+	mesh.get_surface_override_material(0).albedo_color = bolt_color
+	mesh.get_surface_override_material(0).emission = bolt_color
 
 
 func fire(t : Node3D, f : Node3D) -> void:

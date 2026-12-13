@@ -39,6 +39,10 @@ func _ready() -> void:
 	for node in $Entities.get_children():
 		if "destroyed" in node:
 			node.destroyed.connect(_on_fighter_destroyed)
+		if "set_player" in node:
+			node.set_player(player_fighter)
+		if node is TieFighter:
+			node.laser_fired.connect(_on_tie_fighter_laser_fired)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -160,6 +164,9 @@ func _on_cockpit_laser_overheat_changed(percentage_of_max_laser_overheat: float)
 func _on_laser_bolt_hit(laser_bolt : LaserBolt, collider : Object, collision_point : Vector3, collision_fx_scene : PackedScene) -> void:
 	if "take_damage" in collider:
 		collider.take_damage(laser_bolt.base_damage)
+	if collider == player_fighter:
+		# FIXME I'm noticing now that the camera shake seems to be shaking the cockpit/dashboard and not the camera itself
+		_apply_camera_hit_noise()
 	var collision_fx_emitter = collision_fx_scene.instantiate()
 	collision_fx_container.add_child(collision_fx_emitter)
 	collision_fx_emitter.global_position = collision_point
@@ -209,6 +216,13 @@ func _on_refresh_targets_timer_timeout() -> void:
 			target.apply_material(shader_material)
 		else:
 			target.material.next_pass = shader_material
+
+
+func _on_tie_fighter_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_target: Node3D, firer: Node3D) -> void:
+	laser_bolts_container.add_child(laser_bolt)
+	laser_bolt.global_position = origin.global_position
+	laser_bolt.hit.connect(_on_laser_bolt_hit)
+	laser_bolt.fire(default_target, firer)
 
 
 func _on_fighter_destroyed(fighter : Node3D) -> void:
@@ -331,3 +345,7 @@ func _stop_camera_noise() -> void:
 		.tween_property(cockpit_phantom_camera.noise, "amplitude", 0, 0.3)
 	get_tree().create_tween() \
 		.tween_property(cockpit_phantom_camera.noise, "frequency", camera_idle_noise_frequency, 0.3)
+
+
+func _on_cockpit_damage_taken(health, _damage):
+	ui.set_health(health)

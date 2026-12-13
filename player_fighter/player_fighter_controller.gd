@@ -7,8 +7,10 @@ signal targeting_button_pressed
 signal targeting_button_released
 signal target_cleared
 signal targets_cycled
+signal damage_taken(health : float, damage : float)
 
 @export_category("Movement")
+@export var collision_damage := 10.0
 @export var max_throttle := 1000.0
 @export var throttle_increment := 10.0
 @export var throttle_speed : Curve
@@ -71,7 +73,10 @@ var yaw_direction := 0.0
 var laser_bolts := []
 var current_laser_index := 0
 var laser_indices := {}
-var laser_heat := 0.0
+var laser_heat := 0.
+
+# Misc
+var health := 100.0
 
 
 func _ready() -> void:
@@ -279,18 +284,22 @@ func _physics_process(delta: float) -> void:
 	
 	if collisions:
 		for i in range(collisions.get_collision_count()):
+			# TODO Scale this according to collision speed
+			take_damage(collision_damage)
 			var normal = collisions.get_normal(i)
 			var collision_speed = velocity.length()
 			var collision_rotation = deg_to_rad(90) * delta * collision_speed
 			velocity = velocity.bounce(normal)
 			# FIXME Figure out a more sophisticated way to get this rotation
-			global_transform.basis = global_basis.rotated(velocity.normalized(), collision_rotation)
+			if velocity != Vector3.ZERO:
+				global_transform.basis = global_basis.rotated(velocity.normalized(), collision_rotation)
 
 
 func _spawn_in_laser_bolts() -> void:
 	for i in range(4):
 		var laser_bolt = laser_bolt_scene.instantiate()
 		laser_bolts.append(laser_bolt)
+		laser_bolt.is_player_bolt = true
 		laser_bolt.visible = false
 
 
@@ -331,3 +340,10 @@ func _fire_laser() -> void:
 
 func _on_laser_overheat_timer_timeout():
 	laser_cooldown_begin_sfx_player.play()
+
+
+func take_damage(damage : float) -> void:
+	health = max(0, health - damage)
+	damage_taken.emit(health, damage)
+	if health == 0:
+		print("you died")

@@ -9,6 +9,7 @@ extends Control
 
 @onready var speed_boost_vfx := %SpeedBoostVFX
 @onready var throttle_progress_bar := %ThrottleProgressBar
+@onready var health_progress_bar := %HealthProgressBar
 @onready var laser_overheat_progress_bar := %LaserOverheatProgressBar
 @onready var target_name_label := %TargetNameLabel
 @onready var enemy_direction_icons := $EnemyDirectionIcons
@@ -17,6 +18,10 @@ extends Control
 
 func set_throttle(percentage_of_max_throttle : float) -> void:
 	throttle_progress_bar.value = percentage_of_max_throttle
+
+
+func set_health(percentage_of_max_health : float) -> void:
+	health_progress_bar.value = percentage_of_max_health
 
 
 func set_laser_overheat(percentage_of_max_laser_overheat : float) -> void:

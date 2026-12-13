@@ -477,6 +477,7 @@ one_shot = true
 
 [node name="Main" parent="UI" unique_id=1378360412 instance=ExtResource("4_k0juu")]
 
+[connection signal="damage_taken" from="Entities/Cockpit" to="." method="_on_cockpit_damage_taken"]
 [connection signal="laser_fired" from="Entities/Cockpit" to="." method="_on_cockpit_laser_fired"]
 [connection signal="laser_overheat_changed" from="Entities/Cockpit" to="." method="_on_cockpit_laser_overheat_changed"]
 [connection signal="target_cleared" from="Entities/Cockpit" to="." method="_on_cockpit_target_cleared"]

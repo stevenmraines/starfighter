@@ -27,6 +27,9 @@ bg_color = Color(0.20174119, 0.6241303, 0.9999978, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5cxw"]
 bg_color = Color(1, 0.2, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0dwhk"]
+bg_color = Color(1, 0, 0, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0dwhk"]
 shader = ExtResource("2_aac20")
 shader_parameter/color = Color(255, 255, 255, 1)
@@ -62,33 +65,56 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=788280621]
+[node name="MarginContainerLeft" type="MarginContainer" parent="HBoxContainer" unique_id=788280621]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 2
 theme_override_constants/margin_left = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="ThrottleProgressBar" type="ProgressBar" parent="HBoxContainer/MarginContainer" unique_id=1964813675]
+[node name="ThrottleProgressBar" type="ProgressBar" parent="HBoxContainer/MarginContainerLeft" unique_id=1964813675]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 25)
+custom_minimum_size = Vector2(40, 350)
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_styles/fill = SubResource("StyleBoxFlat_u7n8c")
+fill_mode = 3
 
-[node name="MarginContainer3" type="MarginContainer" parent="HBoxContainer" unique_id=2060455944]
+[node name="MarginContainerRight" type="MarginContainer" parent="HBoxContainer" unique_id=811601236]
 layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=811601236]
-layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 10
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="LaserOverheatProgressBar" type="ProgressBar" parent="HBoxContainer/MarginContainer2" unique_id=2052959829]
+[node name="LaserOverheatProgressBar" type="ProgressBar" parent="HBoxContainer/MarginContainerRight" unique_id=2052959829]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 350)
 layout_mode = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_f5cxw")
+fill_mode = 3
+
+[node name="MarginContainerCenter" type="MarginContainer" parent="." unique_id=2060455944]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -318.5
+offset_top = -375.0
+offset_right = 318.5
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="HealthProgressBar" type="ProgressBar" parent="MarginContainerCenter" unique_id=414367302]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/fill = SubResource("StyleBoxFlat_0dwhk")
+value = 100.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=714515265]
 material = SubResource("ShaderMaterial_0dwhk")
