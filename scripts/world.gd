@@ -22,6 +22,7 @@ extends Node3D
 @onready var ui := $UI/Main
 @onready var battle_music_player := $Audio/BattleMusicPlayer
 @onready var death_music_player := $Audio/DeathMusicPlayer
+@onready var death_sfx_player := $Audio/DeathSFXPlayer
 @onready var target_candidate_shader := load("res://shaders/target_candidate.gdshader")
 @onready var targeted_shader := load("res://shaders/targeted.gdshader")
 
@@ -352,8 +353,9 @@ func _stop_camera_noise() -> void:
 func _on_cockpit_damage_taken(health, _damage):
 	ui.set_health(health)
 	if health == 0:
+		death_sfx_player.play()
 		player_fighter.process_mode = Node.PROCESS_MODE_DISABLED
-		var timer = get_tree().create_timer(0.8)
+		var timer = get_tree().create_timer(1.2)
 		await timer.timeout
 		process_mode = Node.PROCESS_MODE_DISABLED
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

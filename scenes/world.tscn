@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://enemy_fighter/tie.tscn" id="7_q5onr"]
 [ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://music/Star Wars V - Hoth Battle soundtrack.mp3" id="9_w7kh3"]
 [ext_resource type="AudioStream" uid="uid://y0k86nxqhjs4" path="res://music/death_theme.wav" id="14_o8fc1"]
+[ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://sound_effects/Dynamite Explosion 1.mp3" id="15_xo05s"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -177,6 +178,10 @@ uv2_scale = Vector3(5, 5, 5)
 albedo_texture = ExtResource("7_7r4gi")
 uv1_scale = Vector3(20, 20, 20)
 uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dss4m"]
+streams_count = 1
+stream_0/stream = ExtResource("15_xo05s")
 
 [node name="World" type="Node3D" unique_id=115269088]
 script = ExtResource("1_4wyf3")
@@ -483,6 +488,9 @@ autoplay = true
 [node name="DeathMusicPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1950533524]
 stream = ExtResource("14_o8fc1")
 volume_db = 6.429
+
+[node name="DeathSFXPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1597956851]
+stream = SubResource("AudioStreamRandomizer_dss4m")
 
 [connection signal="damage_taken" from="Entities/Cockpit" to="." method="_on_cockpit_damage_taken"]
 [connection signal="laser_fired" from="Entities/Cockpit" to="." method="_on_cockpit_laser_fired"]
