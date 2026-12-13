@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://dufxj6rpkl18g" path="res://shaders/canvas_item_recolor.gdshader" id="2_aac20"]
 [ext_resource type="Shader" uid="uid://flqjg2um1tng" path="res://shaders/speed_boost.gdshader" id="2_g5kmx"]
 [ext_resource type="Texture2D" uid="uid://0k213xa6uqdp" path="res://icons/17.png" id="3_g5kmx"]
+[ext_resource type="PackedScene" uid="uid://bjkun7qdhio21" path="res://scenes/ui/death_screen.tscn" id="6_pfayw"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_g5kmx"]
 noise_type = 2
@@ -149,3 +150,8 @@ size_flags_vertical = 1
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="DeathScreen" parent="." unique_id=607181941 instance=ExtResource("6_pfayw")]
+process_mode = 3
+visible = false
+layout_mode = 1

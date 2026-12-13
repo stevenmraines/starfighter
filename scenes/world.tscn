@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://enemy_fighter/tie.tscn" id="7_q5onr"]
 [ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://music/Star Wars V - Hoth Battle soundtrack.mp3" id="9_w7kh3"]
+[ext_resource type="AudioStream" uid="uid://y0k86nxqhjs4" path="res://music/death_theme.wav" id="14_o8fc1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -462,11 +463,6 @@ collision_mask = 5
 size = Vector3(200, 1500, 500)
 material = SubResource("StandardMaterial3D_rup4s")
 
-[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2103906758]
-stream = ExtResource("9_w7kh3")
-volume_db = -13.957
-autoplay = true
-
 [node name="Timers" type="Node" parent="." unique_id=1517076496]
 
 [node name="RefreshTargetsTimer" type="Timer" parent="Timers" unique_id=470512586]
@@ -477,6 +473,17 @@ one_shot = true
 
 [node name="Main" parent="UI" unique_id=1378360412 instance=ExtResource("4_k0juu")]
 
+[node name="Audio" type="Node" parent="." unique_id=1307173266]
+
+[node name="BattleMusicPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=2103906758]
+stream = ExtResource("9_w7kh3")
+volume_db = -8.662
+autoplay = true
+
+[node name="DeathMusicPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1950533524]
+stream = ExtResource("14_o8fc1")
+volume_db = 6.429
+
 [connection signal="damage_taken" from="Entities/Cockpit" to="." method="_on_cockpit_damage_taken"]
 [connection signal="laser_fired" from="Entities/Cockpit" to="." method="_on_cockpit_laser_fired"]
 [connection signal="laser_overheat_changed" from="Entities/Cockpit" to="." method="_on_cockpit_laser_overheat_changed"]
@@ -485,3 +492,4 @@ one_shot = true
 [connection signal="targeting_button_released" from="Entities/Cockpit" to="." method="_on_cockpit_targeting_button_released"]
 [connection signal="throttle_changed" from="Entities/Cockpit" to="." method="_update_ui_throttle"]
 [connection signal="timeout" from="Timers/RefreshTargetsTimer" to="." method="_on_refresh_targets_timer_timeout"]
+[connection signal="restart_button_up" from="UI/Main" to="." method="_on_main_restart_button_up"]

@@ -285,9 +285,9 @@ func _physics_process(delta: float) -> void:
 	if collisions:
 		for i in range(collisions.get_collision_count()):
 			# TODO Scale this according to collision speed
-			take_damage(collision_damage)
+			var collision_speed = velocity.length() * delta
+			take_damage(collision_damage * collision_speed)
 			var normal = collisions.get_normal(i)
-			var collision_speed = velocity.length()
 			var collision_rotation = deg_to_rad(90) * delta * collision_speed
 			velocity = velocity.bounce(normal)
 			# FIXME Figure out a more sophisticated way to get this rotation
@@ -345,5 +345,3 @@ func _on_laser_overheat_timer_timeout():
 func take_damage(damage : float) -> void:
 	health = max(0, health - damage)
 	damage_taken.emit(health, damage)
-	if health == 0:
-		print("you died")

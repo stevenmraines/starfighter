@@ -31,6 +31,7 @@ stream_0/stream = ExtResource("6_mebpt")
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_t80jd")
+collision_damage = 1.5
 max_throttle = 5000.0
 throttle_increment = 7500.0
 throttle_speed = SubResource("Curve_0w1fp")

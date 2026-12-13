@@ -20,6 +20,8 @@ extends Node3D
 @onready var targeting_raycast := $TargetingRaycast
 @onready var refresh_targets_timer := $Timers/RefreshTargetsTimer
 @onready var ui := $UI/Main
+@onready var battle_music_player := $Audio/BattleMusicPlayer
+@onready var death_music_player := $Audio/DeathMusicPlayer
 @onready var target_candidate_shader := load("res://shaders/target_candidate.gdshader")
 @onready var targeted_shader := load("res://shaders/targeted.gdshader")
 
@@ -32,9 +34,9 @@ const TARGETABLE_GROUP = "Targetable"
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	default_camera_position = camera.global_position
 	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_refresh_targets()
 	for node in $Entities.get_children():
 		if "destroyed" in node:
@@ -349,3 +351,17 @@ func _stop_camera_noise() -> void:
 
 func _on_cockpit_damage_taken(health, _damage):
 	ui.set_health(health)
+	if health == 0:
+		player_fighter.process_mode = Node.PROCESS_MODE_DISABLED
+		var timer = get_tree().create_timer(0.8)
+		await timer.timeout
+		process_mode = Node.PROCESS_MODE_DISABLED
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		battle_music_player.stop()
+		death_music_player.play()
+		ui.show_death_screen()
+
+
+func _on_main_restart_button_up() -> void:
+	death_music_player.stop()
+	print("restart")

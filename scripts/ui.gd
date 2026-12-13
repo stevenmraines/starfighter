@@ -1,5 +1,7 @@
 extends Control
 
+signal restart_button_up
+
 @export var speed_boost_vfx_fade_in_duration := 0.2
 @export var speed_boost_vfx_fade_out_duration := 1.0
 @export var enemy_icon : CompressedTexture2D
@@ -13,7 +15,16 @@ extends Control
 @onready var laser_overheat_progress_bar := %LaserOverheatProgressBar
 @onready var target_name_label := %TargetNameLabel
 @onready var enemy_direction_icons := $EnemyDirectionIcons
+@onready var death_screen := $DeathScreen
+@onready var restart_button := $DeathScreen/%RestartButton
+@onready var quit_button := $DeathScreen/%QuitButton
 @onready var canvas_item_recolor_shader := load("res://shaders/canvas_item_recolor.gdshader")
+
+
+func _ready() -> void:
+	death_screen.visible = false
+	restart_button.button_up.connect(func(): restart_button_up.emit())
+	quit_button.button_up.connect(func(): get_tree().quit())
 
 
 func set_throttle(percentage_of_max_throttle : float) -> void:
@@ -88,3 +99,7 @@ func update_enemy_direction_icons(enemies : Array[Node], camera : Camera3D) -> v
 		shader_material.shader = canvas_item_recolor_shader
 		icon.material = shader_material
 		shader_material.set_shader_parameter("color", enemy_icon_color)
+
+
+func show_death_screen(show_screen := true) -> void:
+	death_screen.visible = show_screen
