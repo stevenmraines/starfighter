@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var camera := $Camera3D
 @onready var terrain := $Terrain
+@onready var entities := $Entities
 @onready var player_fighter := $Entities/Cockpit
 @onready var laser_bolts_container := $LaserBoltsContainer
 @onready var collision_fx_container := $CollisionFXContainer
@@ -15,12 +16,17 @@ var targets := []
 var target : Node3D
 var throttle_boost_activation_percentage : float
 
+const TARGETABLE_GROUP = "Targetable"
+
 
 func _ready() -> void:
 	player_fighter.connect("throttle_changed", _update_ui_throttle)
 	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_refresh_targets()
+	for node in $Entities.get_children():
+		if "destroyed" in node:
+			node.destroyed.connect(_on_fighter_destroyed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -35,9 +41,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		AudioServer.set_bus_mute(bus_id, ! AudioServer.is_bus_mute(bus_id))
 
 
+func _physics_process(_delta):
+	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)
+
+
 func _refresh_targets() -> void:
 	targets.clear()
-	var target_candidates = get_tree().get_nodes_in_group("Targets")
+	var target_candidates = get_tree().get_nodes_in_group(TARGETABLE_GROUP)
 	var viewport_size = get_viewport().get_visible_rect().size
 	
 	for i in range(target_candidates.size()):
@@ -171,6 +181,7 @@ func _on_refresh_targets_timer_timeout() -> void:
 	if target:
 		ui.set_selected_target(target)
 		# FIXME Just saw a bug where this was being applied to more than one object, I think it happens if you're holding T and Q/E and then release T when the previous target is off-screen
+		# FIXME Every TIE is getting marked as the target
 		var shader_material = ShaderMaterial.new()
 		shader_material.shader = targeted_shader
 		
@@ -178,3 +189,9 @@ func _on_refresh_targets_timer_timeout() -> void:
 			target.apply_material(shader_material)
 		else:
 			target.material.next_pass = shader_material
+
+
+func _on_fighter_destroyed(fighter : Node3D) -> void:
+	if fighter == target:
+		_on_cockpit_target_cleared()
+	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)

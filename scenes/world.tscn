@@ -30,6 +30,7 @@ script = ExtResource("3_7r4gi")
 
 [sub_resource type="Resource" id="Resource_q5onr"]
 script = ExtResource("4_w7kh3")
+far = 20000.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_lmksl"]
 size = Vector2(10000, 10000)
@@ -181,6 +182,7 @@ shadow_enabled = true
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
 top_level = true
+far = 20000.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=272162699]
 process_priority = 300

@@ -22,11 +22,12 @@ stream_0/stream = ExtResource("3_2otqw")
 stream_1/stream = ExtResource("4_m7fab")
 stream_2/stream = ExtResource("5_7s5ad")
 
-[node name="TieFighter" type="CharacterBody3D" unique_id=1386573940 groups=["Targets"]]
+[node name="TieFighter" type="CharacterBody3D" unique_id=1386573940 groups=["Targetable"]]
 transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 0, 0)
 collision_layer = 9
 collision_mask = 15
 script = ExtResource("1_py6ix")
+speed = 1500.0
 
 [node name="Mesh" parent="." unique_id=1761659965 instance=ExtResource("1_sqail")]
 
