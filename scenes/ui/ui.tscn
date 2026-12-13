@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cowc5tjdfq5kv" path="res://scripts/ui.gd" id="1_u7n8c"]
 [ext_resource type="Texture2D" uid="uid://2aalufudixn" path="res://icons/16.png" id="2_0dwhk"]
-[ext_resource type="Shader" uid="uid://dufxj6rpkl18g" path="res://shaders/ui_white.gdshader" id="2_aac20"]
+[ext_resource type="Shader" uid="uid://dufxj6rpkl18g" path="res://shaders/canvas_item_recolor.gdshader" id="2_aac20"]
 [ext_resource type="Shader" uid="uid://flqjg2um1tng" path="res://shaders/speed_boost.gdshader" id="2_g5kmx"]
 [ext_resource type="Texture2D" uid="uid://0k213xa6uqdp" path="res://icons/17.png" id="3_g5kmx"]
 
@@ -29,6 +29,7 @@ bg_color = Color(1, 0.2, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0dwhk"]
 shader = ExtResource("2_aac20")
+shader_parameter/color = Color(255, 255, 255, 1)
 
 [node name="Control" type="Control" unique_id=1378360412]
 layout_mode = 3
@@ -40,6 +41,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_u7n8c")
 enemy_icon = ExtResource("2_0dwhk")
+enemy_icon_y_position_offset = -40.0
 
 [node name="SpeedBoostVFX" type="ColorRect" parent="." unique_id=1261756422]
 unique_name_in_owner = true
