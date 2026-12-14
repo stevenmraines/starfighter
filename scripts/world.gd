@@ -39,13 +39,15 @@ func _ready() -> void:
 	default_camera_position = camera.global_position
 	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
 	_refresh_targets()
+	var targetables = get_tree().get_nodes_in_group(TARGETABLE_GROUP)
 	for node in $Entities.get_children():
+		if node is TieFighter:
+			node.laser_fired.connect(_on_tie_fighter_laser_fired)
+			node.set_allies(targetables.filter(func(t): return t != node and t != player_fighter))
 		if "destroyed" in node:
 			node.destroyed.connect(_on_fighter_destroyed)
 		if "set_player" in node:
 			node.set_player(player_fighter)
-		if node is TieFighter:
-			node.laser_fired.connect(_on_tie_fighter_laser_fired)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -353,6 +355,7 @@ func _stop_camera_noise() -> void:
 func _on_cockpit_damage_taken(health, _damage):
 	ui.set_health(health)
 	if health == 0:
+		ui.show_speed_boost_vfx(false)
 		death_sfx_player.play()
 		player_fighter.process_mode = Node.PROCESS_MODE_DISABLED
 		var timer = get_tree().create_timer(1.2)

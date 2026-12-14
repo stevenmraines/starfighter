@@ -9,6 +9,8 @@ signal target_cleared
 signal targets_cycled
 signal damage_taken(health : float, damage : float)
 
+@export var health := 100.0
+
 @export_category("Movement")
 @export var collision_damage := 10.0
 @export var max_throttle := 1000.0
@@ -74,9 +76,6 @@ var laser_bolts := []
 var current_laser_index := 0
 var laser_indices := {}
 var laser_heat := 0.
-
-# Misc
-var health := 100.0
 
 
 func _ready() -> void:

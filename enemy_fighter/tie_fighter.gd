@@ -7,6 +7,7 @@ signal destroyed(fighter : Node3D)
 @export var health := 100.0
 @export var speed := 500.0
 @export var collision_damage := 10.0
+@export var ally_min_distance := 50.0
 @export var max_wander_distance := 10000.0
 @export var laser_bolt_scene : PackedScene
 
@@ -22,15 +23,13 @@ signal destroyed(fighter : Node3D)
 @onready var explosion_sfx_player := $SFXPlayers/ExplosionSFXPlayer
 @onready var laser_bolt_sfx_player := $SFXPlayers/LaserBoltSFXPlayer
 @onready var explosion_fx_emitter := $ExplosionFXEmitter
-@onready var player_position_update_timer := $Timers/PlayerPositionUpdateTimer
+@onready var target_position_update_timer := $Timers/TargetPositionUpdateTimer
 @onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
 
 var player : Node3D
+var allies := []
 var laser_bolts := []
-
-
-func _ready() -> void:
-	pass
+var target : Node3D
 
 
 func _physics_process(delta):
@@ -43,9 +42,9 @@ func _physics_process(delta):
 	
 	velocity = -global_basis.z * delta * speed
 	
-	if player and _can_fire_laser():
+	if target and _can_fire_laser():
 		var copy = self
-		copy.look_at(player.global_position)
+		copy.look_at(target.global_position)
 		if global_basis == copy.global_basis:
 			_fire_laser()
 	
@@ -65,6 +64,11 @@ func _physics_process(delta):
 
 func set_player(p : Node3D) -> void:
 	player = p
+	target = player
+
+
+func set_allies(a : Array) -> void:
+	allies = a
 
 
 func apply_material(mat : ShaderMaterial) -> void:
@@ -98,12 +102,6 @@ func take_damage(damage : float) -> void:
 		queue_free()
 
 
-func _on_player_position_update_timer_timeout():
-	if player:
-		var duration = player_position_update_timer.wait_time * 0.8
-		tween_look_at_3d(self, player.global_position, duration)
-
-
 func _spawn_in_laser_bolts() -> void:
 	for i in range(4):
 		var laser_bolt = laser_bolt_scene.instantiate()
@@ -127,7 +125,7 @@ func _fire_laser() -> void:
 	laser_fired.emit( \
 		laser_bolt, \
 		laser_spawn_point, \
-		player if player else laser_default_target, \
+		target if target else laser_default_target, \
 		self \
 	)
 	
@@ -135,6 +133,12 @@ func _fire_laser() -> void:
 	
 	if laser_bolts.size() == 0:
 		_spawn_in_laser_bolts()
+
+
+func _on_target_position_update_timer_timeout():
+	if target:
+		var duration = target_position_update_timer.wait_time * 0.8
+		tween_look_at_3d(self, target.global_position, duration)
 
 
 func tween_look_at_3d(node: Node3D, target_pos: Vector3, duration: float) -> void:
