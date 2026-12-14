@@ -4,6 +4,7 @@ class_name TieFighter
 signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, default_target : Node3D, firer : Node3D)
 signal destroyed(fighter : Node3D)
 
+@export var state := States.HOSTILE
 @export var health := 100.0
 @export var speed := 500.0
 @export var collision_damage := 10.0
@@ -31,6 +32,11 @@ var allies := []
 var laser_bolts := []
 var target : Node3D
 
+enum States {
+	HOSTILE,
+	IDLE,
+}
+
 
 func _physics_process(delta):
 	var distance_wandered = (global_position - Vector3.ZERO).length()
@@ -42,7 +48,7 @@ func _physics_process(delta):
 	
 	velocity = -global_basis.z * delta * speed
 	
-	if target and _can_fire_laser():
+	if target and _can_fire_laser() and state == States.HOSTILE:
 		var copy = self
 		copy.look_at(target.global_position)
 		if global_basis == copy.global_basis:
@@ -136,7 +142,7 @@ func _fire_laser() -> void:
 
 
 func _on_target_position_update_timer_timeout():
-	if target:
+	if target and state == States.HOSTILE:
 		var duration = target_position_update_timer.wait_time * 0.8
 		tween_look_at_3d(self, target.global_position, duration)
 

@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+signal direction_changed(direction_vector : Vector2)
 signal throttle_changed(percentage_of_max_throttle : float)
 signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
 signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, default_target : Node3D, firer : Node3D)
@@ -20,7 +21,8 @@ signal damage_taken(health : float, damage : float)
 @export var roll_speed := 100.0
 @export var roll_snap_increment := 15.0
 @export var roll_snap_duration := 0.2
-@export var yaw_speed := 3.0
+@export var mouse_yaw_speed := 3.0
+@export var joypad_yaw_speed := 3.0
 @export var yaw_decay_speed := 0.95
 @export var mouse_pitch_speed := 50.0
 @export var joypad_pitch_speed := 250.0
@@ -215,31 +217,58 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	# HANDLE PITCH AND YAW
 	############################################################################
+	var direction_vector = Input.get_vector("Yaw Port", "Yaw Starboard", "Pitch Down", "Pitch Up")
+	var mouse_in_use = mouse_movement.x != 0 or mouse_movement.y != 0
+	
+	if invert_x:
+		direction_vector.x *= -1
+	if invert_y:
+		direction_vector.y *= -1
+	
+	if mouse_in_use:
+		direction_vector.x = clampf(mouse_movement.x, -1.0, 1.0)
+		direction_vector.y = clampf(mouse_movement.y, -1.0, 1.0)
+	
+	direction_changed.emit(direction_vector)
+	
 	var pitch_axis = global_basis.x
-	var pitch_direction = -1 * mouse_movement.y if ! invert_y else mouse_movement.y
-	var pitch_speed = mouse_pitch_speed
-	var joypad_pitch_axis = Input.get_axis("Pitch Down", "Pitch Up")
-	if joypad_pitch_axis != 0:
-		pitch_direction = -1 * joypad_pitch_axis if invert_y else joypad_pitch_axis
-		pitch_speed = joypad_pitch_speed
-	var pitch_rotation = delta * pitch_direction * (1 / pitch_speed)
-	global_transform.basis = global_basis.rotated(pitch_axis, pitch_rotation)
+	var pitch_speed = mouse_pitch_speed if mouse_in_use else joypad_pitch_speed
+	var pitch_rotation = delta * direction_vector.y * (1 / pitch_speed)
+	global_basis = global_basis.rotated(pitch_axis, pitch_rotation)
+	
+	print(mouse_movement)
+	mouse_movement.y *= 1 / pitch_decay_speed
 	
 	var yaw_axis = global_basis.y
-	if Input.is_action_pressed("Yaw Port"):
-		# FIXME Invert x is broken
-		yaw_direction = -1 * -1 if ! invert_x else 1
-	if Input.is_action_pressed("Yaw Starboard"):
-		yaw_direction = 1 * -1 if ! invert_x else 1
-	if absf(yaw_direction) >= 0.05:
-		var yaw_rotation = delta * yaw_speed * yaw_direction
-		global_transform.basis = global_basis.rotated(yaw_axis, yaw_rotation)
-		yaw_direction *= yaw_decay_speed
-	else:
-		yaw_direction = 0
+	var yaw_speed = mouse_yaw_speed if mouse_in_use else joypad_yaw_speed
+	var yaw_rotation = delta * yaw_speed * -direction_vector.x
+	global_basis = global_basis.rotated(yaw_axis, yaw_rotation)
 	
-	# Make pitch speed gradually return to 0 when input stops
-	mouse_movement.y *= 1 / pitch_decay_speed
+	#var pitch_axis = global_basis.x
+	#var pitch_direction = -1 * mouse_movement.y if ! invert_y else mouse_movement.y
+	#var pitch_speed = mouse_pitch_speed
+	#var joypad_pitch_axis = Input.get_axis("Pitch Down", "Pitch Up")
+	#if joypad_pitch_axis != 0:
+		#pitch_direction = -1 * joypad_pitch_axis if invert_y else joypad_pitch_axis
+		#pitch_speed = joypad_pitch_speed
+	#var pitch_rotation = delta * pitch_direction * (1 / pitch_speed)
+	#global_transform.basis = global_basis.rotated(pitch_axis, pitch_rotation)
+	#
+	#var yaw_axis = global_basis.y
+	#if Input.is_action_pressed("Yaw Port"):
+		## FIXME Invert x is broken
+		#yaw_direction = -1 * -1 if ! invert_x else 1
+	#if Input.is_action_pressed("Yaw Starboard"):
+		#yaw_direction = 1 * -1 if ! invert_x else 1
+	#if absf(yaw_direction) >= 0.05:
+		#var yaw_rotation = delta * joypad_yaw_speed * yaw_direction
+		#global_transform.basis = global_basis.rotated(yaw_axis, yaw_rotation)
+		#yaw_direction *= yaw_decay_speed
+	#else:
+		#yaw_direction = 0
+	#
+	## Make pitch speed gradually return to 0 when input stops
+	#mouse_movement.y *= 1 / pitch_decay_speed
 	
 	############################################################################
 	# HANDLE VERTICAL ASCEND/DESCEND

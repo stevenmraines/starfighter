@@ -379,3 +379,7 @@ func _on_main_settings_menu_hidden():
 	process_mode = Node.PROCESS_MODE_INHERIT
 	ui.show_settings_menu(false)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _on_cockpit_direction_changed(direction_vector):
+	ui.set_direction_indicator(direction_vector)

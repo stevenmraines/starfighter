@@ -3,6 +3,8 @@ extends Control
 signal restart_button_up
 signal settings_menu_hidden
 
+@export var direction_indicator_icon_min := 36.0
+@export var direction_indicator_icon_max := 72.0
 @export var speed_boost_vfx_fade_in_duration := 0.2
 @export var speed_boost_vfx_fade_out_duration := 1.0
 @export var enemy_icon : CompressedTexture2D
@@ -14,6 +16,8 @@ signal settings_menu_hidden
 @onready var throttle_progress_bar := %ThrottleProgressBar
 @onready var health_progress_bar := %HealthProgressBar
 @onready var laser_overheat_progress_bar := %LaserOverheatProgressBar
+@onready var direction_indicator_control := %DirectionIndicatorControl
+@onready var direction_indicator_icon := %DirectionIndicatorIcon
 @onready var target_name_label := %TargetNameLabel
 @onready var enemy_direction_icons := $EnemyDirectionIcons
 @onready var death_screen := $DeathScreen
@@ -47,6 +51,14 @@ func set_health(percentage_of_max_health : float) -> void:
 
 func set_laser_overheat(percentage_of_max_laser_overheat : float) -> void:
 	laser_overheat_progress_bar.value = percentage_of_max_laser_overheat
+
+
+func set_direction_indicator(direction : Vector2) -> void:
+	direction.y *= -1 # Because y is flipped on UI stuff
+	var angle = atan2(direction.y, direction.x)
+	direction_indicator_control.rotation = angle
+	var domain = direction_indicator_icon_max - direction_indicator_icon_min
+	direction_indicator_icon.position.x = direction.length() * domain + direction_indicator_icon_min
 
 
 func show_speed_boost_vfx(show_vfx := true) -> void:
