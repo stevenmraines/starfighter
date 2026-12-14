@@ -94,9 +94,6 @@ func _input(event : InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_released("Close Game"):
-		get_tree().quit()
-	
 	if event.is_action_released("Boost Laser Cooldown") \
 			and laser_heat > 0 \
 			and laser_overheat_timer.time_left == 0:
@@ -298,6 +295,7 @@ func _spawn_in_laser_bolts() -> void:
 	for i in range(4):
 		var laser_bolt = laser_bolt_scene.instantiate()
 		laser_bolts.append(laser_bolt)
+		# FIXME Seems like player bolts are red at first and then turn green? Not sure what's up with that
 		laser_bolt.is_player_bolt = true
 		laser_bolt.visible = false
 

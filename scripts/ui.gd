@@ -1,6 +1,7 @@
 extends Control
 
 signal restart_button_up
+signal settings_menu_hidden
 
 @export var speed_boost_vfx_fade_in_duration := 0.2
 @export var speed_boost_vfx_fade_out_duration := 1.0
@@ -18,13 +19,22 @@ signal restart_button_up
 @onready var death_screen := $DeathScreen
 @onready var restart_button := $DeathScreen/%RestartButton
 @onready var quit_button := $DeathScreen/%QuitButton
+@onready var settings := $Settings
 @onready var canvas_item_recolor_shader := load("res://shaders/canvas_item_recolor.gdshader")
 
 
 func _ready() -> void:
 	death_screen.visible = false
+	settings.visible = false
 	restart_button.button_up.connect(func(): restart_button_up.emit())
 	quit_button.button_up.connect(func(): get_tree().quit())
+
+
+func _unhandled_input(event):
+	if event.is_action_released("Settings Menu"):
+		if settings.visible:
+			settings_menu_hidden.emit()
+			get_viewport().set_input_as_handled()
 
 
 func set_throttle(percentage_of_max_throttle : float) -> void:
@@ -42,6 +52,7 @@ func set_laser_overheat(percentage_of_max_laser_overheat : float) -> void:
 func show_speed_boost_vfx(show_vfx := true) -> void:
 	var line_color = Color.WHITE if show_vfx else Color.TRANSPARENT
 	var duration = speed_boost_vfx_fade_in_duration if show_vfx else speed_boost_vfx_fade_out_duration
+	speed_boost_vfx.material.set_shader_parameter("animate", show_vfx)
 	get_tree().create_tween() \
 		.set_ease(Tween.EASE_IN if show_vfx else Tween.EASE_OUT) \
 		.tween_property(speed_boost_vfx.material, "shader_parameter/line_color", line_color, duration)
@@ -103,3 +114,8 @@ func update_enemy_direction_icons(enemies : Array[Node], camera : Camera3D) -> v
 
 func show_death_screen(show_screen := true) -> void:
 	death_screen.visible = show_screen
+
+
+func show_settings_menu(show_settings := true) -> void:
+	speed_boost_vfx.material.set_shader_parameter("animate", ! show_settings)
+	settings.visible = show_settings

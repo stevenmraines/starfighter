@@ -62,11 +62,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.875, -1)
 [node name="ExplosionSFXPlayer" type="AudioStreamPlayer3D" parent="SFXPlayers" unique_id=905065275]
 stream = SubResource("AudioStreamRandomizer_6c10l")
 volume_db = 50.0
+bus = &"Sound Effects"
 
 [node name="LaserBoltSFXPlayer" type="AudioStreamPlayer3D" parent="SFXPlayers" unique_id=1490103658]
 stream = SubResource("AudioStreamRandomizer_7s5ad")
 volume_db = 41.169
 pitch_scale = 2.32
+bus = &"Sound Effects"
 
 [node name="ExplosionFXEmitter" parent="." unique_id=1808616371 instance=ExtResource("6_m7fab")]
 

@@ -1,5 +1,7 @@
 extends Node3D
 
+signal restart_button_up
+
 @export var camera_idle_noise_amplitude := 2.0
 @export var camera_idle_noise_frequency := 0.2
 @export var camera_boost_noise_amplitude := 10.0
@@ -51,15 +53,17 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_released("Free Mouse"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event.is_action_released("Settings Menu"):
+		if ! ui.settings.visible:
+			process_mode = Node.PROCESS_MODE_DISABLED
+			ui.show_settings_menu(true)
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			get_viewport().set_input_as_handled()
 	
 	if event.is_action_released("Mute"):
 		var bus_id = AudioServer.get_bus_index("Master")
 		AudioServer.set_bus_mute(bus_id, ! AudioServer.is_bus_mute(bus_id))
+		
 
 
 func _physics_process(_delta):
@@ -368,5 +372,10 @@ func _on_cockpit_damage_taken(health, _damage):
 
 
 func _on_main_restart_button_up() -> void:
-	death_music_player.stop()
-	print("restart")
+	restart_button_up.emit()
+
+
+func _on_main_settings_menu_hidden():
+	process_mode = Node.PROCESS_MODE_INHERIT
+	ui.show_settings_menu(false)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://2va551m7wajy"]
+
+[ext_resource type="Script" uid="uid://ce7q7oxofdrrc" path="res://scripts/settings.gd" id="1_8wfqe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8wfqe"]
+bg_color = Color(0.8, 0.2627451, 0.26666668, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 12.0
+expand_margin_top = 4.0
+expand_margin_right = 12.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h175o"]
+bg_color = Color(0.5581004, 0.15604109, 0.1634016, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 12.0
+expand_margin_top = 4.0
+expand_margin_right = 12.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7pacj"]
+bg_color = Color(0.9347158, 0.44291335, 0.42567912, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 12.0
+expand_margin_top = 4.0
+expand_margin_right = 12.0
+expand_margin_bottom = 4.0
+
+[node name="Settings" type="Control" unique_id=429791296]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8wfqe")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1933715176]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=2095945950]
+layout_mode = 2
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="InnerContentMarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1501084509]
+layout_mode = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer" unique_id=1436082969]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=769221932]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=945823572]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer" unique_id=1537070015]
+layout_mode = 2
+text = "Master Volume"
+vertical_alignment = 1
+
+[node name="MasterVolumeSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer" unique_id=6921108]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=936656818]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer2" unique_id=950069710]
+layout_mode = 2
+text = "Music Volume"
+vertical_alignment = 1
+
+[node name="MusicVolumeSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer2" unique_id=1719023563]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1055253587]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer3" unique_id=2080641321]
+layout_mode = 2
+text = "Sound Effects Volume"
+vertical_alignment = 1
+
+[node name="SFXVolumeSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer3" unique_id=953761637]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="QuitButton" type="Button" parent="MarginContainer/InnerContentMarginContainer" unique_id=832026308]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_8wfqe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h175o")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7pacj")
+text = "Quit"
+
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer2/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer3/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
+[connection signal="button_up" from="MarginContainer/InnerContentMarginContainer/QuitButton" to="." method="_on_quit_button_button_up"]

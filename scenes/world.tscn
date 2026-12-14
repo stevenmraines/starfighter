@@ -475,6 +475,7 @@ wait_time = 0.1
 one_shot = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=386058876]
+process_mode = 3
 
 [node name="Main" parent="UI" unique_id=1378360412 instance=ExtResource("4_k0juu")]
 
@@ -484,13 +485,16 @@ one_shot = true
 stream = ExtResource("9_w7kh3")
 volume_db = -8.662
 autoplay = true
+bus = &"Music"
 
 [node name="DeathMusicPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1950533524]
 stream = ExtResource("14_o8fc1")
 volume_db = 6.429
+bus = &"Music"
 
 [node name="DeathSFXPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1597956851]
 stream = SubResource("AudioStreamRandomizer_dss4m")
+bus = &"Sound Effects"
 
 [connection signal="damage_taken" from="Entities/Cockpit" to="." method="_on_cockpit_damage_taken"]
 [connection signal="laser_fired" from="Entities/Cockpit" to="." method="_on_cockpit_laser_fired"]
@@ -501,3 +505,4 @@ stream = SubResource("AudioStreamRandomizer_dss4m")
 [connection signal="throttle_changed" from="Entities/Cockpit" to="." method="_update_ui_throttle"]
 [connection signal="timeout" from="Timers/RefreshTargetsTimer" to="." method="_on_refresh_targets_timer_timeout"]
 [connection signal="restart_button_up" from="UI/Main" to="." method="_on_main_restart_button_up"]
+[connection signal="settings_menu_hidden" from="UI/Main" to="." method="_on_main_settings_menu_hidden"]

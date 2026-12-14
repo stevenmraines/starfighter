@@ -76,33 +76,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -360)
 stream = ExtResource("4_t80jd")
 volume_db = -5.177
 autoplay = true
+bus = &"Sound Effects"
 
 [node name="LaserBoltSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1488774206]
 stream = SubResource("AudioStreamRandomizer_qsh1d")
 volume_db = -10.493
+bus = &"Sound Effects"
 
 [node name="ThrottleUpSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1703928284]
 stream = ExtResource("7_mjrw6")
+bus = &"Sound Effects"
 
 [node name="ThrottleDownSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=74797187]
 stream = ExtResource("8_pyrtv")
+bus = &"Sound Effects"
 
 [node name="LaserOverheatSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1873907795]
 stream = ExtResource("8_ii7n3")
+bus = &"Sound Effects"
 
 [node name="LaserCooldownBeginSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=132682896]
 stream = ExtResource("8_qsh1d")
 volume_db = -8.907
+bus = &"Sound Effects"
 
 [node name="BoostSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=559321616]
 stream = ExtResource("10_vu1bt")
 volume_db = -11.997
+bus = &"Sound Effects"
 
 [node name="AscendSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1575876488]
 stream = ExtResource("11_ii7n3")
+bus = &"Sound Effects"
 
 [node name="DescendSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=361780980]
 stream = ExtResource("12_mjrw6")
+bus = &"Sound Effects"
 
 [node name="Timers" type="Node" parent="." unique_id=1648820108]
 
