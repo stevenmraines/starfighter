@@ -236,7 +236,7 @@ func _physics_process(delta: float) -> void:
 	var pitch_rotation = delta * direction_vector.y * (1 / pitch_speed)
 	global_basis = global_basis.rotated(pitch_axis, pitch_rotation)
 	
-	print(mouse_movement)
+	#print(mouse_movement)
 	mouse_movement.y *= 1 / pitch_decay_speed
 	
 	var yaw_axis = global_basis.y
@@ -311,7 +311,7 @@ func _physics_process(delta: float) -> void:
 		for i in range(collisions.get_collision_count()):
 			# TODO Scale this according to collision speed
 			var collision_speed = velocity.length() * delta
-			take_damage(collision_damage * collision_speed)
+			_apply_damage_to_health(collision_damage * collision_speed)
 			var normal = collisions.get_normal(i)
 			var collision_rotation = deg_to_rad(90) * delta * collision_speed
 			velocity = velocity.bounce(normal)
@@ -368,6 +368,10 @@ func _on_laser_overheat_timer_timeout():
 	laser_cooldown_begin_sfx_player.play()
 
 
-func take_damage(damage : float) -> void:
+func _apply_damage_to_health(damage : float) -> void:
 	health = max(0, health - damage)
 	damage_taken.emit(health, damage)
+
+
+func take_weapon_damage(weapon : Object, _collider : Object, _shape : CollisionShape3D, _normal : Vector3, _collision_point : Vector3) -> void:
+	_apply_damage_to_health(weapon.base_damage)

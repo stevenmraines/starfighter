@@ -26,11 +26,14 @@ signal destroyed(fighter : Node3D)
 @onready var explosion_fx_emitter := $ExplosionFXEmitter
 @onready var target_position_update_timer := $Timers/TargetPositionUpdateTimer
 @onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
+@onready var animation_player := $AnimationPlayer
 
 var player : Node3D
 var allies := []
 var laser_bolts := []
 var target : Node3D
+var last_shape_hit : CollisionShape3D
+var in_death_spin := false
 
 enum States {
 	HOSTILE,
@@ -39,16 +42,18 @@ enum States {
 
 
 func _physics_process(delta):
-	var distance_wandered = (global_position - Vector3.ZERO).length()
+	if ! in_death_spin:
+		var distance_wandered = (global_position - Vector3.ZERO).length()
+
+		if distance_wandered >= max_wander_distance:
+			global_basis.x = -global_basis.x
+			global_basis.y = -global_basis.y
+			global_basis.z = -global_basis.z
 	
-	if distance_wandered >= max_wander_distance:
-		global_basis.x = -global_basis.x
-		global_basis.y = -global_basis.y
-		global_basis.z = -global_basis.z
-	
-	velocity = -global_basis.z * delta * speed
+	velocity = -global_basis.z * delta * speed * (2.0 if in_death_spin else 1.0)
 	
 	if target and _can_fire_laser() and state == States.HOSTILE:
+		# TODO What's with this??
 		var copy = self
 		copy.look_at(target.global_position)
 		if global_basis == copy.global_basis:
@@ -56,10 +61,13 @@ func _physics_process(delta):
 	
 	var collisions = move_and_collide(velocity * delta)
 	
+	# FIXME collisions with structures are no longer working for some reason, TIEs run into a building and they just stop
 	if collisions:
 		for i in range(collisions.get_collision_count()):
 			# TODO Scale this according to collision speed
-			take_damage(collision_damage)
+			_apply_damage_to_health(collision_damage)
+			if health == 0:
+				break
 			var normal = collisions.get_normal(i)
 			var collision_speed = velocity.length()
 			var collision_rotation = deg_to_rad(90) * delta * collision_speed
@@ -89,7 +97,17 @@ func clear_material() -> void:
 	right_wing_mesh.get_surface_override_material(0).next_pass = null
 
 
-func take_damage(damage : float) -> void:
+func take_weapon_damage(weapon : Object, _collider : Object, shape : CollisionShape3D, _normal : Vector3, _collision_point : Vector3) -> void:
+	if shape:
+		last_shape_hit = shape
+	_apply_damage_to_health(weapon.base_damage)
+
+
+func take_collision_damage() -> void:
+	pass
+
+
+func _apply_damage_to_health(damage : float) -> void:
 	if health == 0:
 		# We're already dead
 		return
@@ -97,15 +115,50 @@ func take_damage(damage : float) -> void:
 	health = max(0, health - damage)
 	
 	if health == 0:
-		destroyed.emit(self)
-		cockpit_collision_shape.disabled = true
-		left_wing_collision_shape.disabled = true
-		right_wing_collision_shape.disabled = true
-		visible = false
-		explosion_fx_emitter.emitting = true
-		explosion_sfx_player.play()
-		await explosion_fx_emitter.finished
-		queue_free()
+		if ! last_shape_hit:
+			_die()
+		else:
+			var cockpit_hit = last_shape_hit.name == "CockpitCollisionShape"
+			var left_wing_hit = last_shape_hit.name == "LeftWingCollisionShape"
+			var right_wing_hit = last_shape_hit.name == "RightWingCollisionShape"
+			
+			if ! cockpit_hit:
+				in_death_spin = true
+				
+				if left_wing_hit:
+					left_wing_mesh.visible = false
+					left_wing_collision_shape.disabled = true
+					animation_player.play("death_spin_left")
+				elif right_wing_hit:
+					right_wing_mesh.visible = false
+					right_wing_collision_shape.disabled = true
+					animation_player.play("death_spin_right")
+				
+				var duration = randf_range(1.5, 3.0)
+				
+				get_tree().create_tween() \
+					.tween_property(animation_player, "speed_scale", 3.0, duration) \
+					.set_ease(Tween.EASE_IN) \
+					.set_trans(Tween.TRANS_QUAD)
+				
+				await get_tree().create_timer(duration).timeout
+				
+				_die()
+			else:
+				_die()
+
+
+func _die() -> void:
+	# FIXME Seems like the TIE weirdly flies back towards the player after a death spiral when _die is called
+	destroyed.emit(self)
+	cockpit_collision_shape.disabled = true
+	left_wing_collision_shape.disabled = true
+	right_wing_collision_shape.disabled = true
+	visible = false
+	explosion_fx_emitter.emitting = true
+	explosion_sfx_player.play()
+	await explosion_fx_emitter.finished
+	queue_free()
 
 
 func _spawn_in_laser_bolts() -> void:
@@ -142,6 +195,9 @@ func _fire_laser() -> void:
 
 
 func _on_target_position_update_timer_timeout():
+	if health == 0:
+		return
+	
 	if target and state == States.HOSTILE:
 		var duration = target_position_update_timer.wait_time * 0.8
 		tween_look_at_3d(self, target.global_position, duration)

@@ -40,8 +40,11 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	default_camera_position = camera.global_position
 	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
+	
 	_refresh_targets()
+	
 	var targetables = get_tree().get_nodes_in_group(TARGETABLE_GROUP)
+	
 	for node in $Entities.get_children():
 		if node is TieFighter:
 			node.laser_fired.connect(_on_tie_fighter_laser_fired)
@@ -50,6 +53,9 @@ func _ready() -> void:
 			node.destroyed.connect(_on_fighter_destroyed)
 		if "set_player" in node:
 			node.set_player(player_fighter)
+	
+	await get_tree().process_frame
+	_bake_csg_collision_shapes()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -68,6 +74,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(_delta):
 	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)
+
+
+func _bake_csg_collision_shapes() -> void:
+	for node in terrain.get_children():
+		if node is not CSGBox3D:
+			continue
+		var shape = node.bake_collision_shape()
+		var collision_shape = CollisionShape3D.new()
+		collision_shape.shape = shape
+		var static_body = StaticBody3D.new()
+		node.add_child(static_body)
+		static_body.add_child(collision_shape)
 
 
 func _refresh_targets() -> void:
@@ -170,9 +188,9 @@ func _on_cockpit_laser_overheat_changed(percentage_of_max_laser_overheat: float)
 	ui.set_laser_overheat(percentage_of_max_laser_overheat)
 
 
-func _on_laser_bolt_hit(laser_bolt : LaserBolt, collider : Object, collision_point : Vector3, collision_fx_scene : PackedScene) -> void:
-	if "take_damage" in collider:
-		collider.take_damage(laser_bolt.base_damage)
+func _on_laser_bolt_hit(laser_bolt : LaserBolt, collider : Object, shape : CollisionShape3D, normal : Vector3, collision_point : Vector3, collision_fx_scene : PackedScene) -> void:
+	if "take_weapon_damage" in collider:
+		collider.take_weapon_damage(laser_bolt, collider, shape, normal, collision_point)
 	if collider == player_fighter:
 		# FIXME I'm noticing now that the camera shake seems to be shaking the cockpit/dashboard and not the camera itself
 		_apply_camera_hit_noise()

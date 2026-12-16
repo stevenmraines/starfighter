@@ -46,7 +46,13 @@ func _physics_process(delta: float) -> void:
 		for i in range(shapecast.get_collision_count()):
 			var collider = shapecast.get_collider(i)
 			var hit_point = shapecast.get_collision_point(i)
-			hit.emit(self, collider, hit_point, collision_fx_scene)
+			var shape_id = shapecast.get_collider_shape(i)
+			var shape : CollisionShape3D
+			if collider is CollisionObject3D:
+				var owner_id = collider.shape_find_owner(shape_id)
+				shape = collider.shape_owner_get_owner(owner_id)
+			var normal = shapecast.get_collision_normal(i)
+			hit.emit(self, collider, shape, normal, hit_point, collision_fx_scene)
 		queue_free()
 		return
 	
