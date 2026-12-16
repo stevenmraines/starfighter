@@ -132,6 +132,26 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=577226014]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer4" unique_id=426160356]
+layout_mode = 2
+text = "Enemy Behavior"
+vertical_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer4" unique_id=711119886]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+allow_reselect = true
+item_count = 2
+popup/item_0/text = "Hostile"
+popup/item_0/id = 0
+popup/item_1/text = "Idle"
+popup/item_1/id = 0
+
 [node name="QuitButton" type="Button" parent="MarginContainer/InnerContentMarginContainer" unique_id=832026308]
 unique_name_in_owner = true
 layout_mode = 2
@@ -146,4 +166,5 @@ text = "Quit"
 [connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer2/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer3/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
+[connection signal="item_selected" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer4/OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="button_up" from="MarginContainer/InnerContentMarginContainer/QuitButton" to="." method="_on_quit_button_button_up"]

@@ -22,6 +22,7 @@ signal restart_button_up
 @onready var targeting_raycast := $TargetingRaycast
 @onready var refresh_targets_timer := $Timers/RefreshTargetsTimer
 @onready var ui := $UI/Main
+@onready var settings := $UI/Main/Settings
 @onready var battle_music_player := $Audio/BattleMusicPlayer
 @onready var death_music_player := $Audio/DeathMusicPlayer
 @onready var death_sfx_player := $Audio/DeathSFXPlayer
@@ -40,6 +41,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	default_camera_position = camera.global_position
 	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
+	settings.enemy_behavior_state_changed.connect(_on_settings_enemy_behavior_state_changed)
 	
 	_refresh_targets()
 	
@@ -401,3 +403,9 @@ func _on_main_settings_menu_hidden():
 
 func _on_cockpit_direction_changed(direction_vector):
 	ui.set_direction_indicator(direction_vector)
+
+
+func _on_settings_enemy_behavior_state_changed(state_name : String) -> void:
+	for node in get_tree().get_nodes_in_group(TARGETABLE_GROUP):
+		if node is TieFighter:
+			node.state = TieFighter.States.HOSTILE if state_name == "Hostile" else TieFighter.States.IDLE

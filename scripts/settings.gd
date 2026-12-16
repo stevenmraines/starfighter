@@ -1,5 +1,7 @@
 extends Control
 
+signal enemy_behavior_state_changed(state_name : String)
+
 @onready var master_volume_slider := %MasterVolumeSlider
 @onready var music_volume_slider := %MusicVolumeSlider
 @onready var sfx_volume_slider := %SFXVolumeSlider
@@ -31,3 +33,8 @@ func _on_sfx_volume_slider_value_changed(value):
 
 func _on_quit_button_button_up():
 	get_tree().quit()
+
+
+func _on_option_button_item_selected(index):
+	var state_name = "Hostile" if index == 0 else "Idle"
+	enemy_behavior_state_changed.emit(state_name)
