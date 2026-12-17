@@ -72,6 +72,7 @@ var initial_roll := 0.0
 var previous_roll_direction := 0.0
 var roll_tween : Tween
 var yaw_direction := 0.0
+var is_free_look_active := false
 
 # Weapons
 var laser_bolts := []
@@ -103,7 +104,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		laser_overheat_changed.emit(laser_heat)
 		get_viewport().set_input_as_handled()
 	
-	if event.is_action_released("Level Out"):
+	if event.is_action_released("Level Out") and ! is_free_look_active:
 		# FIXME Kill this tween if we touch the controls, like we're doing with the roll tween
 		var tween = get_tree().create_tween()
 		tween.set_parallel()
@@ -179,7 +180,8 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	# HANDLE ROLL
 	############################################################################
-	var roll_direction = Input.get_axis("Roll Port", "Roll Starboard")
+	var roll_direction = 0.0 if is_free_look_active else \
+		Input.get_axis("Roll Port", "Roll Starboard")
 	var roll_axis = -global_basis.z.normalized()
 	var roll_rotation = delta * roll_speed * roll_direction
 	global_transform.basis = global_basis.rotated(roll_axis, roll_rotation)
@@ -225,9 +227,13 @@ func _physics_process(delta: float) -> void:
 	if invert_y:
 		direction_vector.y *= -1
 	
+	# FIXME This breaks pressing Q and E for yaw once you move the mouse, because it just starts ignoring Input.get_vector in favor of mouse_movement
 	if mouse_in_use:
 		direction_vector.x = clampf(mouse_movement.x, -1.0, 1.0)
 		direction_vector.y = clampf(mouse_movement.y, -1.0, 1.0)
+	
+	if is_free_look_active:
+		direction_vector = Vector2.ZERO
 	
 	direction_changed.emit(direction_vector)
 	
@@ -236,7 +242,8 @@ func _physics_process(delta: float) -> void:
 	var pitch_rotation = delta * direction_vector.y * (1 / pitch_speed)
 	global_basis = global_basis.rotated(pitch_axis, pitch_rotation)
 	
-	#print(mouse_movement)
+	# TODO Add yaw_decay_speed, or do this some other way
+	mouse_movement.x *= 1 / pitch_decay_speed
 	mouse_movement.y *= 1 / pitch_decay_speed
 	
 	var yaw_axis = global_basis.y
@@ -301,7 +308,7 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	# APPLY VELOCITY AND CHECK FOR COLLISIONS
 	############################################################################
-	global_transform.basis = global_basis.orthonormalized()
+	global_basis = global_basis.orthonormalized()
 	
 	velocity = lerp(velocity, Vector3.ZERO, delta * velocity_decay_speed)
 	

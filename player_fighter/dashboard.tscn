@@ -4,11 +4,23 @@
 transparency = 1
 albedo_color = Color(0.5137255, 0.78431374, 1, 0.22745098)
 
-[node name="Dashboard" type="Node3D" unique_id=582782527]
+[sub_resource type="QuadMesh" id="QuadMesh_lxk8a"]
+size = Vector2(3, 4)
+orientation = 1
 
-[node name="CSGPolygon3D" type="CSGPolygon3D" parent="." unique_id=1414990603]
-transform = Transform3D(-4.3711385e-08, 0, 3, 0, 1, 0, -0.99999994, 0, -1.3113416e-07, 1.5, 0, 0)
-polygon = PackedVector2Array(0, 0, 1, 1, 1, 1, 1, 0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qy7ws"]
+albedo_color = Color(0.3254902, 0.3254902, 0.3254902, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ux31r"]
+size = Vector2(3, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gccf3"]
+albedo_color = Color(0.3254902, 0.3254902, 0.3254902, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ux31r"]
+albedo_color = Color(0.57, 0.313975, 0.13110001, 1)
+
+[node name="Dashboard" type="Node3D" unique_id=582782527]
 
 [node name="FrontWindow" type="CSGPolygon3D" parent="." unique_id=506790713]
 transform = Transform3D(4.3711385e-08, 8.742278e-08, -3, 3.8213705e-15, -1, -2.6226832e-07, -0.99999994, 0, -1.3113416e-07, -1.5, 2, 0)
@@ -21,16 +33,56 @@ polygon = PackedVector2Array(-1, -1, -1, 1, 1, 1)
 depth = 0.01
 material = SubResource("StandardMaterial3D_lxk8a")
 
+[node name="LeftWindow2" type="CSGPolygon3D" parent="." unique_id=667340832]
+transform = Transform3D(4.3711395e-08, 8.742278e-08, -1, -8.742278e-08, -1, -8.7422784e-08, -1, 8.7422784e-08, -4.371139e-08, -1.4251962, 2, 2)
+polygon = PackedVector2Array(-1, -1, -1, 1, 1, 1, 1, -1)
+depth = 0.01
+material = SubResource("StandardMaterial3D_lxk8a")
+
 [node name="RightWindow" type="CSGPolygon3D" parent="." unique_id=1825025999]
 transform = Transform3D(4.3711385e-08, 8.7422784e-08, -3, 3.821371e-15, -1, -2.6226834e-07, -0.99999994, 8.4703295e-22, -1.3113416e-07, 1.4247813, 2, 0)
 polygon = PackedVector2Array(-1, -1, -1, 1, 1, 1)
 depth = 0.01
 material = SubResource("StandardMaterial3D_lxk8a")
 
-[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="." unique_id=2022636017]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 3, 0.5, 0, 2)
+[node name="RightWindow2" type="CSGPolygon3D" parent="." unique_id=955505048]
+transform = Transform3D(4.3711395e-08, 8.742278e-08, -1, -8.742278e-08, -1, -8.7422784e-08, -1, 8.7422784e-08, -4.371139e-08, 1.4247813, 2, 2)
+polygon = PackedVector2Array(-1, -1, -1, 1, 1, 1, 1, -1)
+depth = 0.01
+material = SubResource("StandardMaterial3D_lxk8a")
+
+[node name="TopWindow" type="CSGPolygon3D" parent="." unique_id=1533414797]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1.5, 3, 1)
+polygon = PackedVector2Array(0, 0, 0.06898475, 1.0950893, 0, 2, 3, 2, 3, 0)
+depth = 0.01
+material = SubResource("StandardMaterial3D_lxk8a")
+
+[node name="FrontDashboard" type="CSGPolygon3D" parent="." unique_id=1414990603]
+transform = Transform3D(-4.3711385e-08, 0, 3, 0, 1, 0, -0.99999994, 0, -1.3113416e-07, 1.5, 0, 0)
 polygon = PackedVector2Array(0, 0, 1, 1, 1, 1, 1, 0)
 
-[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="." unique_id=1371373180]
-transform = Transform3D(-0.99999994, 0, -2.6226832e-07, 0, 1, 0, 8.742277e-08, 0, -3, -0.5, 0, -1)
+[node name="RightDashboard" type="CSGPolygon3D" parent="." unique_id=2022636017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 3)
 polygon = PackedVector2Array(0, 0, 1, 1, 1, 1, 1, 0)
+depth = 4.0
+
+[node name="LeftDashboard" type="CSGPolygon3D" parent="." unique_id=1371373180]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.5, 0, -1)
+polygon = PackedVector2Array(0, 0, 1, 1, 1, 1, 1, 0)
+depth = 4.0
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1544536317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+mesh = SubResource("QuadMesh_lxk8a")
+surface_material_override/0 = SubResource("StandardMaterial3D_qy7ws")
+
+[node name="BackWall" type="MeshInstance3D" parent="." unique_id=1497054907]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.5, 3)
+mesh = SubResource("QuadMesh_ux31r")
+surface_material_override/0 = SubResource("StandardMaterial3D_gccf3")
+
+[node name="Chair" type="CSGPolygon3D" parent="." unique_id=1714538466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+material_override = SubResource("StandardMaterial3D_ux31r")
+polygon = PackedVector2Array(-1, 0, -0.3, 1.5, 0.3, 1.5, 1, 0)
+depth = 0.5

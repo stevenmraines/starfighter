@@ -2,6 +2,14 @@ extends Node3D
 
 signal restart_button_up
 
+@export var mouse_free_look_yaw_speed := 2.0
+@export var mouse_free_look_pitch_speed := 2.0
+@export var joypad_free_look_yaw_speed := 2.0
+@export var joypad_free_look_pitch_speed := 2.0
+@export var free_look_pitch_min_deg := -60.0
+@export var free_look_pitch_max_deg := 90.0
+@export var free_look_yaw_min_deg := -135.0
+@export var free_look_yaw_max_deg := 135.0
 @export var camera_idle_noise_amplitude := 2.0
 @export var camera_idle_noise_frequency := 0.2
 @export var camera_boost_noise_amplitude := 10.0
@@ -13,7 +21,8 @@ signal restart_button_up
 @export var camera_fighter_destroyed_noise_distance := 30.0
 
 @onready var camera := $Camera3D
-@onready var cockpit_phantom_camera := $CockpitPhantomCamera
+@onready var cockpit_pcam_parent := $CockpitPhantomCameraParent
+@onready var cockpit_pcam := $CockpitPhantomCameraParent/CockpitPhantomCamera
 @onready var terrain := $Terrain
 @onready var entities := $Entities
 @onready var player_fighter := $Entities/Cockpit
@@ -33,6 +42,9 @@ var default_camera_position : Vector3
 var targets := []
 var target : Node3D
 var throttle_boost_activation_percentage : float
+var mouse_movement := Vector2.ZERO
+var joypad_movement := Vector2.ZERO
+var cockpit_pcam_parent_initial_orientation : Basis
 
 const TARGETABLE_GROUP = "Targetable"
 
@@ -42,6 +54,7 @@ func _ready() -> void:
 	default_camera_position = camera.global_position
 	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
 	settings.enemy_behavior_state_changed.connect(_on_settings_enemy_behavior_state_changed)
+	cockpit_pcam_parent_initial_orientation = cockpit_pcam_parent.basis
 	
 	_refresh_targets()
 	
@@ -56,11 +69,33 @@ func _ready() -> void:
 		if "set_player" in node:
 			node.set_player(player_fighter)
 	
-	await get_tree().process_frame
-	_bake_csg_collision_shapes()
+	if ! terrain.visible:
+		for node in terrain.get_children():
+			if node is MeshInstance3D:
+				node.get_node("StaticBody3D").process_mode = Node.PROCESS_MODE_DISABLED
+			else:
+				node.use_collision = false
+	else:
+		await get_tree().process_frame
+		_bake_csg_collision_shapes()
+
+
+func _input(event):
+	if event is InputEventMouseMotion:
+		mouse_movement = event.relative
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("Toggle Free Look"):
+		if ! _is_free_look_active():
+			cockpit_pcam.look_at_mode = PhantomCamera3D.LookAtMode.NONE
+			player_fighter.is_free_look_active = true
+		else:
+			cockpit_pcam.look_at_mode = PhantomCamera3D.LookAtMode.MIMIC
+			player_fighter.is_free_look_active = false
+			cockpit_pcam_parent.basis = cockpit_pcam_parent_initial_orientation
+		get_viewport().set_input_as_handled()
+	
 	if event.is_action_released("Settings Menu"):
 		if ! ui.settings.visible:
 			process_mode = Node.PROCESS_MODE_DISABLED
@@ -71,11 +106,33 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("Mute"):
 		var bus_id = AudioServer.get_bus_index("Master")
 		AudioServer.set_bus_mute(bus_id, ! AudioServer.is_bus_mute(bus_id))
-		
+		get_viewport().set_input_as_handled()
 
 
-func _physics_process(_delta):
+func _physics_process(delta):
+	if _is_free_look_active():
+		joypad_movement = Input.get_vector("Yaw Port", "Yaw Starboard", "Pitch Down", "Pitch Up")
+		var is_mouse_in_use = mouse_movement != Vector2.ZERO
+		var yaw_direction = -mouse_movement.x if is_mouse_in_use else -joypad_movement.x
+		var pitch_direction = -mouse_movement.y if is_mouse_in_use else joypad_movement.y
+		var yaw_speed = mouse_free_look_yaw_speed if is_mouse_in_use else joypad_free_look_yaw_speed
+		var pitch_speed = mouse_free_look_pitch_speed if is_mouse_in_use else joypad_free_look_pitch_speed
+		var yaw_rotation = yaw_direction * delta * yaw_speed
+		var pitch_rotation = pitch_direction * delta * pitch_speed
+		var new_yaw_rotation = rad_to_deg(cockpit_pcam_parent.rotation.y) + yaw_rotation
+		var new_pitch_rotation = rad_to_deg(cockpit_pcam.rotation.x) + pitch_rotation
+		# FIXME These limits don't work
+		if new_yaw_rotation > free_look_yaw_min_deg and new_yaw_rotation < free_look_yaw_max_deg:
+			cockpit_pcam_parent.rotate_y(yaw_rotation)
+		if new_pitch_rotation > free_look_pitch_min_deg and new_pitch_rotation < free_look_pitch_max_deg:
+			cockpit_pcam.rotate_x(pitch_rotation)
+		mouse_movement = Vector2.ZERO
+	
 	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)
+
+
+func _is_free_look_active() -> bool:
+	return cockpit_pcam.look_at_mode == PhantomCamera3D.LookAtMode.NONE
 
 
 func _bake_csg_collision_shapes() -> void:
@@ -262,20 +319,20 @@ func _on_fighter_destroyed(fighter : Node3D) -> void:
 
 
 func _apply_camera_idle_noise() -> void:
-	if cockpit_phantom_camera.noise.amplitude == camera_idle_noise_amplitude \
-			and cockpit_phantom_camera.noise.frequency == camera_idle_noise_frequency:
+	if cockpit_pcam.noise.amplitude == camera_idle_noise_amplitude \
+			and cockpit_pcam.noise.frequency == camera_idle_noise_frequency:
 		return
 	
 	get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"amplitude", \
 			camera_idle_noise_amplitude, \
 			0.5 \
 		).set_ease(Tween.EASE_OUT)
 	get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"frequency", \
 			camera_idle_noise_frequency, \
 			0.5 \
@@ -283,20 +340,20 @@ func _apply_camera_idle_noise() -> void:
 
 
 func _apply_camera_boost_noise() -> void:
-	if cockpit_phantom_camera.noise.amplitude == camera_boost_noise_amplitude \
-			and cockpit_phantom_camera.noise.frequency == camera_boost_noise_frequency:
+	if cockpit_pcam.noise.amplitude == camera_boost_noise_amplitude \
+			and cockpit_pcam.noise.frequency == camera_boost_noise_frequency:
 		return
 	
 	get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"amplitude", \
 			camera_boost_noise_amplitude, \
 			0.2 \
 		)
 	get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"frequency", \
 			camera_boost_noise_frequency, \
 			0.2 \
@@ -306,14 +363,14 @@ func _apply_camera_boost_noise() -> void:
 func _apply_camera_hit_noise() -> void:
 	get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"amplitude", \
 			camera_hit_noise_amplitude, \
 			0.1 \
 		).set_ease(Tween.EASE_OUT)
 	get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"frequency", \
 			camera_hit_noise_frequency, \
 			0.1 \
@@ -321,8 +378,8 @@ func _apply_camera_hit_noise() -> void:
 
 
 func _apply_camera_fighter_destroyed_noise(fighter : Node3D) -> void:
-	var previous_amplitude = cockpit_phantom_camera.noise.amplitude
-	var previous_frequency = cockpit_phantom_camera.noise.frequency
+	var previous_amplitude = cockpit_pcam.noise.amplitude
+	var previous_frequency = cockpit_pcam.noise.frequency
 	var distance_to_fighter = (fighter.global_position - player_fighter.global_position).length()
 	var percentage_of_distance = distance_to_fighter / camera_fighter_destroyed_noise_distance
 	var amplitude = camera_fighter_destroyed_noise_amplitude \
@@ -330,7 +387,7 @@ func _apply_camera_fighter_destroyed_noise(fighter : Node3D) -> void:
 	
 	var tween = get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"amplitude", \
 			amplitude, \
 			0.1 \
@@ -338,19 +395,19 @@ func _apply_camera_fighter_destroyed_noise(fighter : Node3D) -> void:
 	
 	get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"frequency", \
 			camera_fighter_destroyed_noise_frequency, \
 			0.1 \
 		).set_ease(Tween.EASE_OUT)
 	
 	await tween.finished
-	cockpit_phantom_camera.noise.amplitude = previous_amplitude
-	cockpit_phantom_camera.noise.frequency = previous_frequency
+	cockpit_pcam.noise.amplitude = previous_amplitude
+	cockpit_pcam.noise.frequency = previous_frequency
 	
 	get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"amplitude", \
 			previous_amplitude, \
 			1.0 \
@@ -358,7 +415,7 @@ func _apply_camera_fighter_destroyed_noise(fighter : Node3D) -> void:
 	
 	get_tree().create_tween() \
 		.tween_property( \
-			cockpit_phantom_camera.noise, \
+			cockpit_pcam.noise, \
 			"frequency", \
 			previous_frequency, \
 			1.0 \
@@ -366,14 +423,14 @@ func _apply_camera_fighter_destroyed_noise(fighter : Node3D) -> void:
 
 
 func _stop_camera_noise() -> void:
-	if cockpit_phantom_camera.noise.amplitude == 0 \
-			and cockpit_phantom_camera.noise.frequency == camera_idle_noise_frequency:
+	if cockpit_pcam.noise.amplitude == 0 \
+			and cockpit_pcam.noise.frequency == camera_idle_noise_frequency:
 		return
 	
 	get_tree().create_tween() \
-		.tween_property(cockpit_phantom_camera.noise, "amplitude", 0, 0.3)
+		.tween_property(cockpit_pcam.noise, "amplitude", 0, 0.3)
 	get_tree().create_tween() \
-		.tween_property(cockpit_phantom_camera.noise, "frequency", camera_idle_noise_frequency, 0.3)
+		.tween_property(cockpit_pcam.noise, "frequency", camera_idle_noise_frequency, 0.3)
 
 
 func _on_cockpit_damage_taken(health, _damage):

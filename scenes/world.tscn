@@ -24,8 +24,11 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
 
 [sub_resource type="Environment" id="Environment_k0juu"]
-background_mode = 2
+background_mode = 1
 sky = SubResource("Sky_4wyf3")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
 tonemap_mode = 2
 
 [sub_resource type="Resource" id="Resource_e3hyu"]
@@ -185,6 +188,8 @@ stream_0/stream = ExtResource("15_xo05s")
 
 [node name="World" type="Node3D" unique_id=115269088]
 script = ExtResource("1_4wyf3")
+mouse_free_look_yaw_speed = 0.1
+mouse_free_look_pitch_speed = 0.1
 camera_boost_noise_amplitude = 4.0
 camera_boost_noise_frequency = 8.0
 camera_hit_noise_amplitude = 8.0
@@ -213,16 +218,19 @@ process_physics_priority = 300
 script = ExtResource("2_e3hyu")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="CockpitPhantomCamera" type="Node3D" parent="." unique_id=725853886 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
+[node name="CockpitPhantomCameraParent" type="Node3D" parent="." unique_id=1582253420]
+
+[node name="CockpitPhantomCamera" type="Node3D" parent="CockpitPhantomCameraParent" unique_id=725853886 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
 script = ExtResource("2_4mrxx")
 follow_mode = 2
-follow_target = NodePath("../Entities/Cockpit")
+follow_target = NodePath("../../Entities/Cockpit")
 look_at_mode = 1
-look_at_target = NodePath("../Entities/Cockpit")
+look_at_target = NodePath("../../Entities/Cockpit")
 tween_resource = SubResource("Resource_e3hyu")
+tween_on_load = false
 camera_3d_resource = SubResource("Resource_q5onr")
-up_target = NodePath("../Entities/Cockpit")
+up_target = NodePath("../../Entities/Cockpit")
 noise = SubResource("Resource_o8fc1")
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
@@ -251,7 +259,8 @@ transform = Transform3D(40, 0, 0, 0, 40.000004, 0, 0, 0, 40, 5750, 355, 38)
 [node name="TargetingRaycast" type="RayCast3D" parent="." unique_id=1394315084]
 collision_mask = 8
 
-[node name="Terrain" type="Node" parent="." unique_id=232508606]
+[node name="Terrain" type="Node3D" parent="." unique_id=870797471]
+visible = false
 
 [node name="Ground" type="MeshInstance3D" parent="Terrain" unique_id=956256017]
 mesh = SubResource("QuadMesh_lmksl")
