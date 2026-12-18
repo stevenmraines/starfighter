@@ -10,6 +10,8 @@ signal inversion_toggled(x : bool, y : bool)
 @onready var debug_overlay_button := %DebugOverlayButton
 @onready var invert_x_button := %InvertXButton
 @onready var invert_y_button := %InvertYButton
+@onready var left_joypad_deadzone := %LeftJoypadDeadzone
+@onready var right_joypad_deadzone := %RightJoypadDeadzone
 
 
 func _ready() -> void:
@@ -51,3 +53,11 @@ func _on_check_button_toggled(toggled_on: bool) -> void:
 
 func _on_inversion_button_toggled(_toggled_on: bool) -> void:
 	inversion_toggled.emit(invert_x_button.button_pressed, invert_y_button.button_pressed)
+
+
+func _on_left_joypad_deadzone_slider_value_changed(value):
+	left_joypad_deadzone.set_deadzone(value)
+
+
+func _on_right_joypad_deadzone_slider_value_changed(value):
+	right_joypad_deadzone.set_deadzone(value)

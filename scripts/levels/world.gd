@@ -50,6 +50,7 @@ var throttle_boost_activation_percentage : float
 var mouse_movement := Vector2.ZERO
 var joypad_movement := Vector2.ZERO
 var cockpit_pcam_parent_initial_orientation : Basis
+var joypad_index := -1
 
 const TARGETABLE_GROUP = "Targetable"
 
@@ -100,8 +101,15 @@ func _ready() -> void:
 	var joypads = Input.get_connected_joypads()
 	for i in range(joypads.size()):
 		if Input.has_joy_light(i):
-			# REMOVE Just seeing if this works
-			Input.set_joy_light(i, Color.RED)
+			joypad_index = i
+			Input.set_joy_light(i, Color.BLUE)
+			get_tree().create_tween() \
+				.tween_method( \
+					func(c): Input.set_joy_light(i, c), \
+					Color.BLUE, \
+					Color.RED, \
+					3.0 \
+				)
 
 
 func _input(event):

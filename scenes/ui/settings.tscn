@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://2va551m7wajy"]
 
 [ext_resource type="Script" uid="uid://ce7q7oxofdrrc" path="res://scripts/ui/settings.gd" id="1_8wfqe"]
+[ext_resource type="PackedScene" uid="uid://cromhkdg4s85w" path="res://scenes/ui/joypad_deadzone.tscn" id="2_7pacj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8wfqe"]
 bg_color = Color(0.8, 0.2627451, 0.26666668, 1)
@@ -188,6 +189,66 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="HBoxContainer8" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1681680013]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8" unique_id=524905237]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer" unique_id=475272025]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=177803949]
+layout_mode = 2
+text = "Left Stick Deadzone"
+vertical_alignment = 1
+
+[node name="LeftJoypadDeadzoneSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=1785584118]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 0.9
+step = 0.05
+value = 0.1
+
+[node name="LeftJoypadDeadzone" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer" unique_id=2111978008 instance=ExtResource("2_7pacj")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8" unique_id=282019306]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2" unique_id=557486611]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2/HBoxContainer2" unique_id=1665624571]
+layout_mode = 2
+text = "Right Stick Deadzone"
+vertical_alignment = 1
+
+[node name="RightJoypadDeadzoneSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2/HBoxContainer2" unique_id=1384213294]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 0.9
+step = 0.05
+value = 0.1
+
+[node name="RightJoypadDeadzone" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2" unique_id=1194082757 instance=ExtResource("2_7pacj")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
 [node name="QuitButton" type="Button" parent="MarginContainer/InnerContentMarginContainer" unique_id=832026308]
 unique_name_in_owner = true
 layout_mode = 2
@@ -206,4 +267,6 @@ text = "Quit"
 [connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer6/InvertXButton" to="." method="_on_inversion_button_toggled"]
 [connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer7/InvertYButton" to="." method="_on_inversion_button_toggled"]
 [connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5/DebugOverlayButton" to="." method="_on_check_button_toggled"]
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer/HBoxContainer/LeftJoypadDeadzoneSlider" to="." method="_on_left_joypad_deadzone_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2/HBoxContainer2/RightJoypadDeadzoneSlider" to="." method="_on_right_joypad_deadzone_slider_value_changed"]
 [connection signal="button_up" from="MarginContainer/InnerContentMarginContainer/QuitButton" to="." method="_on_quit_button_button_up"]
