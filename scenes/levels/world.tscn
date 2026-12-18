@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_4mrxx"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://gjppyvtfv0qt" path="res://addons/kenney_prototype_textures/orange/texture_01.png" id="2_k0juu"]
+[ext_resource type="Texture2D" uid="uid://b7ynjxheity0w" path="res://assets/skyboxes/space-panorama.png" id="2_q418o"]
 [ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://scenes/fighters/cockpit.tscn" id="2_rwgxs"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
@@ -23,19 +24,19 @@ colors = PackedColorArray(0, 0, 0.34901962, 1, 0.8317322, 0.3773043, 1.92523e-07
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_q418o"]
 gradient = SubResource("Gradient_y40x4")
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_pj0xw"]
+panorama = ExtResource("2_q418o")
 
-[sub_resource type="Sky" id="Sky_4wyf3"]
-sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
+[sub_resource type="Sky" id="Sky_gs7m4"]
+sky_material = SubResource("PanoramaSkyMaterial_pj0xw")
 
 [sub_resource type="Environment" id="Environment_k0juu"]
-background_mode = 1
-sky = SubResource("Sky_4wyf3")
+background_mode = 2
+background_color = Color(1, 0.8980392, 0.7176471, 1)
+sky = SubResource("Sky_gs7m4")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.5
+ambient_light_energy = 0.05
 tonemap_mode = 2
 
 [sub_resource type="Resource" id="Resource_e3hyu"]
@@ -211,7 +212,8 @@ environment = SubResource("Environment_k0juu")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1086806401]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-light_energy = 0.0
+light_color = Color(1, 0.8980392, 0.7176471, 1)
+light_angular_distance = 0.5
 shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=938123978]
@@ -268,6 +270,7 @@ transform = Transform3D(40, 0, 0, 0, 40.000004, 0, 0, 0, 40, 5750, 355, 38)
 collision_mask = 8
 
 [node name="Terrain" type="Node3D" parent="." unique_id=870797471]
+visible = false
 
 [node name="Ground" type="MeshInstance3D" parent="Terrain" unique_id=956256017]
 mesh = SubResource("QuadMesh_lmksl")
