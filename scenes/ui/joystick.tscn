@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c83clvhhxbf7d"]
 
-[ext_resource type="Script" uid="uid://7snkchlk3ctj" path="res://scripts/joystick.gd" id="1_bo7gq"]
-[ext_resource type="Texture2D" uid="uid://dr4ynswowvpuu" path="res://icons/ring.png" id="1_xgb2d"]
-[ext_resource type="Texture2D" uid="uid://bxaa65kvyfkr8" path="res://icons/circle.png" id="2_b5kbb"]
+[ext_resource type="Script" uid="uid://7snkchlk3ctj" path="res://scripts/ui/joystick.gd" id="1_bo7gq"]
+[ext_resource type="Texture2D" uid="uid://dr4ynswowvpuu" path="res://assets/icons/ring.png" id="1_xgb2d"]
+[ext_resource type="Texture2D" uid="uid://bxaa65kvyfkr8" path="res://assets/icons/circle.png" id="2_b5kbb"]
 
 [node name="Joystick" type="Control" unique_id=398249459]
 custom_minimum_size = Vector2(100, 100)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c1kc0m7tkitww"]
+
+[ext_resource type="PackedScene" uid="uid://c24c5ly483ky6" path="res://assets/models/fighters/tie.glb" id="1_7pfnf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7pfnf"]
+albedo_color = Color(0.49803922, 0.49803922, 0.49803922, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xpsmd"]
+albedo_color = Color(0.49803922, 0.49803922, 0.49803922, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jquct"]
+albedo_color = Color(0.49803922, 0.49803922, 0.49803922, 1)
+
+[node name="tie" unique_id=1761659965 instance=ExtResource("1_7pfnf")]
+
+[node name="Cockpit" parent="." index="0" unique_id=606767913]
+surface_material_override/0 = SubResource("StandardMaterial3D_7pfnf")
+
+[node name="LeftWing" parent="." index="1" unique_id=376920945]
+surface_material_override/0 = SubResource("StandardMaterial3D_xpsmd")
+
+[node name="RightWing" parent="." index="2" unique_id=274980993]
+surface_material_override/0 = SubResource("StandardMaterial3D_jquct")

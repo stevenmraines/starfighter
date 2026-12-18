@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dk77q7uqersws"]
 
-[ext_resource type="Script" uid="uid://dr1tpklt65rmn" path="res://scenes/ui/mousepad.gd" id="1_cuhbu"]
-[ext_resource type="Texture2D" uid="uid://tx7rr1puqogp" path="res://icons/mouse_pad.png" id="1_uxoxc"]
-[ext_resource type="Texture2D" uid="uid://bde1b0vhqc640" path="res://icons/mouse.png" id="2_3ipi3"]
+[ext_resource type="Script" uid="uid://dr1tpklt65rmn" path="res://scripts/ui/mousepad.gd" id="1_cuhbu"]
+[ext_resource type="Texture2D" uid="uid://tx7rr1puqogp" path="res://assets/icons/mouse_pad.png" id="1_uxoxc"]
+[ext_resource type="Texture2D" uid="uid://bde1b0vhqc640" path="res://assets/icons/mouse.png" id="2_3ipi3"]
 
 [node name="Mousepad" type="Control" unique_id=132805449]
 custom_minimum_size = Vector2(100, 100)

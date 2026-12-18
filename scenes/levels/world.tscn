@@ -1,0 +1,517 @@
+[gd_scene format=3 uid="uid://bh23r46ykm2m7"]
+
+[ext_resource type="Script" uid="uid://cr1y3f8dmh3fv" path="res://scripts/levels/world.gd" id="1_4wyf3"]
+[ext_resource type="Texture2D" uid="uid://dcwrvraijtbyh" path="res://addons/kenney_prototype_textures/green/texture_01.png" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_4mrxx"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://gjppyvtfv0qt" path="res://addons/kenney_prototype_textures/orange/texture_01.png" id="2_k0juu"]
+[ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://scenes/fighters/cockpit.tscn" id="2_rwgxs"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_w7kh3"]
+[ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="6_jhx03"]
+[ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://scenes/fighters/tie.tscn" id="7_q5onr"]
+[ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://assets/music/Star Wars V - Hoth Battle soundtrack.mp3" id="9_w7kh3"]
+[ext_resource type="AudioStream" uid="uid://y0k86nxqhjs4" path="res://assets/music/death_theme.wav" id="14_o8fc1"]
+[ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="15_xo05s"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_4wyf3"]
+sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
+
+[sub_resource type="Environment" id="Environment_k0juu"]
+background_mode = 1
+sky = SubResource("Sky_4wyf3")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+
+[sub_resource type="Resource" id="Resource_e3hyu"]
+script = ExtResource("3_7r4gi")
+
+[sub_resource type="Resource" id="Resource_q5onr"]
+script = ExtResource("4_w7kh3")
+far = 20000.0
+
+[sub_resource type="Resource" id="Resource_o8fc1"]
+script = ExtResource("6_jhx03")
+amplitude = 0.0
+rotational_noise = false
+positional_noise = true
+positional_multiplier_y = 0.8
+positional_multiplier_z = 0.0
+metadata/_custom_type_script = "uid://cuffvge5ad4aa"
+
+[sub_resource type="QuadMesh" id="QuadMesh_lmksl"]
+size = Vector2(10000, 10000)
+orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfnet"]
+albedo_texture = ExtResource("1_nnsk1")
+uv1_scale = Vector3(100, 100, 100)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_pybca"]
+data = PackedVector3Array(5000, 0, 5000, -5000, 0, 5000, 5000, 0, -5000, -5000, 0, 5000, -5000, 0, -5000, 5000, 0, -5000)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71j4m"]
+albedo_texture = ExtResource("2_k0juu")
+uv1_scale = Vector3(100, 100, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w7kh3"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e3hyu"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5onr"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jhx03"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o8fc1"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xo05s"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dss4m"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t5mc"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lakw3"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pm21f"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lf6f"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7iits"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oo54l"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpybi"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ctatt"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgqkh"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_munwf"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ts3gi"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nbtd"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37qwj"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_navra"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_luhhm"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fh13f"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rup4s"]
+albedo_texture = ExtResource("7_7r4gi")
+uv1_scale = Vector3(20, 20, 20)
+uv2_scale = Vector3(5, 5, 5)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dss4m"]
+streams_count = 1
+stream_0/stream = ExtResource("15_xo05s")
+
+[node name="World" type="Node3D" unique_id=115269088]
+script = ExtResource("1_4wyf3")
+mouse_free_look_yaw_speed = 0.1
+mouse_free_look_pitch_speed = 0.1
+camera_boost_noise_amplitude = 4.0
+camera_boost_noise_frequency = 8.0
+camera_hit_noise_amplitude = 8.0
+camera_hit_noise_frequency = 8.0
+camera_fighter_destroyed_noise_amplitude = 32.0
+camera_fighter_destroyed_noise_frequency = 8.0
+camera_fighter_destroyed_noise_distance = 1000.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1866319374]
+environment = SubResource("Environment_k0juu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1086806401]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 0.0
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=938123978]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
+top_level = true
+far = 20000.0
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=272162699]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("2_e3hyu")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="CockpitPhantomCameraParent" type="Node3D" parent="." unique_id=1582253420]
+
+[node name="CockpitPhantomCamera" type="Node3D" parent="CockpitPhantomCameraParent" unique_id=725853886 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
+script = ExtResource("2_4mrxx")
+follow_mode = 2
+follow_target = NodePath("../../Entities/Cockpit")
+look_at_mode = 1
+look_at_target = NodePath("../../Entities/Cockpit")
+tween_resource = SubResource("Resource_e3hyu")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_q5onr")
+up_target = NodePath("../../Entities/Cockpit")
+noise = SubResource("Resource_o8fc1")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="Entities" type="Node3D" parent="." unique_id=223574119]
+
+[node name="Cockpit" parent="Entities" unique_id=256868047 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
+targeting_range = 3000.0
+
+[node name="TieFighter" parent="Entities" unique_id=1386573940 instance=ExtResource("7_q5onr")]
+transform = Transform3D(39.999996, 0, 0, 0, 40, 0, 0, 0, 39.999996, 1697, 1843, -2215)
+
+[node name="TieFighter2" parent="Entities" unique_id=1108574117 instance=ExtResource("7_q5onr")]
+transform = Transform3D(39.999992, 0, 0, 0, 40, 0, 0, 0, 39.999992, 47, 936, -3897)
+
+[node name="TieFighter3" parent="Entities" unique_id=626858525 instance=ExtResource("7_q5onr")]
+transform = Transform3D(40, 0, 0, 0, 40.000004, 0, 0, 0, 40, 5750, 355, 38)
+
+[node name="LaserBoltsContainer" type="Node3D" parent="." unique_id=1070767696]
+
+[node name="CollisionFXContainer" type="Node3D" parent="." unique_id=1181451511]
+
+[node name="TargetingRaycast" type="RayCast3D" parent="." unique_id=1394315084]
+collision_mask = 8
+
+[node name="Terrain" type="Node3D" parent="." unique_id=870797471]
+
+[node name="Ground" type="MeshInstance3D" parent="Terrain" unique_id=956256017]
+mesh = SubResource("QuadMesh_lmksl")
+surface_material_override/0 = SubResource("StandardMaterial3D_qfnet")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain/Ground" unique_id=326693017]
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Ground/StaticBody3D" unique_id=881790430]
+shape = SubResource("ConcavePolygonShape3D_pybca")
+
+[node name="Ground2" type="MeshInstance3D" parent="Terrain" unique_id=1120338798]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+mesh = SubResource("QuadMesh_lmksl")
+surface_material_override/0 = SubResource("StandardMaterial3D_71j4m")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain/Ground2" unique_id=1089057167]
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Ground2/StaticBody3D" unique_id=1832739307]
+shape = SubResource("ConcavePolygonShape3D_pybca")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Terrain" unique_id=896718782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 606.46497, 1033.0767, -45.97461)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(500, 2000, 500)
+material = SubResource("StandardMaterial3D_w7kh3")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Terrain" unique_id=973792404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4103, 1000, -3902)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(500, 2000, 500)
+material = SubResource("StandardMaterial3D_e3hyu")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Terrain" unique_id=980244523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3584, 500, 2449)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(500, 1000, 500)
+material = SubResource("StandardMaterial3D_q5onr")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Terrain" unique_id=601848667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 500, 1125)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(500, 1000, 500)
+material = SubResource("StandardMaterial3D_jhx03")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Terrain" unique_id=2020364711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2240, 750, 2819)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(500, 1500, 500)
+material = SubResource("StandardMaterial3D_o8fc1")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Terrain" unique_id=1519891159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2520, 375, -2908)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(500, 750, 500)
+material = SubResource("StandardMaterial3D_xo05s")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Terrain" unique_id=1619867418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -498, 750, -2908)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_dss4m")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Terrain" unique_id=557427528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1433, 750, -2908)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_7t5mc")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Terrain" unique_id=1908606386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265, 750, -2257)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_lakw3")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Terrain" unique_id=1947199614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1200, 750, -2257)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_pm21f")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Terrain" unique_id=1457048963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -665, 750, -1451)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_2lf6f")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Terrain" unique_id=1949757476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1600, 750, -1451)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_7iits")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Terrain" unique_id=1129812281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -432, 750, -800)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_oo54l")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Terrain" unique_id=174563343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1367, 750, -800)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_kpybi")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Terrain" unique_id=1743425680]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -899.5, 750, 1292.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_ctatt")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Terrain" unique_id=458846182]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -899.5, 750, 357.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_xgqkh")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Terrain" unique_id=30704112]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -65.5, 750, 1806.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_munwf")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Terrain" unique_id=1663287736]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -65.5, 750, 871.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_ts3gi")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Terrain" unique_id=88642943]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 818.5, 750, 2161.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_0nbtd")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Terrain" unique_id=1534503844]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 818.5, 750, 1226.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_37qwj")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Terrain" unique_id=980101526]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1656.5, 750, 1851.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_navra")
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Terrain" unique_id=270047249]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1656.5, 750, 916.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_luhhm")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Terrain" unique_id=175677446]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2657.5, 750, 1570.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_fh13f")
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Terrain" unique_id=995706319]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2657.5, 750, 635.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1500, 500)
+material = SubResource("StandardMaterial3D_rup4s")
+
+[node name="Timers" type="Node" parent="." unique_id=1517076496]
+
+[node name="RefreshTargetsTimer" type="Timer" parent="Timers" unique_id=470512586]
+wait_time = 0.1
+one_shot = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=386058876]
+process_mode = 3
+
+[node name="Main" parent="UI" unique_id=1378360412 instance=ExtResource("4_k0juu")]
+
+[node name="Audio" type="Node" parent="." unique_id=1307173266]
+
+[node name="BattleMusicPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=2103906758]
+stream = ExtResource("9_w7kh3")
+volume_db = -8.662
+autoplay = true
+bus = &"Music"
+
+[node name="DeathMusicPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1950533524]
+stream = ExtResource("14_o8fc1")
+volume_db = 6.429
+bus = &"Music"
+
+[node name="DeathSFXPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1597956851]
+stream = SubResource("AudioStreamRandomizer_dss4m")
+bus = &"Sound Effects"
+
+[connection signal="damage_taken" from="Entities/Cockpit" to="." method="_on_cockpit_damage_taken"]
+[connection signal="direction_changed" from="Entities/Cockpit" to="." method="_on_cockpit_direction_changed"]
+[connection signal="laser_fired" from="Entities/Cockpit" to="." method="_on_cockpit_laser_fired"]
+[connection signal="laser_overheat_changed" from="Entities/Cockpit" to="." method="_on_cockpit_laser_overheat_changed"]
+[connection signal="target_cleared" from="Entities/Cockpit" to="." method="_on_cockpit_target_cleared"]
+[connection signal="targeting_button_pressed" from="Entities/Cockpit" to="." method="_on_cockpit_targeting_button_pressed"]
+[connection signal="targeting_button_released" from="Entities/Cockpit" to="." method="_on_cockpit_targeting_button_released"]
+[connection signal="throttle_changed" from="Entities/Cockpit" to="." method="_update_ui_throttle"]
+[connection signal="timeout" from="Timers/RefreshTargetsTimer" to="." method="_on_refresh_targets_timer_timeout"]
+[connection signal="restart_button_up" from="UI/Main" to="." method="_on_main_restart_button_up"]
+[connection signal="settings_menu_hidden" from="UI/Main" to="." method="_on_main_settings_menu_hidden"]

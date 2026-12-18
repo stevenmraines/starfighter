@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ns4ish4kvd46"]
 
 [ext_resource type="Script" uid="uid://b5p3m48x38aeu" path="res://scripts/game_window.gd" id="1_wyien"]
-[ext_resource type="PackedScene" uid="uid://bh23r46ykm2m7" path="res://scenes/world.tscn" id="2_5snyb"]
+[ext_resource type="PackedScene" uid="uid://bh23r46ykm2m7" path="res://scenes/levels/world.tscn" id="2_5snyb"]
 
 [node name="GameWindow" type="Node3D" unique_id=1200640450]
 script = ExtResource("1_wyien")

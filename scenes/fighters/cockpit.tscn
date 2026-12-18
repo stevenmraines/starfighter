@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://dbx3kkvpant0w"]
+
+[ext_resource type="Script" uid="uid://dwlur86t1hqlf" path="res://scripts/fighters/player_fighter_controller.gd" id="1_t80jd"]
+[ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_c64bt"]
+[ext_resource type="AudioStream" uid="uid://o2o87m5x4fge" path="res://assets/sound_effects/ambient_and_loops/sci-fi_spaceship_background_room_tone_hum_loop_03.wav" id="4_t80jd"]
+[ext_resource type="PackedScene" uid="uid://ojfq37qxbyui" path="res://scenes/fighters/dashboard.tscn" id="5_0w1fp"]
+[ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://assets/sound_effects/weapons/sci-fi_weapon_laser_small_03.wav" id="6_mebpt"]
+[ext_resource type="AudioStream" uid="uid://dk62nu7lx0cue" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Up 03.wav" id="7_mjrw6"]
+[ext_resource type="AudioStream" uid="uid://coupup1qkxd5k" path="res://assets/sound_effects/alarms/alarm_siren_warning_01_doubled.mp3" id="8_ii7n3"]
+[ext_resource type="AudioStream" uid="uid://b3icdgyesvmg6" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Down 02.wav" id="8_pyrtv"]
+[ext_resource type="AudioStream" uid="uid://c4m7yy7rhpnd7" path="res://assets/sound_effects/alarms/laser_overheat.mp3" id="8_qsh1d"]
+[ext_resource type="AudioStream" uid="uid://jhpmpxlsi807" path="res://assets/sound_effects/ambient_and_loops/sci-fi_vehicle_spaceship_jet_engine_loop3.wav" id="10_vu1bt"]
+[ext_resource type="AudioStream" uid="uid://bemloinmrd1qh" path="res://assets/sound_effects/ambient_and_loops/sci-fi_forcefield_hum_loop_02.wav" id="11_ii7n3"]
+[ext_resource type="AudioStream" uid="uid://ddd7c7nys6lr3" path="res://assets/sound_effects/ambient_and_loops/sci-fi_forcefield_hum_loop_09.wav" id="12_mjrw6"]
+
+[sub_resource type="Curve" id="Curve_0w1fp"]
+_data = [Vector2(0, 0.3), 0.0, 1.723146, 0, 0, Vector2(0.475, 0.15), -3.4017117, 0.0, 0, 0, Vector2(0.525, 0.15), 0.0, 4.025377, 0, 0, Vector2(1, 0.75162053), 0.05116102, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c64bt"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qsh1d"]
+playback_mode = 1
+random_pitch = 2.0670643
+streams_count = 1
+stream_0/stream = ExtResource("6_mebpt")
+
+[node name="Cockpit" type="CharacterBody3D" unique_id=79140730]
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_t80jd")
+collision_damage = 2.5
+max_throttle = 5000.0
+throttle_increment = 7500.0
+throttle_speed = SubResource("Curve_0w1fp")
+roll_speed = 1.5
+roll_snap_duration = 0.3
+mouse_yaw_speed = 0.65
+joypad_yaw_speed = 0.65
+yaw_decay_speed = 0.8
+mouse_pitch_speed = 0.95
+joypad_pitch_speed = 1.0
+pitch_decay_speed = 1.05
+level_out_duration = 1.2
+velocity_decay_speed = 2.0
+laser_bolt_scene = ExtResource("2_c64bt")
+laser_overheat_amount = 2.0
+laser_cooldown_rate = 4.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2137486822]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1.5)
+shape = SubResource("CapsuleShape3D_c64bt")
+
+[node name="Dashboard" parent="." unique_id=582782527 instance=ExtResource("5_0w1fp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, -2)
+
+[node name="LaserTL" type="Node3D" parent="." unique_id=660347305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, 0)
+
+[node name="LaserTR" type="Node3D" parent="." unique_id=1252425772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 0)
+
+[node name="LaserBL" type="Node3D" parent="." unique_id=2025201883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -1, 0)
+
+[node name="LaserBR" type="Node3D" parent="." unique_id=805971046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -1, 0)
+
+[node name="LaserCrossPoint" type="Node3D" parent="." unique_id=850534041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -360)
+
+[node name="SFXPlayers" type="Node" parent="." unique_id=1397907345]
+
+[node name="AmbientHumSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=50437695]
+stream = ExtResource("4_t80jd")
+volume_db = -5.177
+autoplay = true
+bus = &"Sound Effects"
+
+[node name="LaserBoltSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1488774206]
+stream = SubResource("AudioStreamRandomizer_qsh1d")
+volume_db = -10.493
+bus = &"Sound Effects"
+
+[node name="ThrottleUpSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1703928284]
+stream = ExtResource("7_mjrw6")
+bus = &"Sound Effects"
+
+[node name="ThrottleDownSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=74797187]
+stream = ExtResource("8_pyrtv")
+bus = &"Sound Effects"
+
+[node name="LaserOverheatSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1873907795]
+stream = ExtResource("8_ii7n3")
+bus = &"Sound Effects"
+
+[node name="LaserCooldownBeginSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=132682896]
+stream = ExtResource("8_qsh1d")
+volume_db = -8.907
+bus = &"Sound Effects"
+
+[node name="BoostSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=559321616]
+stream = ExtResource("10_vu1bt")
+volume_db = -11.997
+bus = &"Sound Effects"
+
+[node name="AscendSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=1575876488]
+stream = ExtResource("11_ii7n3")
+bus = &"Sound Effects"
+
+[node name="DescendSFXPlayer" type="AudioStreamPlayer" parent="SFXPlayers" unique_id=361780980]
+stream = ExtResource("12_mjrw6")
+bus = &"Sound Effects"
+
+[node name="Timers" type="Node" parent="." unique_id=1648820108]
+
+[node name="LaserFireRateTimer" type="Timer" parent="Timers" unique_id=1348840398]
+wait_time = 0.15
+one_shot = true
+
+[node name="LaserOverheatTimer" type="Timer" parent="Timers" unique_id=1869845267]
+wait_time = 5.0
+one_shot = true
+
+[node name="ThrottleUpSFXTimer" type="Timer" parent="Timers" unique_id=1025732242]
+wait_time = 2.0
+one_shot = true
+
+[node name="ThrottleDownSFXTimer" type="Timer" parent="Timers" unique_id=113690712]
+wait_time = 2.0
+one_shot = true
+
+[node name="RollSnapTimer" type="Timer" parent="Timers" unique_id=361448501]
+one_shot = true
+
+[connection signal="timeout" from="Timers/LaserOverheatTimer" to="." method="_on_laser_overheat_timer_timeout"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjkun7qdhio21"]
 
-[ext_resource type="FontFile" uid="uid://c0nbkqc5niuh8" path="res://fonts/soloist/soloist1.ttf" id="1_j0ehl"]
+[ext_resource type="FontFile" uid="uid://c0nbkqc5niuh8" path="res://assets/fonts/soloist/soloist1.ttf" id="1_j0ehl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0ehl"]
 corner_radius_top_left = 4

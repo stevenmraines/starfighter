@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bs03kg7olnu0r"
+path="res://.godot/imported/Dynamite Explosion 1.mp3-508f8e9591706ed7ac0b45c05290231f.mp3str"
+
+[deps]
+
+source_file="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3"
+dest_files=["res://.godot/imported/Dynamite Explosion 1.mp3-508f8e9591706ed7ac0b45c05290231f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

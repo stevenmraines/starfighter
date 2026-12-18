@@ -165,6 +165,10 @@ Mute={
 3d_physics/layer_3="Weapons"
 3d_physics/layer_4="Targetable"
 
+[phantom_camera]
+
+tips/show_mixed_mode_tips=false
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
