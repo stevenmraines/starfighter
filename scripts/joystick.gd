@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var left_input = Input.get_vector("Roll Port", "Roll Starboard", "Throttle Up", "Throttle Down")
-	var right_input = Input.get_vector("Yaw Port", "Yaw Starboard", "Pitch Down", "Pitch Up")
+	var right_input = Input.get_vector("Yaw Port", "Yaw Starboard", "Pitch Up", "Pitch Down")
 	var input = left_input if stick_name == "Left" else right_input
 	stick_area.position.x = input.x * position_max
 	stick_area.position.y = input.y * position_max

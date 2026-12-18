@@ -219,18 +219,18 @@ func _physics_process(delta: float) -> void:
 	############################################################################
 	# HANDLE PITCH AND YAW
 	############################################################################
-	var direction_vector = Input.get_vector("Yaw Port", "Yaw Starboard", "Pitch Down", "Pitch Up")
+	var direction_vector = Input.get_vector("Yaw Port", "Yaw Starboard", "Pitch Up", "Pitch Down")
 	var mouse_in_use = mouse_movement.x != 0 or mouse_movement.y != 0
-	
-	if invert_x:
-		direction_vector.x *= -1
-	if invert_y:
-		direction_vector.y *= -1
 	
 	# FIXME This breaks pressing Q and E for yaw once you move the mouse, because it just starts ignoring Input.get_vector in favor of mouse_movement
 	if mouse_in_use:
 		direction_vector.x = clampf(mouse_movement.x, -1.0, 1.0)
 		direction_vector.y = clampf(mouse_movement.y, -1.0, 1.0)
+	
+	if invert_x:
+		direction_vector.x *= -1
+	if invert_y:
+		direction_vector.y *= -1
 	
 	if is_free_look_active:
 		direction_vector = Vector2.ZERO
@@ -239,7 +239,8 @@ func _physics_process(delta: float) -> void:
 	
 	var pitch_axis = global_basis.x
 	var pitch_speed = mouse_pitch_speed if mouse_in_use else joypad_pitch_speed
-	var pitch_rotation = delta * direction_vector.y * (1 / pitch_speed)
+	# Positive rotation is up
+	var pitch_rotation = delta * -direction_vector.y * (1 / pitch_speed)
 	global_basis = global_basis.rotated(pitch_axis, pitch_rotation)
 	
 	# TODO Add yaw_decay_speed, or do this some other way
@@ -248,6 +249,7 @@ func _physics_process(delta: float) -> void:
 	
 	var yaw_axis = global_basis.y
 	var yaw_speed = mouse_yaw_speed if mouse_in_use else joypad_yaw_speed
+	# Positive rotation is counter-clockwise
 	var yaw_rotation = delta * yaw_speed * -direction_vector.x
 	global_basis = global_basis.rotated(yaw_axis, yaw_rotation)
 	

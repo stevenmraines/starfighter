@@ -152,18 +152,6 @@ popup/item_0/id = 0
 popup/item_1/text = "Idle"
 popup/item_1/id = 0
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1913871675]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5" unique_id=2025449400]
-layout_mode = 2
-text = "Debug Overlay"
-vertical_alignment = 1
-
-[node name="DebugOverlayButton" type="CheckButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5" unique_id=244269974]
-unique_name_in_owner = true
-layout_mode = 2
-
 [node name="HBoxContainer6" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1446608596]
 layout_mode = 2
 
@@ -188,6 +176,18 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1913871675]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5" unique_id=2025449400]
+layout_mode = 2
+text = "Debug Overlay"
+vertical_alignment = 1
+
+[node name="DebugOverlayButton" type="CheckButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5" unique_id=244269974]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="QuitButton" type="Button" parent="MarginContainer/InnerContentMarginContainer" unique_id=832026308]
 unique_name_in_owner = true
 layout_mode = 2
@@ -203,7 +203,7 @@ text = "Quit"
 [connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer2/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer3/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
 [connection signal="item_selected" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer4/OptionButton" to="." method="_on_option_button_item_selected"]
-[connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5/DebugOverlayButton" to="." method="_on_check_button_toggled"]
 [connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer6/InvertXButton" to="." method="_on_inversion_button_toggled"]
 [connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer7/InvertYButton" to="." method="_on_inversion_button_toggled"]
+[connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5/DebugOverlayButton" to="." method="_on_check_button_toggled"]
 [connection signal="button_up" from="MarginContainer/InnerContentMarginContainer/QuitButton" to="." method="_on_quit_button_button_up"]

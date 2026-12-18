@@ -96,6 +96,12 @@ func _ready() -> void:
 	settings.invert_y_button.button_pressed = invert_y
 	debug_overlay.get_node("%InvertX").button_pressed = invert_x
 	debug_overlay.get_node("%InvertY").button_pressed = invert_y
+	
+	var joypads = Input.get_connected_joypads()
+	for i in range(joypads.size()):
+		if Input.has_joy_light(i):
+			# REMOVE Just seeing if this works
+			Input.set_joy_light(i, Color.RED)
 
 
 func _input(event):
