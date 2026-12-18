@@ -3,6 +3,7 @@ extends Control
 signal enemy_behavior_state_changed(state_name : String)
 signal debug_overlay_toggled(toggled_on : bool)
 signal inversion_toggled(x : bool, y : bool)
+signal joypad_deadzones_changed(left : float, right : bool)
 
 @onready var master_volume_slider := %MasterVolumeSlider
 @onready var music_volume_slider := %MusicVolumeSlider
@@ -21,6 +22,8 @@ func _ready() -> void:
 	master_volume_slider.value = AudioServer.get_bus_volume_linear(master_bus_index)
 	music_volume_slider.value = AudioServer.get_bus_volume_linear(music_bus_index)
 	sfx_volume_slider.value = AudioServer.get_bus_volume_linear(sfx_bus_index)
+	left_joypad_deadzone.set_deadzone(InputMap.action_get_deadzone("Throttle Up"))
+	right_joypad_deadzone.set_deadzone(InputMap.action_get_deadzone("Pitch Up"))
 
 
 func _on_master_volume_slider_value_changed(value):
@@ -57,7 +60,9 @@ func _on_inversion_button_toggled(_toggled_on: bool) -> void:
 
 func _on_left_joypad_deadzone_slider_value_changed(value):
 	left_joypad_deadzone.set_deadzone(value)
+	joypad_deadzones_changed.emit(left_joypad_deadzone.value, right_joypad_deadzone.value)
 
 
 func _on_right_joypad_deadzone_slider_value_changed(value):
 	right_joypad_deadzone.set_deadzone(value)
+	joypad_deadzones_changed.emit(left_joypad_deadzone.value, right_joypad_deadzone.value)

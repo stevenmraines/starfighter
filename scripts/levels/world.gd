@@ -22,6 +22,7 @@ signal restart_button_up
 @export var camera_fighter_destroyed_noise_amplitude := 30.0
 @export var camera_fighter_destroyed_noise_frequency := 4.0
 @export var camera_fighter_destroyed_noise_distance := 30.0
+@export var laser_overheat_gradient : GradientTexture1D
 
 @onready var camera := $Camera3D
 @onready var cockpit_pcam_parent := $CockpitPhantomCameraParent
@@ -62,6 +63,7 @@ func _ready() -> void:
 	settings.enemy_behavior_state_changed.connect(_on_settings_enemy_behavior_state_changed)
 	settings.debug_overlay_toggled.connect(_on_settings_debug_overlay_toggled)
 	settings.inversion_toggled.connect(_on_settings_inversion_toggled)
+	settings.joypad_deadzones_changed.connect(_on_settings_joypad_deadzones_changed)
 	cockpit_pcam_parent_initial_orientation = cockpit_pcam_parent.basis
 	
 	_refresh_targets()
@@ -100,16 +102,10 @@ func _ready() -> void:
 	
 	var joypads = Input.get_connected_joypads()
 	for i in range(joypads.size()):
-		if Input.has_joy_light(i):
-			joypad_index = i
-			Input.set_joy_light(i, Color.BLUE)
-			get_tree().create_tween() \
-				.tween_method( \
-					func(c): Input.set_joy_light(i, c), \
-					Color.BLUE, \
-					Color.RED, \
-					3.0 \
-				)
+		joypad_index = i
+		if Input.has_joy_light(joypad_index):
+			var sampled_color = laser_overheat_gradient.gradient.sample(0)
+			Input.set_joy_light(joypad_index, sampled_color)
 
 
 func _input(event):
@@ -275,6 +271,9 @@ func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_targ
 
 
 func _on_cockpit_laser_overheat_changed(percentage_of_max_laser_overheat: float) -> void:
+	if Input.has_joy_light(joypad_index):
+		var sampled_color = laser_overheat_gradient.gradient.sample(percentage_of_max_laser_overheat / 100)
+		Input.set_joy_light(joypad_index, sampled_color)
 	ui.set_laser_overheat(percentage_of_max_laser_overheat)
 
 
@@ -511,3 +510,14 @@ func _on_settings_inversion_toggled(x : bool, y : bool) -> void:
 	player_fighter.invert_y = y
 	debug_overlay.get_node("%InvertX").button_pressed = x
 	debug_overlay.get_node("%InvertY").button_pressed = y
+
+
+func _on_settings_joypad_deadzones_changed(left : float, right : float) -> void:
+	InputMap.action_set_deadzone("Throttle Up", left)
+	InputMap.action_set_deadzone("Throttle Down", left)
+	InputMap.action_set_deadzone("Roll Port", left)
+	InputMap.action_set_deadzone("Roll Starboard", left)
+	InputMap.action_set_deadzone("Pitch Up", right)
+	InputMap.action_set_deadzone("Pitch Down", right)
+	InputMap.action_set_deadzone("Yaw Port", right)
+	InputMap.action_set_deadzone("Yaw Starboard", right)

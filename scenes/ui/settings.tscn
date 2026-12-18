@@ -59,7 +59,7 @@ theme_override_constants/margin_bottom = 100
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=2095945950]
 layout_mode = 2
-color = Color(0, 0, 0, 0.60784316)
+color = Color(0, 0, 0, 0.78431374)
 
 [node name="InnerContentMarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1501084509]
 layout_mode = 2

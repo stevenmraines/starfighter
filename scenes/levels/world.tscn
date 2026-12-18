@@ -16,6 +16,13 @@
 [ext_resource type="AudioStream" uid="uid://y0k86nxqhjs4" path="res://assets/music/death_theme.wav" id="14_o8fc1"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="15_xo05s"]
 
+[sub_resource type="Gradient" id="Gradient_y40x4"]
+offsets = PackedFloat32Array(0, 0.35915494, 0.69953054, 1)
+colors = PackedColorArray(0, 0, 0.34901962, 1, 0.8317322, 0.3773043, 1.92523e-07, 1, 1, 0.74509805, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q418o"]
+gradient = SubResource("Gradient_y40x4")
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -197,6 +204,7 @@ camera_hit_noise_frequency = 8.0
 camera_fighter_destroyed_noise_amplitude = 32.0
 camera_fighter_destroyed_noise_frequency = 8.0
 camera_fighter_destroyed_noise_distance = 1000.0
+laser_overheat_gradient = SubResource("GradientTexture1D_q418o")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1866319374]
 environment = SubResource("Environment_k0juu")
