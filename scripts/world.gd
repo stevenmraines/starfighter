@@ -141,15 +141,14 @@ func _physics_process(delta):
 		var pitch_direction = -mouse_movement.y if is_mouse_in_use else joypad_movement.y
 		var yaw_speed = mouse_free_look_yaw_speed if is_mouse_in_use else joypad_free_look_yaw_speed
 		var pitch_speed = mouse_free_look_pitch_speed if is_mouse_in_use else joypad_free_look_pitch_speed
-		var yaw_rotation = yaw_direction * delta * yaw_speed
-		var pitch_rotation = pitch_direction * delta * pitch_speed
+		var yaw_rotation = rad_to_deg(yaw_direction * delta * yaw_speed)
+		var pitch_rotation = rad_to_deg(pitch_direction * delta * pitch_speed)
 		var new_yaw_rotation = rad_to_deg(cockpit_pcam_parent.rotation.y) + yaw_rotation
 		var new_pitch_rotation = rad_to_deg(cockpit_pcam.rotation.x) + pitch_rotation
-		# FIXME These limits don't work
 		if new_yaw_rotation > free_look_yaw_min_deg and new_yaw_rotation < free_look_yaw_max_deg:
-			cockpit_pcam_parent.rotate_y(yaw_rotation)
+			cockpit_pcam_parent.rotate_y(deg_to_rad(yaw_rotation))
 		if new_pitch_rotation > free_look_pitch_min_deg and new_pitch_rotation < free_look_pitch_max_deg:
-			cockpit_pcam.rotate_x(pitch_rotation)
+			cockpit_pcam.rotate_x(deg_to_rad(pitch_rotation))
 		mouse_movement = Vector2.ZERO
 	
 	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)
