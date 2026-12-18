@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://p8dnksm4bfkk" path="res://icons/25-1-100 Sci-Fi Flat icons-53.png" id="6_jcn1r"]
 [ext_resource type="PackedScene" uid="uid://bjkun7qdhio21" path="res://scenes/ui/death_screen.tscn" id="6_pfayw"]
 [ext_resource type="PackedScene" uid="uid://2va551m7wajy" path="res://scenes/ui/settings.tscn" id="7_7vp6q"]
+[ext_resource type="PackedScene" uid="uid://c0y0r82ycb8nc" path="res://scenes/ui/debug.tscn" id="7_uegxj"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_g5kmx"]
 noise_type = 2
@@ -185,6 +186,10 @@ size_flags_vertical = 1
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Debug" parent="." unique_id=1461547202 instance=ExtResource("7_uegxj")]
+visible = false
+layout_mode = 1
 
 [node name="Settings" parent="." unique_id=429791296 instance=ExtResource("7_7vp6q")]
 visible = false

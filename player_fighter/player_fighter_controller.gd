@@ -30,8 +30,6 @@ signal damage_taken(health : float, damage : float)
 @export var ascend_descend_speed := 500.0
 @export var level_out_duration := 1.0
 @export var velocity_decay_speed := 50.0
-@export var invert_x := true
-@export var invert_y := true
 
 @export_category("Weapons")
 @export var laser_bolt_scene : PackedScene
@@ -73,6 +71,8 @@ var previous_roll_direction := 0.0
 var roll_tween : Tween
 var yaw_direction := 0.0
 var is_free_look_active := false
+var invert_x := false
+var invert_y := false
 
 # Weapons
 var laser_bolts := []

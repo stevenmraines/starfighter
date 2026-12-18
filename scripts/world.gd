@@ -2,6 +2,9 @@ extends Node3D
 
 signal restart_button_up
 
+@export var start_with_debug_overlay_visible := false
+@export var invert_x := false
+@export var invert_y := true
 @export var mouse_free_look_yaw_speed := 2.0
 @export var mouse_free_look_pitch_speed := 2.0
 @export var joypad_free_look_yaw_speed := 2.0
@@ -26,12 +29,14 @@ signal restart_button_up
 @onready var terrain := $Terrain
 @onready var entities := $Entities
 @onready var player_fighter := $Entities/Cockpit
+@onready var dashboard := $Entities/Cockpit/Dashboard
 @onready var laser_bolts_container := $LaserBoltsContainer
 @onready var collision_fx_container := $CollisionFXContainer
 @onready var targeting_raycast := $TargetingRaycast
 @onready var refresh_targets_timer := $Timers/RefreshTargetsTimer
 @onready var ui := $UI/Main
 @onready var settings := $UI/Main/Settings
+@onready var debug_overlay := $UI/Main/Debug
 @onready var battle_music_player := $Audio/BattleMusicPlayer
 @onready var death_music_player := $Audio/DeathMusicPlayer
 @onready var death_sfx_player := $Audio/DeathSFXPlayer
@@ -54,6 +59,8 @@ func _ready() -> void:
 	default_camera_position = camera.global_position
 	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
 	settings.enemy_behavior_state_changed.connect(_on_settings_enemy_behavior_state_changed)
+	settings.debug_overlay_toggled.connect(_on_settings_debug_overlay_toggled)
+	settings.inversion_toggled.connect(_on_settings_inversion_toggled)
 	cockpit_pcam_parent_initial_orientation = cockpit_pcam_parent.basis
 	
 	_refresh_targets()
@@ -78,6 +85,17 @@ func _ready() -> void:
 	else:
 		await get_tree().process_frame
 		_bake_csg_collision_shapes()
+	
+	if start_with_debug_overlay_visible:
+		_on_settings_debug_overlay_toggled(true)
+		settings.debug_overlay_button.button_pressed = true
+	
+	player_fighter.invert_x = invert_x
+	player_fighter.invert_y = invert_y
+	settings.invert_x_button.button_pressed = invert_x
+	settings.invert_y_button.button_pressed = invert_y
+	debug_overlay.get_node("%InvertX").button_pressed = invert_x
+	debug_overlay.get_node("%InvertY").button_pressed = invert_y
 
 
 func _input(event):
@@ -466,3 +484,17 @@ func _on_settings_enemy_behavior_state_changed(state_name : String) -> void:
 	for node in get_tree().get_nodes_in_group(TARGETABLE_GROUP):
 		if node is TieFighter:
 			node.state = TieFighter.States.HOSTILE if state_name == "Hostile" else TieFighter.States.IDLE
+
+
+func _on_settings_debug_overlay_toggled(toggled_on : bool) -> void:
+	debug_overlay.visible = toggled_on
+	dashboard.visible = ! toggled_on
+
+
+func _on_settings_inversion_toggled(x : bool, y : bool) -> void:
+	invert_x = x
+	invert_y = y
+	player_fighter.invert_x = x
+	player_fighter.invert_y = y
+	debug_overlay.get_node("%InvertX").button_pressed = x
+	debug_overlay.get_node("%InvertY").button_pressed = y

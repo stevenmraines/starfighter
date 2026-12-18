@@ -45,7 +45,6 @@ joypad_pitch_speed = 1.0
 pitch_decay_speed = 1.05
 level_out_duration = 1.2
 velocity_decay_speed = 2.0
-invert_x = false
 laser_bolt_scene = ExtResource("2_c64bt")
 laser_overheat_amount = 2.0
 laser_cooldown_rate = 4.0

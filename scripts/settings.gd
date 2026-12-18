@@ -1,10 +1,15 @@
 extends Control
 
 signal enemy_behavior_state_changed(state_name : String)
+signal debug_overlay_toggled(toggled_on : bool)
+signal inversion_toggled(x : bool, y : bool)
 
 @onready var master_volume_slider := %MasterVolumeSlider
 @onready var music_volume_slider := %MusicVolumeSlider
 @onready var sfx_volume_slider := %SFXVolumeSlider
+@onready var debug_overlay_button := %DebugOverlayButton
+@onready var invert_x_button := %InvertXButton
+@onready var invert_y_button := %InvertYButton
 
 
 func _ready() -> void:
@@ -38,3 +43,11 @@ func _on_quit_button_button_up():
 func _on_option_button_item_selected(index):
 	var state_name = "Hostile" if index == 0 else "Idle"
 	enemy_behavior_state_changed.emit(state_name)
+
+
+func _on_check_button_toggled(toggled_on: bool) -> void:
+	debug_overlay_toggled.emit(toggled_on)
+
+
+func _on_inversion_button_toggled(_toggled_on: bool) -> void:
+	inversion_toggled.emit(invert_x_button.button_pressed, invert_y_button.button_pressed)
