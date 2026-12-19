@@ -42,6 +42,7 @@ signal damage_taken(health : float, damage : float)
 @export var velocity_decay_speed := 50.0
 @export var follow_target_parent_yaw_rot_deg := 15.0
 @export var follow_target_parent_pitch_rot_deg := 15.0
+@export var follow_target_parent_roll_rot_deg := 15.0
 @export var follow_target_parent_throttle_distance := 1.0
 @export var follow_target_parent_recenter_duration := 0.15
 
@@ -104,6 +105,7 @@ var pcam_follow_target_starting_z := 0.0
 var follow_target_parent_initial_orientation : Basis
 var follow_target_parent_yaw_recenter_tween : Tween
 var follow_target_parent_pitch_recenter_tween : Tween
+var follow_target_parent_roll_recenter_tween : Tween
 var follow_target_parent_throttle_recenter_tween : Tween
 
 
@@ -268,6 +270,31 @@ func _physics_process(delta: float) -> void:
 	var roll_rotation = delta * roll_speed * roll_direction
 	global_transform.basis = global_basis.rotated(roll_axis, roll_rotation)
 	
+	if roll_rotation != 0:
+		if follow_target_parent_roll_recenter_tween \
+				and follow_target_parent_roll_recenter_tween.is_valid():
+			follow_target_parent_roll_recenter_tween.kill()
+			follow_target_parent_roll_recenter_tween = null
+		
+		var current_roll_deg := rad_to_deg(pcam_follow_target_parent.rotation.z)
+		var new_roll_deg := clampf(
+			current_roll_deg + rad_to_deg(roll_rotation),
+			-follow_target_parent_roll_rot_deg,
+			follow_target_parent_roll_rot_deg
+		)
+		
+		pcam_follow_target_parent.rotation.z = deg_to_rad(new_roll_deg)
+	elif not (follow_target_parent_roll_recenter_tween \
+			and follow_target_parent_roll_recenter_tween.is_valid()):
+		follow_target_parent_roll_recenter_tween = create_tween()
+		
+		follow_target_parent_roll_recenter_tween.tween_property( \
+			pcam_follow_target_parent, \
+			"rotation:z", \
+			0.0, \
+			follow_target_parent_recenter_duration \
+		)
+	
 	# TODO Uncomment all of this when I get it working
 	#if roll_direction != 0:
 		## We're still rolling
@@ -338,7 +365,6 @@ func _physics_process(delta: float) -> void:
 			follow_target_parent_pitch_rot_deg
 		)
 		
-		# TODO Do the same for roll
 		pcam_follow_target_parent.rotation.x = deg_to_rad(new_pitch_deg)
 	elif not (follow_target_parent_pitch_recenter_tween \
 			and follow_target_parent_pitch_recenter_tween.is_valid()):

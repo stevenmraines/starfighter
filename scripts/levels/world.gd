@@ -51,6 +51,7 @@ func _ready() -> void:
 	settings.debug_overlay_toggled.connect(_on_settings_debug_overlay_toggled)
 	settings.inversion_toggled.connect(_on_settings_inversion_toggled)
 	settings.joypad_deadzones_changed.connect(_on_settings_joypad_deadzones_changed)
+	settings.get_node("%RestartButton").button_up.connect(_on_main_restart_button_up)
 	
 	_refresh_targets()
 	

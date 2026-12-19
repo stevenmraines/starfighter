@@ -3,6 +3,16 @@
 [ext_resource type="Script" uid="uid://ce7q7oxofdrrc" path="res://scripts/ui/settings.gd" id="1_8wfqe"]
 [ext_resource type="PackedScene" uid="uid://cromhkdg4s85w" path="res://scenes/ui/joypad_deadzone.tscn" id="2_7pacj"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptynm"]
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 12.0
+expand_margin_top = 4.0
+expand_margin_right = 12.0
+expand_margin_bottom = 4.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8wfqe"]
 bg_color = Color(0.8, 0.2627451, 0.26666668, 1)
 corner_radius_top_left = 4
@@ -59,7 +69,7 @@ theme_override_constants/margin_bottom = 100
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=2095945950]
 layout_mode = 2
-color = Color(0, 0, 0, 0.78431374)
+color = Color(0, 0, 0, 0.7254902)
 
 [node name="InnerContentMarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1501084509]
 layout_mode = 2
@@ -68,27 +78,31 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 200
 theme_override_constants/margin_bottom = 25
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer" unique_id=1436082969]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer" unique_id=195031359]
 layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1436082969]
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/separation = 25
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=769221932]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=769221932]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=945823572]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=945823572]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer" unique_id=1537070015]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1537070015]
 layout_mode = 2
 text = "Master Volume"
 vertical_alignment = 1
 
-[node name="MasterVolumeSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer" unique_id=6921108]
+[node name="MasterVolumeSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=6921108]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -97,16 +111,16 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=936656818]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=936656818]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer2" unique_id=950069710]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=950069710]
 layout_mode = 2
 text = "Music Volume"
 vertical_alignment = 1
 
-[node name="MusicVolumeSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer2" unique_id=1719023563]
+[node name="MusicVolumeSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1719023563]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -115,16 +129,16 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1055253587]
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=1055253587]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer3" unique_id=2080641321]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3" unique_id=2080641321]
 layout_mode = 2
 text = "Sound Effects Volume"
 vertical_alignment = 1
 
-[node name="SFXVolumeSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer3" unique_id=953761637]
+[node name="SFXVolumeSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3" unique_id=953761637]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -133,16 +147,16 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=577226014]
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=577226014]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer4" unique_id=426160356]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer4" unique_id=426160356]
 layout_mode = 2
 text = "Enemy Behavior"
 vertical_alignment = 1
 
-[node name="OptionButton" type="OptionButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer4" unique_id=711119886]
+[node name="OptionButton" type="OptionButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer4" unique_id=711119886]
 layout_mode = 2
 size_flags_horizontal = 3
 selected = 0
@@ -153,61 +167,61 @@ popup/item_0/id = 0
 popup/item_1/text = "Idle"
 popup/item_1/id = 0
 
-[node name="HBoxContainer6" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1446608596]
+[node name="HBoxContainer6" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=1446608596]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer6" unique_id=437820557]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer6" unique_id=437820557]
 layout_mode = 2
 text = "Invert X"
 vertical_alignment = 1
 
-[node name="InvertXButton" type="CheckButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer6" unique_id=653426406]
+[node name="InvertXButton" type="CheckButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer6" unique_id=653426406]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer7" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1664874688]
+[node name="HBoxContainer7" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=1664874688]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer7" unique_id=706015623]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer7" unique_id=706015623]
 layout_mode = 2
 text = "Invert Y"
 vertical_alignment = 1
 
-[node name="InvertYButton" type="CheckButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer7" unique_id=1616164887]
+[node name="InvertYButton" type="CheckButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer7" unique_id=1616164887]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1913871675]
+[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=1913871675]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5" unique_id=2025449400]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5" unique_id=2025449400]
 layout_mode = 2
 text = "Debug Overlay"
 vertical_alignment = 1
 
-[node name="DebugOverlayButton" type="CheckButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5" unique_id=244269974]
+[node name="DebugOverlayButton" type="CheckButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5" unique_id=244269974]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer8" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1681680013]
+[node name="HBoxContainer8" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=1681680013]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8" unique_id=524905237]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8" unique_id=524905237]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 15
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer" unique_id=475272025]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer" unique_id=475272025]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=177803949]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=177803949]
 layout_mode = 2
 text = "Left Stick Deadzone"
 vertical_alignment = 1
 
-[node name="LeftJoypadDeadzoneSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=1785584118]
+[node name="LeftJoypadDeadzoneSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=1785584118]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -216,26 +230,26 @@ max_value = 0.9
 step = 0.05
 value = 0.1
 
-[node name="LeftJoypadDeadzone" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer" unique_id=2111978008 instance=ExtResource("2_7pacj")]
+[node name="LeftJoypadDeadzone" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer" unique_id=2111978008 instance=ExtResource("2_7pacj")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8" unique_id=282019306]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8" unique_id=282019306]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 15
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2" unique_id=557486611]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer2" unique_id=557486611]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2/HBoxContainer2" unique_id=1665624571]
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer2/HBoxContainer2" unique_id=1665624571]
 layout_mode = 2
 text = "Right Stick Deadzone"
 vertical_alignment = 1
 
-[node name="RightJoypadDeadzoneSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2/HBoxContainer2" unique_id=1384213294]
+[node name="RightJoypadDeadzoneSlider" type="HSlider" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer2/HBoxContainer2" unique_id=1384213294]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -244,12 +258,26 @@ max_value = 0.9
 step = 0.05
 value = 0.1
 
-[node name="RightJoypadDeadzone" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2" unique_id=1194082757 instance=ExtResource("2_7pacj")]
+[node name="RightJoypadDeadzone" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer2" unique_id=1194082757 instance=ExtResource("2_7pacj")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="QuitButton" type="Button" parent="MarginContainer/InnerContentMarginContainer" unique_id=832026308]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer" unique_id=1794621238]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="RestartButton" type="Button" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer2" unique_id=1006060521]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_ptynm")
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer2" unique_id=832026308]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
@@ -260,13 +288,13 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_h175o")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7pacj")
 text = "Quit"
 
-[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
-[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer2/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
-[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer3/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
-[connection signal="item_selected" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer4/OptionButton" to="." method="_on_option_button_item_selected"]
-[connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer6/InvertXButton" to="." method="_on_inversion_button_toggled"]
-[connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer7/InvertYButton" to="." method="_on_inversion_button_toggled"]
-[connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer5/DebugOverlayButton" to="." method="_on_check_button_toggled"]
-[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer/HBoxContainer/LeftJoypadDeadzoneSlider" to="." method="_on_left_joypad_deadzone_slider_value_changed"]
-[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/HBoxContainer8/VBoxContainer2/HBoxContainer2/RightJoypadDeadzoneSlider" to="." method="_on_right_joypad_deadzone_slider_value_changed"]
-[connection signal="button_up" from="MarginContainer/InnerContentMarginContainer/QuitButton" to="." method="_on_quit_button_button_up"]
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
+[connection signal="item_selected" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer4/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer6/InvertXButton" to="." method="_on_inversion_button_toggled"]
+[connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer7/InvertYButton" to="." method="_on_inversion_button_toggled"]
+[connection signal="toggled" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer5/DebugOverlayButton" to="." method="_on_check_button_toggled"]
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer/HBoxContainer/LeftJoypadDeadzoneSlider" to="." method="_on_left_joypad_deadzone_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer8/VBoxContainer2/HBoxContainer2/RightJoypadDeadzoneSlider" to="." method="_on_right_joypad_deadzone_slider_value_changed"]
+[connection signal="button_up" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer2/QuitButton" to="." method="_on_quit_button_button_up"]
