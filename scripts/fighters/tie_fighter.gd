@@ -19,7 +19,8 @@ signal destroyed(fighter : Node3D)
 @onready var cockpit_collision_shape := $CockpitCollisionShape
 @onready var left_wing_collision_shape := $LeftWingCollisionShape
 @onready var right_wing_collision_shape := $RightWingCollisionShape
-@onready var laser_spawn_point := $LaserSpawnPoint
+@onready var left_laser_spawn_point := $LeftLaserSpawnPoint
+@onready var right_laser_spawn_point := $RightLaserSpawnPoint
 @onready var laser_default_target := $LaserDefaultTarget
 @onready var explosion_sfx_player := $SFXPlayers/ExplosionSFXPlayer
 @onready var laser_bolt_sfx_player := $SFXPlayers/LaserBoltSFXPlayer
@@ -31,6 +32,8 @@ signal destroyed(fighter : Node3D)
 var player : Node3D
 var allies := []
 var laser_bolts := []
+var current_laser_index := 0
+var laser_indices := {}
 var target : Node3D
 var last_shape_hit : CollisionShape3D
 var in_death_spin := false
@@ -39,6 +42,14 @@ enum States {
 	HOSTILE,
 	IDLE,
 }
+
+
+func _ready() -> void:
+	laser_indices = {
+		0: left_laser_spawn_point,
+		1: right_laser_spawn_point,
+	}
+	_spawn_in_laser_bolts()
 
 
 func _physics_process(delta):
@@ -180,10 +191,14 @@ func _fire_laser() -> void:
 		_spawn_in_laser_bolts()
 	
 	var laser_bolt = laser_bolts.pop_back() as LaserBolt
+	current_laser_index += 1
+	
+	if current_laser_index >= laser_indices.size():
+		current_laser_index = 0
 	
 	laser_fired.emit( \
 		laser_bolt, \
-		laser_spawn_point, \
+		laser_indices[current_laser_index], \
 		target if target else laser_default_target, \
 		self \
 	)

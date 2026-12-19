@@ -4,19 +4,20 @@
 [ext_resource type="PackedScene" uid="uid://c1kc0m7tkitww" path="res://scenes/fighters/tie_mesh.tscn" id="1_sqail"]
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_7s5ad"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="3_2otqw"]
+[ext_resource type="PackedScene" uid="uid://f5qwfxxykwsw" path="res://scenes/fighters/tie_high_poly.tscn" id="4_4gysd"]
 [ext_resource type="AudioStream" uid="uid://dypvko31o26hw" path="res://assets/sound_effects/explosions_and_impacts/EXPLOSION Bang Blast 02.wav" id="4_m7fab"]
 [ext_resource type="AudioStream" uid="uid://6gnhmdl1pijm" path="res://assets/sound_effects/explosions_and_impacts/EXPLOSION Bang Blast 03.wav" id="5_7s5ad"]
 [ext_resource type="PackedScene" uid="uid://dounen65h0ov5" path="res://scenes/effects/laser_explosion_fx.tscn" id="6_m7fab"]
 [ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://assets/sound_effects/weapons/sci-fi_weapon_laser_small_03.wav" id="7_6c10l"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sqail"]
-radius = 0.7
+radius = 0.9
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sqail"]
-size = Vector3(1, 5, 3.8)
+size = Vector3(0.75, 5, 4.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_py6ix"]
-size = Vector3(1, 5, 3.8)
+size = Vector3(0.75, 5, 4.5)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6c10l"]
 streams_count = 3
@@ -87,26 +88,36 @@ transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 0, 0)
 collision_layer = 9
 collision_mask = 15
 script = ExtResource("1_py6ix")
+state = null
+health = null
 speed = 1250.0
+collision_damage = null
 ally_min_distance = 500.0
 max_wander_distance = 15000.0
 laser_bolt_scene = ExtResource("2_7s5ad")
 
 [node name="Mesh" parent="." unique_id=1761659965 instance=ExtResource("1_sqail")]
+visible = false
+
+[node name="TIE" parent="." unique_id=1061558353 instance=ExtResource("4_4gysd")]
+transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, 0, 0, 0)
 
 [node name="CockpitCollisionShape" type="CollisionShape3D" parent="." unique_id=1528952726]
 shape = SubResource("SphereShape3D_sqail")
 
 [node name="LeftWingCollisionShape" type="CollisionShape3D" parent="." unique_id=1156515722]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, 0)
 shape = SubResource("BoxShape3D_sqail")
 
 [node name="RightWingCollisionShape" type="CollisionShape3D" parent="." unique_id=291917470]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 0)
 shape = SubResource("BoxShape3D_py6ix")
 
-[node name="LaserSpawnPoint" type="Node3D" parent="." unique_id=597062378]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.875, 0)
+[node name="LeftLaserSpawnPoint" type="Node3D" parent="." unique_id=597062378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, -0.6, -0.675)
+
+[node name="RightLaserSpawnPoint" type="Node3D" parent="." unique_id=329752584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18994294, -0.6, -0.675)
 
 [node name="LaserDefaultTarget" type="Node3D" parent="." unique_id=903088714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.875, -1)

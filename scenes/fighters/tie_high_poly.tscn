@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://f5qwfxxykwsw"]
+
+[ext_resource type="PackedScene" uid="uid://4cu4ccekxk25" path="res://assets/models/fighters/tie_fighter/tie_fighter_sketchfab_by_heataker.glb" id="1_igvqa"]
+
+[node name="TIE" unique_id=1061558353 instance=ExtResource("1_igvqa")]
