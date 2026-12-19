@@ -2,15 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cr1y3f8dmh3fv" path="res://scripts/levels/world.gd" id="1_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://dcwrvraijtbyh" path="res://addons/kenney_prototype_textures/green/texture_01.png" id="1_nnsk1"]
-[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_4mrxx"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://gjppyvtfv0qt" path="res://addons/kenney_prototype_textures/orange/texture_01.png" id="2_k0juu"]
 [ext_resource type="Texture2D" uid="uid://b7ynjxheity0w" path="res://assets/skyboxes/space-panorama.png" id="2_q418o"]
 [ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://scenes/fighters/cockpit.tscn" id="2_rwgxs"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
-[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_w7kh3"]
-[ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="6_jhx03"]
 [ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://scenes/fighters/tie.tscn" id="7_q5onr"]
 [ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://assets/music/Star Wars V - Hoth Battle soundtrack.mp3" id="9_w7kh3"]
@@ -38,22 +34,6 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.05
 tonemap_mode = 2
-
-[sub_resource type="Resource" id="Resource_e3hyu"]
-script = ExtResource("3_7r4gi")
-
-[sub_resource type="Resource" id="Resource_q5onr"]
-script = ExtResource("4_w7kh3")
-far = 20000.0
-
-[sub_resource type="Resource" id="Resource_o8fc1"]
-script = ExtResource("6_jhx03")
-amplitude = 0.0
-rotational_noise = false
-positional_noise = true
-positional_multiplier_y = 0.8
-positional_multiplier_z = 0.0
-metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 
 [sub_resource type="QuadMesh" id="QuadMesh_lmksl"]
 size = Vector2(10000, 10000)
@@ -196,8 +176,6 @@ stream_0/stream = ExtResource("15_xo05s")
 
 [node name="World" type="Node3D" unique_id=115269088]
 script = ExtResource("1_4wyf3")
-mouse_free_look_yaw_speed = 0.1
-mouse_free_look_pitch_speed = 0.1
 camera_boost_noise_amplitude = 4.0
 camera_boost_noise_frequency = 8.0
 camera_hit_noise_amplitude = 8.0
@@ -227,25 +205,6 @@ process_priority = 300
 process_physics_priority = 300
 script = ExtResource("2_e3hyu")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
-
-[node name="CockpitPhantomCameraParent" type="Node3D" parent="." unique_id=1582253420]
-
-[node name="CockpitPhantomCamera" type="Node3D" parent="CockpitPhantomCameraParent" unique_id=725853886 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
-script = ExtResource("2_4mrxx")
-follow_mode = 2
-follow_target = NodePath("../../Entities/Cockpit")
-look_at_mode = 1
-look_at_target = NodePath("../../Entities/Cockpit")
-tween_resource = SubResource("Resource_e3hyu")
-tween_on_load = false
-camera_3d_resource = SubResource("Resource_q5onr")
-up_target = NodePath("../../Entities/Cockpit")
-noise = SubResource("Resource_o8fc1")
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Entities" type="Node3D" parent="." unique_id=223574119]
 

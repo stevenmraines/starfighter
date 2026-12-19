@@ -7,10 +7,20 @@ signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, default_target : Nod
 signal targeting_button_pressed
 signal targeting_button_released
 signal target_cleared
-signal targets_cycled
+#signal targets_cycled
 signal damage_taken(health : float, damage : float)
 
 @export var health := 100.0
+
+@export_category("Controls")
+@export var mouse_free_look_yaw_speed := 2.0
+@export var mouse_free_look_pitch_speed := 2.0
+@export var joypad_free_look_yaw_speed := 2.0
+@export var joypad_free_look_pitch_speed := 2.0
+@export var free_look_pitch_min_deg := -60.0
+@export var free_look_pitch_max_deg := 90.0
+@export var free_look_yaw_min_deg := -135.0
+@export var free_look_yaw_max_deg := 135.0
 
 @export_category("Movement")
 @export var collision_damage := 10.0
@@ -30,6 +40,10 @@ signal damage_taken(health : float, damage : float)
 @export var ascend_descend_speed := 500.0
 @export var level_out_duration := 1.0
 @export var velocity_decay_speed := 50.0
+@export var follow_target_parent_yaw_rot_deg := 15.0
+@export var follow_target_parent_pitch_rot_deg := 15.0
+@export var follow_target_parent_throttle_distance := 1.0
+@export var follow_target_parent_recenter_duration := 0.15
 
 @export_category("Weapons")
 @export var laser_bolt_scene : PackedScene
@@ -38,6 +52,10 @@ signal damage_taken(health : float, damage : float)
 @export var laser_cooldown_rate := 2.0
 @export_range(1.0, 10000.0) var targeting_range := 1000.0
 
+@onready var pcam_parent := $PCamParent
+@onready var pcam := $PCamParent/PCam
+@onready var pcam_follow_target_parent := $PCamFollowTargetParent
+@onready var pcam_follow_target := $PCamFollowTargetParent/PCamFollowTarget
 @onready var laser_tl := $LaserTL
 @onready var laser_tr := $LaserTR
 @onready var laser_bl := $LaserBL
@@ -61,6 +79,10 @@ signal damage_taken(health : float, damage : float)
 @onready var ascend_sfx_player := $SFXPlayers/AscendSFXPlayer
 @onready var descend_sfx_player := $SFXPlayers/DescendSFXPlayer
 
+# Controls
+var invert_x := false
+var invert_y := false
+
 # Movement
 var mouse_movement := Vector2.ZERO
 var joypad_movement := Vector2.ZERO
@@ -70,15 +92,19 @@ var initial_roll := 0.0
 var previous_roll_direction := 0.0
 var roll_tween : Tween
 var yaw_direction := 0.0
-var is_free_look_active := false
-var invert_x := false
-var invert_y := false
 
 # Weapons
 var laser_bolts := []
 var current_laser_index := 0
 var laser_indices := {}
 var laser_heat := 0.
+
+var pcam_parent_initial_orientation : Basis
+var pcam_follow_target_starting_z := 0.0
+var follow_target_parent_initial_orientation : Basis
+var follow_target_parent_yaw_recenter_tween : Tween
+var follow_target_parent_pitch_recenter_tween : Tween
+var follow_target_parent_throttle_recenter_tween : Tween
 
 
 func _ready() -> void:
@@ -89,6 +115,10 @@ func _ready() -> void:
 		3: laser_br,
 	}
 	_spawn_in_laser_bolts()
+	pcam_parent_initial_orientation = pcam_parent.basis
+	follow_target_parent_initial_orientation \
+		= pcam_follow_target_parent.basis
+	pcam_follow_target_starting_z = pcam_follow_target.position.z
 
 
 func _input(event : InputEvent) -> void:
@@ -97,6 +127,14 @@ func _input(event : InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("Toggle Free Look"):
+		if ! _is_free_look_active():
+			pcam.look_at_mode = PhantomCamera3D.LookAtMode.NONE
+		else:
+			pcam.look_at_mode = PhantomCamera3D.LookAtMode.MIMIC
+			pcam_parent.basis = pcam_parent_initial_orientation
+		get_viewport().set_input_as_handled()
+	
 	if event.is_action_released("Boost Laser Cooldown") \
 			and laser_heat > 0 \
 			and laser_overheat_timer.time_left == 0:
@@ -104,7 +142,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		laser_overheat_changed.emit(laser_heat)
 		get_viewport().set_input_as_handled()
 	
-	if event.is_action_released("Level Out") and ! is_free_look_active:
+	if event.is_action_released("Level Out") and ! _is_free_look_active():
 		# FIXME Kill this tween if we touch the controls, like we're doing with the roll tween
 		var tween = get_tree().create_tween()
 		tween.set_parallel()
@@ -122,6 +160,26 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	############################################################################
+	# HANDLE FREE LOOK
+	############################################################################
+	if _is_free_look_active():
+		joypad_movement = Input.get_vector("Yaw Port", "Yaw Starboard", "Pitch Down", "Pitch Up")
+		var is_mouse_in_use = mouse_movement != Vector2.ZERO
+		var free_yaw_direction = -mouse_movement.x if is_mouse_in_use else -joypad_movement.x
+		var free_pitch_direction = -mouse_movement.y if is_mouse_in_use else joypad_movement.y
+		var free_yaw_speed = mouse_free_look_yaw_speed if is_mouse_in_use else joypad_free_look_yaw_speed
+		var free_pitch_speed = mouse_free_look_pitch_speed if is_mouse_in_use else joypad_free_look_pitch_speed
+		var free_yaw_rotation = rad_to_deg(free_yaw_direction * delta * free_yaw_speed)
+		var free_pitch_rotation = rad_to_deg(free_pitch_direction * delta * free_pitch_speed)
+		var new_yaw_rotation = rad_to_deg(pcam_parent.rotation.y) + free_yaw_rotation
+		var new_pitch_rotation = rad_to_deg(pcam.rotation.x) + free_pitch_rotation
+		if new_yaw_rotation > free_look_yaw_min_deg and new_yaw_rotation < free_look_yaw_max_deg:
+			pcam_parent.rotate_y(deg_to_rad(free_yaw_rotation))
+		if new_pitch_rotation > free_look_pitch_min_deg and new_pitch_rotation < free_look_pitch_max_deg:
+			pcam.rotate_x(deg_to_rad(free_pitch_rotation))
+		mouse_movement = Vector2.ZERO
+	
 	############################################################################
 	# HANDLE LASER COOLDOWN
 	############################################################################
@@ -177,10 +235,34 @@ func _physics_process(delta: float) -> void:
 			and boost_sfx_player.playing:
 		Util.fade_out_volume(boost_sfx_player, Tween.TRANS_LINEAR, Tween.EASE_OUT, 1.5)
 	
+	if throttle != 0:
+		if follow_target_parent_throttle_recenter_tween \
+				and follow_target_parent_throttle_recenter_tween.is_valid():
+			follow_target_parent_throttle_recenter_tween.kill()
+			follow_target_parent_throttle_recenter_tween = null
+		
+		var new_z_pos = pcam_follow_target_starting_z + clampf( \
+			(throttle / 100) * delta, \
+			0.0, \
+			follow_target_parent_throttle_distance \
+		)
+		
+		pcam_follow_target.position.z = new_z_pos
+	elif not (follow_target_parent_throttle_recenter_tween \
+			and follow_target_parent_throttle_recenter_tween.is_valid()):
+		follow_target_parent_throttle_recenter_tween = create_tween()
+		
+		follow_target_parent_throttle_recenter_tween.tween_property( \
+			pcam_follow_target, \
+			"position:z", \
+			pcam_follow_target_starting_z, \
+			follow_target_parent_recenter_duration \
+		)
+	
 	############################################################################
 	# HANDLE ROLL
 	############################################################################
-	var roll_direction = 0.0 if is_free_look_active else \
+	var roll_direction = 0.0 if _is_free_look_active() else \
 		Input.get_axis("Roll Port", "Roll Starboard")
 	var roll_axis = -global_basis.z.normalized()
 	var roll_rotation = delta * roll_speed * roll_direction
@@ -232,7 +314,7 @@ func _physics_process(delta: float) -> void:
 	if invert_y:
 		direction_vector.y *= -1
 	
-	if is_free_look_active:
+	if _is_free_look_active():
 		direction_vector = Vector2.ZERO
 	
 	direction_changed.emit(direction_vector)
@@ -243,6 +325,32 @@ func _physics_process(delta: float) -> void:
 	var pitch_rotation = delta * -direction_vector.y * (1 / pitch_speed)
 	global_basis = global_basis.rotated(pitch_axis, pitch_rotation)
 	
+	if pitch_rotation != 0:
+		if follow_target_parent_pitch_recenter_tween \
+				and follow_target_parent_pitch_recenter_tween.is_valid():
+			follow_target_parent_pitch_recenter_tween.kill()
+			follow_target_parent_pitch_recenter_tween = null
+		
+		var current_pitch_deg := rad_to_deg(pcam_follow_target_parent.rotation.x)
+		var new_pitch_deg := clampf(
+			current_pitch_deg + rad_to_deg(pitch_rotation),
+			-follow_target_parent_pitch_rot_deg,
+			follow_target_parent_pitch_rot_deg
+		)
+		
+		# TODO Do the same for roll
+		pcam_follow_target_parent.rotation.x = deg_to_rad(new_pitch_deg)
+	elif not (follow_target_parent_pitch_recenter_tween \
+			and follow_target_parent_pitch_recenter_tween.is_valid()):
+		follow_target_parent_pitch_recenter_tween = create_tween()
+		
+		follow_target_parent_pitch_recenter_tween.tween_property( \
+			pcam_follow_target_parent, \
+			"rotation:x", \
+			0.0, \
+			follow_target_parent_recenter_duration \
+		)
+	
 	# TODO Add yaw_decay_speed, or do this some other way
 	mouse_movement.x *= 1 / pitch_decay_speed
 	mouse_movement.y *= 1 / pitch_decay_speed
@@ -252,6 +360,31 @@ func _physics_process(delta: float) -> void:
 	# Positive rotation is counter-clockwise
 	var yaw_rotation = delta * yaw_speed * -direction_vector.x
 	global_basis = global_basis.rotated(yaw_axis, yaw_rotation)
+	
+	if yaw_rotation != 0:
+		if follow_target_parent_yaw_recenter_tween \
+				and follow_target_parent_yaw_recenter_tween.is_valid():
+			follow_target_parent_yaw_recenter_tween.kill()
+			follow_target_parent_yaw_recenter_tween = null
+		
+		var current_deg := rad_to_deg(pcam_follow_target_parent.rotation.y)
+		var new_deg := clampf(
+			current_deg + rad_to_deg(yaw_rotation),
+			-follow_target_parent_yaw_rot_deg,
+			follow_target_parent_yaw_rot_deg
+		)
+		
+		pcam_follow_target_parent.rotation.y = deg_to_rad(new_deg)
+	elif not (follow_target_parent_yaw_recenter_tween \
+			and follow_target_parent_yaw_recenter_tween.is_valid()):
+		follow_target_parent_yaw_recenter_tween = create_tween()
+		
+		follow_target_parent_yaw_recenter_tween.tween_property( \
+			pcam_follow_target_parent, \
+			"rotation:y", \
+			0.0, \
+			follow_target_parent_recenter_duration \
+		)
 	
 	#var pitch_axis = global_basis.x
 	#var pitch_direction = -1 * mouse_movement.y if ! invert_y else mouse_movement.y
@@ -384,3 +517,7 @@ func _apply_damage_to_health(damage : float) -> void:
 
 func take_weapon_damage(weapon : Object, _collider : Object, _shape : CollisionShape3D, _normal : Vector3, _collision_point : Vector3) -> void:
 	_apply_damage_to_health(weapon.base_damage)
+
+
+func _is_free_look_active() -> bool:
+	return pcam.look_at_mode == PhantomCamera3D.LookAtMode.NONE

@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dwlur86t1hqlf" path="res://scripts/fighters/player_fighter_controller.gd" id="1_t80jd"]
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_c64bt"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_1x072"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_pjr0t"]
 [ext_resource type="AudioStream" uid="uid://o2o87m5x4fge" path="res://assets/sound_effects/ambient_and_loops/sci-fi_spaceship_background_room_tone_hum_loop_03.wav" id="4_t80jd"]
 [ext_resource type="PackedScene" uid="uid://ojfq37qxbyui" path="res://scenes/fighters/dashboard.tscn" id="5_0w1fp"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_jfm0c"]
 [ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://assets/sound_effects/weapons/sci-fi_weapon_laser_small_03.wav" id="6_mebpt"]
+[ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="6_wc1vk"]
 [ext_resource type="AudioStream" uid="uid://dk62nu7lx0cue" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Up 03.wav" id="7_mjrw6"]
 [ext_resource type="AudioStream" uid="uid://coupup1qkxd5k" path="res://assets/sound_effects/alarms/alarm_siren_warning_01_doubled.mp3" id="8_ii7n3"]
 [ext_resource type="AudioStream" uid="uid://b3icdgyesvmg6" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Down 02.wav" id="8_pyrtv"]
@@ -16,6 +20,22 @@
 [sub_resource type="Curve" id="Curve_0w1fp"]
 _data = [Vector2(0, 0.3), 0.0, 1.723146, 0, 0, Vector2(0.475, 0.15), -3.4017117, 0.0, 0, 0, Vector2(0.525, 0.15), 0.0, 4.025377, 0, 0, Vector2(1, 0.75162053), 0.05116102, 0.0, 0, 0]
 point_count = 4
+
+[sub_resource type="Resource" id="Resource_djpw2"]
+script = ExtResource("4_pjr0t")
+
+[sub_resource type="Resource" id="Resource_02yy8"]
+script = ExtResource("5_jfm0c")
+far = 20000.0
+
+[sub_resource type="Resource" id="Resource_declv"]
+script = ExtResource("6_wc1vk")
+amplitude = 0.0
+rotational_noise = false
+positional_noise = true
+positional_multiplier_y = 0.8
+positional_multiplier_z = 0.0
+metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c64bt"]
 radius = 2.0
@@ -45,9 +65,39 @@ joypad_pitch_speed = 1.0
 pitch_decay_speed = 1.05
 level_out_duration = 1.2
 velocity_decay_speed = 2.0
+follow_target_parent_yaw_rot_deg = 9.0
+follow_target_parent_pitch_rot_deg = 6.0
+follow_target_parent_throttle_distance = 0.7
 laser_bolt_scene = ExtResource("2_c64bt")
 laser_overheat_amount = 2.0
 laser_cooldown_rate = 4.0
+
+[node name="PCamParent" type="Node3D" parent="." unique_id=20230637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, 0)
+
+[node name="PCam" type="Node3D" parent="PCamParent" unique_id=746897613 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
+script = ExtResource("3_1x072")
+follow_mode = 2
+follow_target = NodePath("../../PCamFollowTargetParent/PCamFollowTarget")
+look_at_mode = 1
+look_at_target = NodePath("../../PCamLookAtTarget")
+tween_resource = SubResource("Resource_djpw2")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_02yy8")
+up_target = NodePath("../..")
+noise = SubResource("Resource_declv")
+align_transform_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="PCamFollowTargetParent" type="Node3D" parent="." unique_id=2004826905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, -2)
+
+[node name="PCamFollowTarget" type="Node3D" parent="PCamFollowTargetParent" unique_id=1932321385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="PCamLookAtTarget" type="Node3D" parent="." unique_id=2046393965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, -2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2137486822]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1.5)
@@ -70,6 +120,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -1, 0)
 
 [node name="LaserCrossPoint" type="Node3D" parent="." unique_id=850534041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -360)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=316161545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.75334287)
+light_energy = 0.2
 
 [node name="SFXPlayers" type="Node" parent="." unique_id=1397907345]
 
@@ -134,9 +188,5 @@ one_shot = true
 
 [node name="RollSnapTimer" type="Timer" parent="Timers" unique_id=361448501]
 one_shot = true
-
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=316161545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.75334287)
-light_energy = 0.2
 
 [connection signal="timeout" from="Timers/LaserOverheatTimer" to="." method="_on_laser_overheat_timer_timeout"]
