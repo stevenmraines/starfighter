@@ -4,7 +4,11 @@ signal enemy_behavior_state_changed(state_name : String)
 signal debug_overlay_toggled(toggled_on : bool)
 signal inversion_toggled(x : bool, y : bool)
 signal joypad_deadzones_changed(left : float, right : bool)
+signal music_changed(title : String)
 
+@export var songs : Dictionary[String, AudioStream]
+
+@onready var music_option_button := %MusicOptionButton
 @onready var master_volume_slider := %MasterVolumeSlider
 @onready var music_volume_slider := %MusicVolumeSlider
 @onready var sfx_volume_slider := %SFXVolumeSlider
@@ -16,6 +20,18 @@ signal joypad_deadzones_changed(left : float, right : bool)
 
 
 func _ready() -> void:
+	var i = 0
+	var selected_track_index = -1
+	
+	# keys is alphabetical, so we need to figure out the index of the Hoth battle theme
+	for title in songs.keys():
+		music_option_button.add_item(title)
+		if title.contains("Hoth"):
+			selected_track_index = i
+		i += 1
+	
+	music_option_button.select(selected_track_index)
+	
 	var master_bus_index = AudioServer.get_bus_index("Master")
 	var music_bus_index = AudioServer.get_bus_index("Music")
 	var sfx_bus_index = AudioServer.get_bus_index("Sound Effects")
@@ -66,3 +82,7 @@ func _on_left_joypad_deadzone_slider_value_changed(value):
 func _on_right_joypad_deadzone_slider_value_changed(value):
 	right_joypad_deadzone.set_deadzone(value)
 	joypad_deadzones_changed.emit(left_joypad_deadzone.value, right_joypad_deadzone.value)
+
+
+func _on_music_option_button_item_selected(index):
+	music_changed.emit(music_option_button.get_item_text(index))

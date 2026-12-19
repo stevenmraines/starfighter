@@ -2,6 +2,10 @@ extends Node3D
 
 signal restart_button_up
 
+# TODO Some kind of global songs dictionary like Dictionary[String, AudioStream] would be good, wouldn't have to define these here and in settings.gd
+@export var hoth_battle_theme : AudioStream
+@export var ace_combat_theme : AudioStream
+@export var top_gun_theme : AudioStream
 @export var start_with_debug_overlay_visible := false
 @export var invert_x := false
 @export var invert_y := true
@@ -52,6 +56,7 @@ func _ready() -> void:
 	settings.inversion_toggled.connect(_on_settings_inversion_toggled)
 	settings.joypad_deadzones_changed.connect(_on_settings_joypad_deadzones_changed)
 	settings.get_node("%RestartButton").button_up.connect(_on_main_restart_button_up)
+	settings.music_changed.connect(_on_settings_music_changed)
 	
 	_refresh_targets()
 	
@@ -477,3 +482,14 @@ func _on_settings_joypad_deadzones_changed(left : float, right : float) -> void:
 	InputMap.action_set_deadzone("Pitch Down", right)
 	InputMap.action_set_deadzone("Yaw Port", right)
 	InputMap.action_set_deadzone("Yaw Starboard", right)
+
+
+func _on_settings_music_changed(title : String) -> void:
+	if title.contains("Hoth"):
+		battle_music_player.stream = hoth_battle_theme
+	elif title.contains("Ace"):
+		battle_music_player.stream = ace_combat_theme
+	else:
+		battle_music_player.stream = top_gun_theme
+	
+	battle_music_player.play()

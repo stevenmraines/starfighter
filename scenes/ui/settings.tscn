@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ce7q7oxofdrrc" path="res://scripts/ui/settings.gd" id="1_8wfqe"]
 [ext_resource type="PackedScene" uid="uid://cromhkdg4s85w" path="res://scenes/ui/joypad_deadzone.tscn" id="2_7pacj"]
+[ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://assets/music/Star Wars V - Hoth Battle soundtrack.mp3" id="2_h175o"]
+[ext_resource type="AudioStream" uid="uid://p4fg8cfvc5nf" path="res://assets/music/Gaffed Card - Ace Combat 8 Wings of Theve Soundtrack.mp3" id="3_ptynm"]
+[ext_resource type="AudioStream" uid="uid://dlbixh13arvm7" path="res://assets/music/Top Gun - Danger Zone.mp3" id="4_ncfhn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptynm"]
 corner_radius_top_left = 4
@@ -54,6 +57,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8wfqe")
+songs = Dictionary[String, AudioStream]({
+"Ace Combat 8: Wings of Theve - Gaffed Card": ExtResource("3_ptynm"),
+"The Empire Strikes Back - Battle of Hoth theme": ExtResource("2_h175o"),
+"Top Gun - Danger Zone": ExtResource("4_ncfhn")
+})
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1933715176]
 layout_mode = 1
@@ -92,6 +100,21 @@ theme_override_font_sizes/font_size = 32
 text = "Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HBoxContainer9" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=1390574416]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer9" unique_id=1864594151]
+layout_mode = 2
+text = "Music"
+vertical_alignment = 1
+
+[node name="MusicOptionButton" type="OptionButton" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer9" unique_id=1865168516]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+allow_reselect = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer" unique_id=945823572]
 layout_mode = 2
@@ -288,6 +311,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_h175o")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7pacj")
 text = "Quit"
 
+[connection signal="item_selected" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer9/MusicOptionButton" to="." method="_on_music_option_button_item_selected"]
 [connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
 [connection signal="value_changed" from="MarginContainer/InnerContentMarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
