@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwlur86t1hqlf" path="res://scripts/fighters/player_fighter_controller.gd" id="1_t80jd"]
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_c64bt"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_1x072"]
+[ext_resource type="Script" uid="uid://cijpmgtiuexxc" path="res://scripts/managers/PCamNoiseManager.gd" id="3_jfm0c"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_pjr0t"]
 [ext_resource type="AudioStream" uid="uid://o2o87m5x4fge" path="res://assets/sound_effects/ambient_and_loops/sci-fi_spaceship_background_room_tone_hum_loop_03.wav" id="4_t80jd"]
 [ext_resource type="PackedScene" uid="uid://ojfq37qxbyui" path="res://scenes/fighters/dashboard.tscn" id="5_0w1fp"]
@@ -74,6 +75,16 @@ follow_target_parent_recenter_duration = 0.25
 laser_bolt_scene = ExtResource("2_c64bt")
 laser_overheat_amount = 2.0
 laser_cooldown_rate = 4.0
+
+[node name="PCamNoiseManager" type="Node" parent="." unique_id=378468095 node_paths=PackedStringArray("player", "pcam")]
+script = ExtResource("3_jfm0c")
+player = NodePath("..")
+pcam = NodePath("../PCamParent/PCam")
+hit_noise_amp = 20.0
+hit_noise_freq = 3.0
+kill_noise_amp = 20.0
+kill_noise_freq = 3.0
+metadata/_custom_type_script = "uid://cijpmgtiuexxc"
 
 [node name="PCamParent" type="Node3D" parent="." unique_id=20230637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, 0)

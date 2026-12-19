@@ -9,15 +9,6 @@ signal restart_button_up
 @export var start_with_debug_overlay_visible := false
 @export var invert_x := false
 @export var invert_y := true
-@export var camera_idle_noise_amplitude := 2.0
-@export var camera_idle_noise_frequency := 0.2
-@export var camera_boost_noise_amplitude := 10.0
-@export var camera_boost_noise_frequency := 2.0
-@export var camera_hit_noise_amplitude := 30.0
-@export var camera_hit_noise_frequency := 4.0
-@export var camera_fighter_destroyed_noise_amplitude := 30.0
-@export var camera_fighter_destroyed_noise_frequency := 4.0
-@export var camera_fighter_destroyed_noise_distance := 30.0
 @export var laser_overheat_gradient : GradientTexture1D
 
 @onready var camera := $Camera3D
@@ -207,14 +198,6 @@ func _choose_target_from_candidates() -> void:
 
 
 func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
-	#if percentage_of_max_throttle <= 10:
-		#_stop_camera_noise()
-	#elif percentage_of_max_throttle < throttle_boost_activation_percentage:
-		#_apply_camera_idle_noise()
-	#elif percentage_of_max_throttle >= throttle_boost_activation_percentage:
-		## TODO Why doesn't this seem to work when throttling to max for the first time?? Very weird
-		#_apply_camera_boost_noise()
-	
 	ui.set_throttle(percentage_of_max_throttle)
 	if percentage_of_max_throttle >= throttle_boost_activation_percentage \
 			and ! ui.is_speed_boost_vfx_shown():
@@ -241,9 +224,6 @@ func _on_cockpit_laser_overheat_changed(percentage_of_max_laser_overheat: float)
 func _on_laser_bolt_hit(laser_bolt : LaserBolt, collider : Object, shape : CollisionShape3D, normal : Vector3, collision_point : Vector3, collision_fx_scene : PackedScene) -> void:
 	if "take_weapon_damage" in collider:
 		collider.take_weapon_damage(laser_bolt, collider, shape, normal, collision_point)
-	#if collider == player_fighter:
-		# FIXME I'm noticing now that the camera shake seems to be shaking the cockpit/dashboard and not the camera itself
-		#_apply_camera_hit_noise()
 	var collision_fx_emitter = collision_fx_scene.instantiate()
 	collision_fx_container.add_child(collision_fx_emitter)
 	collision_fx_emitter.global_position = collision_point
@@ -306,122 +286,7 @@ func _on_fighter_destroyed(fighter : Node3D) -> void:
 	if fighter == target:
 		_on_cockpit_target_cleared()
 	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)
-	#_apply_camera_fighter_destroyed_noise(fighter)
-
-
-#func _apply_camera_idle_noise() -> void:
-	#if cockpit_pcam.noise.amplitude == camera_idle_noise_amplitude \
-			#and cockpit_pcam.noise.frequency == camera_idle_noise_frequency:
-		#return
-	#
-	#get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"amplitude", \
-			#camera_idle_noise_amplitude, \
-			#0.5 \
-		#).set_ease(Tween.EASE_OUT)
-	#get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"frequency", \
-			#camera_idle_noise_frequency, \
-			#0.5 \
-		#).set_ease(Tween.EASE_OUT)
-#
-#
-#func _apply_camera_boost_noise() -> void:
-	#if cockpit_pcam.noise.amplitude == camera_boost_noise_amplitude \
-			#and cockpit_pcam.noise.frequency == camera_boost_noise_frequency:
-		#return
-	#
-	#get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"amplitude", \
-			#camera_boost_noise_amplitude, \
-			#0.2 \
-		#)
-	#get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"frequency", \
-			#camera_boost_noise_frequency, \
-			#0.2 \
-		#)
-#
-#
-#func _apply_camera_hit_noise() -> void:
-	#get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"amplitude", \
-			#camera_hit_noise_amplitude, \
-			#0.1 \
-		#).set_ease(Tween.EASE_OUT)
-	#get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"frequency", \
-			#camera_hit_noise_frequency, \
-			#0.1 \
-		#).set_ease(Tween.EASE_OUT)
-#
-#
-#func _apply_camera_fighter_destroyed_noise(fighter : Node3D) -> void:
-	#var previous_amplitude = cockpit_pcam.noise.amplitude
-	#var previous_frequency = cockpit_pcam.noise.frequency
-	#var distance_to_fighter = (fighter.global_position - player_fighter.global_position).length()
-	#var percentage_of_distance = distance_to_fighter / camera_fighter_destroyed_noise_distance
-	#var amplitude = camera_fighter_destroyed_noise_amplitude \
-		#* (1 - percentage_of_distance)
-	#
-	#var tween = get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"amplitude", \
-			#amplitude, \
-			#0.1 \
-		#).set_ease(Tween.EASE_OUT)
-	#
-	#get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"frequency", \
-			#camera_fighter_destroyed_noise_frequency, \
-			#0.1 \
-		#).set_ease(Tween.EASE_OUT)
-	#
-	#await tween.finished
-	#cockpit_pcam.noise.amplitude = previous_amplitude
-	#cockpit_pcam.noise.frequency = previous_frequency
-	#
-	#get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"amplitude", \
-			#previous_amplitude, \
-			#1.0 \
-		#).set_ease(Tween.EASE_IN)
-	#
-	#get_tree().create_tween() \
-		#.tween_property( \
-			#cockpit_pcam.noise, \
-			#"frequency", \
-			#previous_frequency, \
-			#1.0 \
-		#).set_ease(Tween.EASE_IN)
-#
-#
-#func _stop_camera_noise() -> void:
-	#if cockpit_pcam.noise.amplitude == 0 \
-			#and cockpit_pcam.noise.frequency == camera_idle_noise_frequency:
-		#return
-	#
-	#get_tree().create_tween() \
-		#.tween_property(cockpit_pcam.noise, "amplitude", 0, 0.3)
-	#get_tree().create_tween() \
-		#.tween_property(cockpit_pcam.noise, "frequency", camera_idle_noise_frequency, 0.3)
+	player_fighter.pcam_noise_manager.kill(fighter)
 
 
 func _on_cockpit_damage_taken(health, _damage):

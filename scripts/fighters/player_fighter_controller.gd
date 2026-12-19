@@ -13,10 +13,13 @@ signal damage_taken(health : float, damage : float)
 @export var health := 100.0
 
 @export_category("Controls")
+# TODO Rename a bunch of these vars to match these subgroups, and generally just clean up and rename a lot of these vars, shorten things up, etc.
+@export_subgroup("Free Look Sensitivity", "free_look_sensitivity_")
 @export var mouse_free_look_yaw_speed := 2.0
 @export var mouse_free_look_pitch_speed := 2.0
 @export var joypad_free_look_yaw_speed := 2.0
 @export var joypad_free_look_pitch_speed := 2.0
+@export_subgroup("Free Look Limits", "free_look_")
 @export var free_look_pitch_min_deg := -60.0
 @export var free_look_pitch_max_deg := 90.0
 @export var free_look_yaw_min_deg := -135.0
@@ -25,21 +28,26 @@ signal damage_taken(health : float, damage : float)
 @export_category("Movement")
 @export var collision_damage := 10.0
 @export var max_throttle := 1000.0
+@export_subgroup("Throttle", "throttle")
 @export var throttle_increment := 10.0
 @export var throttle_speed : Curve
 @export_range(0.0, 100.0, 5.0) var throttle_boost_activation_percentage := 90.0
+@export_subgroup("Roll", "roll")
 @export var roll_speed := 100.0
 @export var roll_snap_increment := 15.0
 @export var roll_snap_duration := 0.2
 @export var mouse_yaw_speed := 3.0
 @export var joypad_yaw_speed := 3.0
+@export_subgroup("Yaw", "yaw")
 @export var yaw_decay_speed := 0.95
 @export var mouse_pitch_speed := 50.0
 @export var joypad_pitch_speed := 250.0
+@export_subgroup("Pitch", "pitch")
 @export var pitch_decay_speed := 100.0
 @export var ascend_descend_speed := 500.0
 @export var level_out_duration := 1.0
 @export var velocity_decay_speed := 50.0
+@export_subgroup("Follow Target Parent", "follow_target_parent_")
 @export var follow_target_parent_yaw_rot_deg := 15.0
 @export var follow_target_parent_pitch_rot_deg := 15.0
 @export var follow_target_parent_roll_rot_deg := 15.0
@@ -47,12 +55,14 @@ signal damage_taken(health : float, damage : float)
 @export var follow_target_parent_recenter_duration := 0.15
 
 @export_category("Weapons")
+@export_subgroup("Lasers", "laser_")
 @export var laser_bolt_scene : PackedScene
 @export var laser_fire_rate := 0.5
 @export var laser_overheat_amount := 4.0
 @export var laser_cooldown_rate := 2.0
 @export_range(1.0, 10000.0) var targeting_range := 1000.0
 
+@onready var pcam_noise_manager := $PCamNoiseManager
 @onready var pcam_parent := $PCamParent
 @onready var pcam := $PCamParent/PCam
 @onready var pcam_follow_target_parent := $PCamFollowTargetParent
@@ -218,6 +228,7 @@ func _physics_process(delta: float) -> void:
 		throttle_changed.emit((new_throttle / max_throttle) * 100)
 	
 	throttle = new_throttle
+	var is_boosted = (throttle / max_throttle) * 100 >= throttle_boost_activation_percentage
 	
 	if throttling_up and throttle < max_throttle and (throttle / max_throttle) * 100 >= 55 and throttle_up_sfx_timer.time_left == 0:
 		throttle_up_sfx_player.play()
@@ -228,13 +239,11 @@ func _physics_process(delta: float) -> void:
 		throttle_down_sfx_timer.start()
 	
 	# FIXME Really, the speed boost effect should be tied to your actual speed, not just what the throttle is set to
-	if throttling_up and (throttle / max_throttle) * 100 >= throttle_boost_activation_percentage \
-			and ! boost_sfx_player.playing:
+	if throttling_up and is_boosted and ! boost_sfx_player.playing:
 		# FIXME This seems buggy, doesn't always play when you'd expect
 		boost_sfx_player.play()
 	
-	if throttling_down and (throttle / max_throttle) * 100 < throttle_boost_activation_percentage \
-			and boost_sfx_player.playing:
+	if throttling_down and ! is_boosted and boost_sfx_player.playing:
 		Util.fade_out_volume(boost_sfx_player, Tween.TRANS_LINEAR, Tween.EASE_OUT, 1.5)
 	
 	if throttle != 0:
@@ -260,6 +269,8 @@ func _physics_process(delta: float) -> void:
 			pcam_follow_target_starting_z, \
 			follow_target_parent_recenter_duration \
 		)
+	
+	pcam_noise_manager.change_speed(throttle, is_boosted)
 	
 	############################################################################
 	# HANDLE ROLL
@@ -479,7 +490,9 @@ func _physics_process(delta: float) -> void:
 		for i in range(collisions.get_collision_count()):
 			# TODO Scale this according to collision speed
 			var collision_speed = velocity.length() * delta
-			_apply_damage_to_health(collision_damage * collision_speed)
+			var adj_collision_dmg = collision_damage * collision_speed
+			_apply_damage_to_health(adj_collision_dmg)
+			pcam_noise_manager.hit(adj_collision_dmg)
 			var normal = collisions.get_normal(i)
 			var collision_rotation = deg_to_rad(90) * delta * collision_speed
 			velocity = velocity.bounce(normal)
@@ -543,6 +556,7 @@ func _apply_damage_to_health(damage : float) -> void:
 
 func take_weapon_damage(weapon : Object, _collider : Object, _shape : CollisionShape3D, _normal : Vector3, _collision_point : Vector3) -> void:
 	_apply_damage_to_health(weapon.base_damage)
+	pcam_noise_manager.hit(weapon.base_damage)
 
 
 func _is_free_look_active() -> bool:
