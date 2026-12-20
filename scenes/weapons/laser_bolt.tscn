@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dounen65h0ov5" path="res://scenes/effects/laser_explosion_fx.tscn" id="2_m5idu"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_o41lq"]
-radius = 0.15
-height = 24.0
+radius = 0.2
+height = 36.0
 radial_segments = 12
 rings = 2
 
@@ -22,7 +22,7 @@ radius = 1.5
 
 [node name="LaserBolt" type="Node3D" unique_id=7703289]
 script = ExtResource("1_nffx5")
-speed = 2500.0
+speed = 3000.0
 collision_fx_scene = ExtResource("2_m5idu")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=241591244]

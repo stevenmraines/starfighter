@@ -8,8 +8,8 @@
 [ext_resource type="AudioStream" uid="uid://6gnhmdl1pijm" path="res://assets/sound_effects/explosions_and_impacts/EXPLOSION Bang Blast 03.wav" id="5_6kjpp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e76d8"]
-radius = 40.0
-height = 100.0
+radius = 24.0
+height = 50.0
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hyeda"]
 streams_count = 3

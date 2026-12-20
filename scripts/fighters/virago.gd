@@ -6,13 +6,16 @@ signal destroyed(fighter : Node3D)
 @export var wings_closed := false:
 	set(value):
 		wings_closed = value
-		if wings_closed:
-			close_wings()
-		else:
-			open_wings()
+		
+		if ! mesh:
+			return
+		
+		mesh.wings_closed = wings_closed
 
+@export var player : Node3D
 @export var health := 300
 @export var speed := 30.0
+@export var speed_dist_modifier := 1.0
 @export var path_follow : PathFollow3D
 
 @onready var mesh := $Mesh
@@ -20,11 +23,12 @@ signal destroyed(fighter : Node3D)
 @onready var explosion_fx_emitter := $ExplosionFXEmitter
 @onready var explosion_sfx_player := $SFXPlayers/ExplosionSFXPlayer
 
-const CLOSE_WINGS_DUR := 0.8
 const OPEN_WINGS_DUR := 1.2
 const OPEN_CAPSULE_POS := Vector3(0,0,-4)
 const OPEN_CAPSULE_RADIUS := 40
 const OPEN_CAPSULE_HEIGHT := 100
+
+const CLOSE_WINGS_DUR := 1.5
 const CLOSED_CAPSULE_POS := Vector3.ZERO
 const CLOSED_CAPSULE_RADIUS := 24
 const CLOSED_CAPSULE_HEIGHT := 50
@@ -34,9 +38,13 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	
-	var timer = get_tree().create_timer(0.5)
+	if ! mesh:
+		await mesh.tree_entered
+	
+	mesh.wings_closed = wings_closed
+	var timer = get_tree().create_timer(3.5)
 	await timer.timeout
-	close_wings()
+	open_wings()
 
 
 func _physics_process(delta):
@@ -45,7 +53,9 @@ func _physics_process(delta):
 	
 	print(health)
 	
-	path_follow.progress_ratio += speed * delta
+	var dist_to_player = (player.global_position - global_position).length()
+	var dist_modifier = speed_dist_modifier * (1 / dist_to_player) * 100
+	path_follow.progress_ratio += delta * speed * dist_modifier
 	position = path_follow.global_position
 	
 	var new_basis = path_follow.global_basis

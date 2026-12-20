@@ -102,10 +102,13 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 [node name="Cockpit" parent="Entities" unique_id=79140730 instance=ExtResource("3_7xy0t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -284.3253, 3163.4316, 0)
 
-[node name="Virago" parent="Entities" unique_id=758697020 node_paths=PackedStringArray("path_follow") instance=ExtResource("9_etbdj")]
+[node name="Virago" parent="Entities" unique_id=758697020 node_paths=PackedStringArray("player", "path_follow") instance=ExtResource("9_etbdj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468.74933, 3129.474, -1363.1687)
+wings_closed = true
+player = NodePath("../Cockpit")
 health = 200
 speed = 0.017
+speed_dist_modifier = 15.0
 path_follow = NodePath("../../Path3D/PathFollow3D")
 
 [node name="Path3D" type="Path3D" parent="." unique_id=1032966168]

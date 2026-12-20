@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dno7hai8hp4wg" path="res://assets/models/fighters/virago/virago_sketchfab_by_daniel.glb" id="1_gsmy8"]
 [ext_resource type="Script" uid="uid://cmcqnrcplpsrk" path="res://scenes/fighters/virago_mesh.gd" id="2_uod3n"]
+[ext_resource type="Animation" uid="uid://cyo2pxy41yfds" path="res://resources/animations/fighters/virago/close_wings.res" id="3_m8h5y"]
+[ext_resource type="Animation" uid="uid://dt2ca6x4ffmm0" path="res://resources/animations/fighters/virago/open_wings.res" id="4_puav2"]
 
 [sub_resource type="Animation" id="Animation_gsmy8"]
 length = 0.001
@@ -29,85 +31,61 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(-1.0471976, 0, 0)]
 }
-
-[sub_resource type="Animation" id="Animation_uod3n"]
-resource_name = "close_wings"
-length = 0.8
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/UpperWings_001:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/RightCannon_001:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(1.0471976, 0, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, -3.1415927)]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/LowerWings_001:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/LeftCannon_001:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-1.0471976, 0, 0), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_ijwfr"]
-resource_name = "open_wings"
-length = 1.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/UpperWings_001:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(1.0471976, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/LowerWings_001:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-1.0471976, 0, 0)]
+"values": [Vector3(0, 0, 3.1415927)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ijwfr"]
 _data = {
 &"RESET": SubResource("Animation_gsmy8"),
-&"close_wings": SubResource("Animation_uod3n"),
-&"open_wings": SubResource("Animation_ijwfr")
+&"close_wings": ExtResource("3_m8h5y"),
+&"open_wings": ExtResource("4_puav2")
 }
 
 [node name="Mesh" unique_id=2081927536 instance=ExtResource("1_gsmy8")]
 transform = Transform3D(-5, 0, 7.54979e-07, 0, 5, 0, -7.54979e-07, 0, -5, 0, 0, 0)
 script = ExtResource("2_uod3n")
+close_wings_anim = ExtResource("3_m8h5y")
+open_wings_anim = ExtResource("4_puav2")
 
-[node name="Body" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(1777958380) index="0" unique_id=1949868742]
+[node name="Body" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(547819932) index="0" unique_id=2018880591]
 visible = false
 
-[node name="Body_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(1777958380) index="1" unique_id=287713127]
+[node name="Body_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(547819932) index="1" unique_id=1844216201]
 transform = Transform3D(100, 0, 0, 0, -1.6292068e-05, 100, 0, -100, -1.6292068e-05, 3.8952112, 0, 0)
 
-[node name="UpperWings_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="5" unique_id=788113239]
+[node name="RightCannon_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="4" unique_id=1643998535]
+transform = Transform3D(-1.0000001, -8.7422784e-08, 0, 8.7422784e-08, -1.0000001, 0, 0, 0, 1.0000001, -2.7639163, 1.9941018, 0.0555301)
+
+[node name="UpperWings_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="5" unique_id=1891247065]
 transform = Transform3D(1.0000001, 0, 0, 0, 0.5, -0.86602557, 0, 0.86602557, 0.5, 0, -2.8629577, 1.1806275)
 
-[node name="LowerWings_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="6" unique_id=38451835]
+[node name="LowerWings_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="6" unique_id=1022123072]
 transform = Transform3D(1.0000001, 0, 0, 0, 0.5, 0.86602557, 0, -0.86602557, 0.5, 0, -2.8629575, -1.1806266)
+
+[node name="LeftCannon_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="9" unique_id=1236529089]
+transform = Transform3D(-1.0000001, 8.7422784e-08, 0, -8.7422784e-08, -1.0000001, 0, 0, 0, 1.0000001, 2.7639174, 1.9941024, 0.0555301)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1301137553]
 libraries/ = SubResource("AnimationLibrary_ijwfr")
