@@ -1,36 +1,116 @@
+@tool
 extends CharacterBody3D
 
 signal destroyed(fighter : Node3D)
+
+@export var wings_closed := false:
+	set(value):
+		wings_closed = value
+		if wings_closed:
+			close_wings()
+		else:
+			open_wings()
 
 @export var health := 300
 @export var speed := 30.0
 @export var path_follow : PathFollow3D
 
+@onready var mesh := $Mesh
 @onready var collision_shape := $CollisionShape3D
 @onready var explosion_fx_emitter := $ExplosionFXEmitter
 @onready var explosion_sfx_player := $SFXPlayers/ExplosionSFXPlayer
 
+const CLOSE_WINGS_DUR := 0.8
+const OPEN_WINGS_DUR := 1.2
+const OPEN_CAPSULE_POS := Vector3(0,0,-4)
+const OPEN_CAPSULE_RADIUS := 40
+const OPEN_CAPSULE_HEIGHT := 100
+const CLOSED_CAPSULE_POS := Vector3.ZERO
+const CLOSED_CAPSULE_RADIUS := 24
+const CLOSED_CAPSULE_HEIGHT := 50
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	
+	var timer = get_tree().create_timer(0.5)
+	await timer.timeout
+	close_wings()
+
 
 func _physics_process(delta):
-	path_follow.progress_ratio += speed * delta
+	if Engine.is_editor_hint():
+		return
+	
 	print(health)
-
-
-func _on_pos_tween_timer_timeout():
+	
+	path_follow.progress_ratio += speed * delta
+	position = path_follow.global_position
+	
 	var new_basis = path_follow.global_basis
 	# PathFollow3D.use_model_front makes forward +Z, and I'm using -Z
 	new_basis.z *= -1
-	
-	get_tree().create_tween() \
-		.tween_property(self, "global_basis", new_basis.orthonormalized(), 0.5) \
-		.set_trans(Tween.TRANS_LINEAR)
-	
-	get_tree().create_tween() \
-		.tween_property(self, "position", path_follow.global_position, 0.5) \
-		.set_trans(Tween.TRANS_LINEAR)
+	global_basis = new_basis.orthonormalized()
 
 
-func apply_material(mat : ShaderMaterial) -> void:
+func close_wings() -> void:
+	mesh.close_wings()
+	
+	get_tree().create_tween() \
+		.tween_property( \
+			collision_shape, \
+			"position", \
+			CLOSED_CAPSULE_POS, \
+			CLOSE_WINGS_DUR \
+		)
+	
+	get_tree().create_tween() \
+		.tween_property( \
+			collision_shape.shape, \
+			"radius", \
+			CLOSED_CAPSULE_RADIUS, \
+			CLOSE_WINGS_DUR \
+		)
+	
+	get_tree().create_tween() \
+		.tween_property( \
+			collision_shape.shape, \
+			"height", \
+			CLOSED_CAPSULE_HEIGHT, \
+			CLOSE_WINGS_DUR \
+		)
+
+
+func open_wings() -> void:
+	mesh.open_wings()
+	
+	get_tree().create_tween() \
+		.tween_property( \
+			collision_shape, \
+			"position", \
+			OPEN_CAPSULE_POS, \
+			OPEN_WINGS_DUR \
+		)
+	
+	get_tree().create_tween() \
+		.tween_property( \
+			collision_shape.shape, \
+			"radius", \
+			OPEN_CAPSULE_RADIUS, \
+			OPEN_WINGS_DUR \
+		)
+	
+	get_tree().create_tween() \
+		.tween_property( \
+			collision_shape.shape, \
+			"height", \
+			OPEN_CAPSULE_HEIGHT, \
+			OPEN_WINGS_DUR \
+		)
+
+
+func apply_material(_mat : ShaderMaterial) -> void:
 	pass
 	#cockpit_mesh.get_surface_override_material(0).next_pass = mat
 
@@ -40,7 +120,7 @@ func clear_material() -> void:
 	#cockpit_mesh.get_surface_override_material(0).next_pass = null
 
 
-func take_weapon_damage(weapon : Object, _collider : Object, shape : CollisionShape3D, _normal : Vector3, _collision_point : Vector3) -> void:
+func take_weapon_damage(weapon : Object, _collider : Object, _shape : CollisionShape3D, _normal : Vector3, _collision_point : Vector3) -> void:
 	_apply_damage_to_health(weapon.base_damage)
 
 
