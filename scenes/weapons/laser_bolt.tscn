@@ -18,6 +18,7 @@ emission_energy_multiplier = 2.5
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_m5idu"]
 height = 72.0
+radius = 1.5
 
 [node name="LaserBolt" type="Node3D" unique_id=7703289]
 script = ExtResource("1_nffx5")

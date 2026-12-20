@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cybb0b0cftwuu" path="res://assets/models/levels/city_wall_collage_emission.jpg" id="5_x0tbv"]
 [ext_resource type="AudioStream" uid="uid://y0k86nxqhjs4" path="res://assets/music/death_theme.wav" id="6_x0tbv"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="7_lhd37"]
-[ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://scenes/fighters/tie.tscn" id="9_etbdj"]
+[ext_resource type="PackedScene" uid="uid://cgksv6lni474f" path="res://scenes/fighters/virago.tscn" id="9_etbdj"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ybabs"]
 panorama = ExtResource("1_gyj3r")
@@ -39,6 +39,14 @@ fog_aerial_perspective = 0.041
 fog_depth_curve = 5.6568513
 fog_depth_begin = 842.8
 fog_depth_end = 4000.0
+
+[sub_resource type="Curve3D" id="Curve3D_etbdj"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -975.60986, -523.48315, -1291.605, 0, 0, 0, 0, 0, 0, 763.11743, -1012.59863, -2357.3352, 0, 0, 0, 0, 0, 0, 758.1859, -1195.4216, -4561.799, 0, 0, 0, 0, 0, 0, 1352.829, -1144.2603, -6075.1367, 0, 0, 0, 0, 0, 0, 2963.1086, -713.5554, -6446.578, 0, 0, 0, 0, 0, 0, 3957.4978, -40.23877, -5498.8525, 0, 0, 0, 0, 0, 0, 5579.751, 491.85376, -4877.909, 0, 0, 0, 0, 0, 0, 7210.9287, 459.5525, -3366.7825, 0, 0, 0, 0, 0, 0, 9073.367, -205.26318, -2431.2185, 0, 0, 0, 0, 0, 0, 10886.193, -486.38794, -646.8711, 0, 0, 0, 0, 0, 0, 10266.45, -689.15796, 1896.5131, 0, 0, 0, 0, 0, 0, 7984.338, -109.79077, 2938.2593, 0, 0, 0, 0, 0, 0, 5402.62, -21.338135, 4910.356, 0, 0, 0, 0, 0, 0, 6429.293, -24.27124, 6654.2334, 0, 0, 0, 0, 0, 0, 7999.043, 1082.7224, 7622.923, 0, 0, 0, 0, 0, 0, 9824.297, 1976.134, 9497.108, 0, 0, 0, 0, 0, 0, 13575.445, 3301.0764, 12328.829, 0, 0, 0, 0, 0, 0, 12189.598, 4082.2825, 13866.857, 0, 0, 0, 0, 0, 0, 9577.6, 4168.912, 13302.153, 0, 0, 0, 0, 0, 0, 6904.4365, 4370.002, 13592.835, 0, 0, 0, 0, 0, 0, 4776.301, 4369.075, 13035.155, 0, 0, 0, 0, 0, 0, 2421.2297, 2608.5173, 10421.087, 0, 0, 0, 0, 0, 0, 443.9123, -469.99, 7627.369, 0, 0, 0, 0, 0, 0, -2452.4026, -1919.6853, 7639.454, 0, 0, 0, 0, 0, 0, -4484.498, -1918.7712, 6295.533, 0, 0, 0, 0, 0, 0, -4506.55, -1445.8164, 1482.321, 0, 0, 0, 0, 0, 0, -3471.0554, -921.28345, -469.2068),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 27
 
 [sub_resource type="QuadMesh" id="QuadMesh_bdi44"]
 size = Vector2(10000, 10000)
@@ -79,7 +87,7 @@ shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=3613146]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -284.3253, 1976.8132, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -284.3253, 3163.8115, 0)
 top_level = true
 far = 20000.0
 
@@ -92,16 +100,22 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 [node name="Entities" type="Node3D" parent="." unique_id=1084814071]
 
 [node name="Cockpit" parent="Entities" unique_id=79140730 instance=ExtResource("3_7xy0t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -284.3253, 1976.4332, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -284.3253, 3163.4316, 0)
 
-[node name="TieFighter" parent="Entities" unique_id=1386573940 instance=ExtResource("9_etbdj")]
-transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 4335.138, -3259.3464)
+[node name="Virago" parent="Entities" unique_id=758697020 node_paths=PackedStringArray("path_follow") instance=ExtResource("9_etbdj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468.74933, 3129.474, -1363.1687)
+health = 200
+speed = 0.017
+path_follow = NodePath("../../Path3D/PathFollow3D")
 
-[node name="TieFighter2" parent="Entities" unique_id=1399256876 instance=ExtResource("9_etbdj")]
-transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -890.5968, 4335.138, -3259.3464)
+[node name="Path3D" type="Path3D" parent="." unique_id=1032966168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -312.73413, 3404.9705, -2124.154)
+curve = SubResource("Curve3D_etbdj")
 
-[node name="TieFighter3" parent="Entities" unique_id=1159336514 instance=ExtResource("9_etbdj")]
-transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 573.5781, 4335.138, -1950.5554)
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=684742368]
+transform = Transform3D(-0.52258295, 0.19884457, 0.82907623, 0, 0.9724225, -0.23322462, -0.8525882, -0.12187922, -0.50817156, -975.60986, -523.48315, -1291.605)
+rotation_mode = 2
+use_model_front = true
 
 [node name="Terrain" type="Node3D" parent="." unique_id=1720337089]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
@@ -156,7 +170,7 @@ process_mode = 3
 [node name="Audio" type="Node" parent="." unique_id=290930757]
 
 [node name="BattleMusicPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=624085648]
-stream = ExtResource("5_ae7to")
+stream = ExtResource("3_0kklr")
 volume_db = -8.662
 autoplay = true
 bus = &"Music"

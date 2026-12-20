@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cgksv6lni474f"]
+
+[ext_resource type="PackedScene" uid="uid://djoswh6cnnx75" path="res://scenes/fighters/virago_mesh.tscn" id="1_e76d8"]
+[ext_resource type="Script" uid="uid://3w6jrylsu0xm" path="res://scripts/fighters/virago.gd" id="1_liaiu"]
+[ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="3_fws4p"]
+[ext_resource type="PackedScene" uid="uid://dounen65h0ov5" path="res://scenes/effects/laser_explosion_fx.tscn" id="3_l3pbk"]
+[ext_resource type="AudioStream" uid="uid://dypvko31o26hw" path="res://assets/sound_effects/explosions_and_impacts/EXPLOSION Bang Blast 02.wav" id="4_l3pbk"]
+[ext_resource type="AudioStream" uid="uid://6gnhmdl1pijm" path="res://assets/sound_effects/explosions_and_impacts/EXPLOSION Bang Blast 03.wav" id="5_6kjpp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e76d8"]
+radius = 41.16
+height = 100.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hyeda"]
+streams_count = 3
+stream_0/stream = ExtResource("3_fws4p")
+stream_1/stream = ExtResource("4_l3pbk")
+stream_2/stream = ExtResource("5_6kjpp")
+
+[node name="Virago" type="CharacterBody3D" unique_id=758697020 groups=["Targetable"]]
+collision_layer = 9
+collision_mask = 7
+script = ExtResource("1_liaiu")
+speed = 1350.0
+
+[node name="Mesh" parent="." unique_id=2081927536 instance=ExtResource("1_e76d8")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=957676928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.0046945)
+shape = SubResource("CapsuleShape3D_e76d8")
+
+[node name="ExplosionFXEmitter" parent="." unique_id=1808616371 instance=ExtResource("3_l3pbk")]
+
+[node name="SFXPlayers" type="Node3D" parent="." unique_id=886193050]
+
+[node name="ExplosionSFXPlayer" type="AudioStreamPlayer3D" parent="SFXPlayers" unique_id=868948666]
+stream = SubResource("AudioStreamRandomizer_hyeda")
+volume_db = 50.0
+bus = &"Sound Effects"
+
+[node name="Timers" type="Node" parent="." unique_id=1125991157]
+
+[node name="PosTweenTimer" type="Timer" parent="Timers" unique_id=188697058]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Timers/PosTweenTimer" to="." method="_on_pos_tween_timer_timeout"]

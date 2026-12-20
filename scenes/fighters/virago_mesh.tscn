@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://djoswh6cnnx75"]
+
+[ext_resource type="PackedScene" uid="uid://dno7hai8hp4wg" path="res://assets/models/fighters/virago/virago_sketchfab_by_daniel.glb" id="1_gsmy8"]
+
+[node name="Mesh" unique_id=2081927536 instance=ExtResource("1_gsmy8")]
+transform = Transform3D(-5, 0, 7.54979e-07, 0, 5, 0, -7.54979e-07, 0, -5, 0, 0, 0)
+
+[node name="Body" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(547819932) index="0" unique_id=2018880591]
+visible = false
+
+[node name="Body_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(547819932) index="1" unique_id=1844216201]
+transform = Transform3D(100, 0, 0, 0, -1.6292068e-05, 100, 0, -100, -1.6292068e-05, 3.8952112, 0, 0)
