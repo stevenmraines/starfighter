@@ -1,6 +1,7 @@
 @tool
 extends CharacterBody3D
 
+signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target_pos : Vector3, firer : Node3D)
 signal destroyed(fighter : Node3D)
 
 @export var wings_closed := false:
@@ -14,14 +15,31 @@ signal destroyed(fighter : Node3D)
 
 @export var player : Node3D
 @export var health := 300
+@export var laser_scene : PackedScene
+@export var base_laser_dmg := 5.0
+@export var rear_targeting_reaction_delay := 0.5
 @export var speed := 30.0
 @export var speed_dist_modifier := 1.0
 @export var path_follow : PathFollow3D
 
 @onready var mesh := $Mesh
 @onready var collision_shape := $CollisionShape3D
+@onready var laser_rear_lo := $LaserPositions/RearLaserLO
+@onready var laser_rear_li := $LaserPositions/RearLaserLI
+@onready var laser_rear_ri := $LaserPositions/RearLaserRI
+@onready var laser_rear_ro := $LaserPositions/RearLaserRO
+@onready var rear_targeting_shapecast := $RearTargetingShapecast
 @onready var explosion_fx_emitter := $ExplosionFXEmitter
 @onready var explosion_sfx_player := $SFXPlayers/ExplosionSFXPlayer
+@onready var laser_bolt_sfx_player := $SFXPlayers/LaserBoltSFXPlayer
+@onready var laser_burst_timer := $Timers/LaserBurstTimer
+@onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
+
+var laser_bolts := []
+var current_laser_index := 0
+var laser_indices := {}
+var shots_fired_in_laser_burst := 0
+var player_sighted_in_rear := false
 
 const OPEN_WINGS_DUR := 1.2
 const OPEN_CAPSULE_POS := Vector3(0,0,-4)
@@ -33,10 +51,21 @@ const CLOSED_CAPSULE_POS := Vector3.ZERO
 const CLOSED_CAPSULE_RADIUS := 24
 const CLOSED_CAPSULE_HEIGHT := 50
 
+const SHOTS_IN_LASER_BURST := 4
+
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	
+	laser_indices = {
+		0: laser_rear_lo,
+		1: laser_rear_li,
+		2: laser_rear_ri,
+		3: laser_rear_ro,
+	}
+	
+	_spawn_in_laser_bolts()
 	
 	if ! mesh:
 		await mesh.tree_entered
@@ -51,6 +80,9 @@ func _physics_process(delta):
 	if Engine.is_editor_hint():
 		return
 	
+	if _can_fire_laser():
+		_fire_laser()
+	
 	print(health)
 	
 	var dist_to_player = (player.global_position - global_position).length()
@@ -62,6 +94,64 @@ func _physics_process(delta):
 	# PathFollow3D.use_model_front makes forward +Z, and I'm using -Z
 	new_basis.z *= -1
 	global_basis = new_basis.orthonormalized()
+	
+	if ! player_sighted_in_rear and rear_targeting_shapecast.is_colliding():
+		for i in range(rear_targeting_shapecast.get_collision_count()):
+			var collider = rear_targeting_shapecast.get_collider(i)
+			if collider == player:
+				await get_tree().create_timer(rear_targeting_reaction_delay).timeout
+				player_sighted_in_rear = true
+				break
+
+
+func _spawn_in_laser_bolts() -> void:
+	for i in range(4):
+		var laser_bolt = laser_scene.instantiate()
+		laser_bolts.append(laser_bolt)
+		laser_bolt.is_player_bolt = false
+		laser_bolt.visible = false
+		laser_bolt.base_damage = base_laser_dmg
+
+
+func _can_fire_laser() -> bool:
+	return mesh.can_fire_backwards() \
+		and player_sighted_in_rear \
+		and laser_fire_rate_timer.time_left == 0 \
+		and laser_burst_timer.time_left == 0
+
+
+func _fire_laser() -> void:
+	laser_fire_rate_timer.start()
+	
+	if laser_bolts.size() == 0:
+		_spawn_in_laser_bolts()
+	
+	var laser_bolt = laser_bolts.pop_back() as LaserBolt
+	current_laser_index += 1
+	
+	if current_laser_index >= laser_indices.size():
+		current_laser_index = 0
+	
+	var laser_range = rear_targeting_shapecast.shape.size.z
+	var laser_spawn_point = laser_indices[current_laser_index].global_position
+	
+	# TODO Make lasers a little more accurate
+	laser_fired.emit( \
+		laser_bolt, \
+		laser_indices[current_laser_index], \
+		laser_spawn_point + global_basis.z * laser_range, \
+		self \
+	)
+	
+	laser_bolt_sfx_player.play()
+	
+	if laser_bolts.size() == 0:
+		_spawn_in_laser_bolts()
+	
+	shots_fired_in_laser_burst += 1
+	
+	if shots_fired_in_laser_burst == SHOTS_IN_LASER_BURST:
+		laser_burst_timer.start()
 
 
 func close_wings() -> void:
@@ -157,3 +247,8 @@ func _die() -> void:
 	explosion_sfx_player.play()
 	await explosion_fx_emitter.finished
 	queue_free()
+
+
+func _on_laser_burst_timer_timeout():
+	shots_fired_in_laser_burst = 0
+	player_sighted_in_rear = false

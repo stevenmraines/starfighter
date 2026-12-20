@@ -1,7 +1,7 @@
 extends CharacterBody3D
 class_name TieFighter
 
-signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, default_target : Node3D, firer : Node3D)
+signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target_pos : Vector3, firer : Node3D)
 signal destroyed(fighter : Node3D)
 
 @export var state := States.HOSTILE
@@ -199,7 +199,7 @@ func _fire_laser() -> void:
 	laser_fired.emit( \
 		laser_bolt, \
 		laser_indices[current_laser_index], \
-		target if target else laser_default_target, \
+		target.global_position if target else laser_default_target.global_position, \
 		self \
 	)
 	

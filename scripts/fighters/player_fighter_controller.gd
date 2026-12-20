@@ -108,7 +108,7 @@ var yaw_direction := 0.0
 var laser_bolts := []
 var current_laser_index := 0
 var laser_indices := {}
-var laser_heat := 0.
+var laser_heat := 0.0
 
 var pcam_parent_initial_orientation : Basis
 var pcam_follow_target_starting_z := 0.0

@@ -8,13 +8,17 @@ signal hit(laser_bolt : LaserBolt, collider : Object, collision_point : Vector3,
 @export var collision_fx_scene : PackedScene
 @export var player_bolt_color := Color(1.0,0,0)
 @export var enemy_bolt_color := Color(0.29,1.0,0)
-@export var is_player_bolt := false
 
-@onready var mesh := $MeshInstance3D
+@export var is_player_bolt := false:
+	set(value):
+		is_player_bolt = value
+		if mesh_instance:
+			mesh_instance.mesh.radius = 0.2 if is_player_bolt else 0.8
+
+@onready var mesh_instance := $MeshInstance3D
 @onready var shapecast := $ShapeCast3D
 @onready var ttl_timer := $TTLTimer
 
-var target : Node3D
 var target_position : Vector3
 var fired := false
 var firer : Node3D
@@ -22,15 +26,17 @@ var firer : Node3D
 
 func _ready() -> void:
 	var bolt_color = player_bolt_color if is_player_bolt else enemy_bolt_color
-	mesh.get_surface_override_material(0).albedo_color = bolt_color
-	mesh.get_surface_override_material(0).emission = bolt_color
+	mesh_instance.get_surface_override_material(0).albedo_color = bolt_color
+	mesh_instance.get_surface_override_material(0).emission = bolt_color
+	# Make the bolts a little thicker because they can look thinner than the
+	# player bolts since they're not being fired from right by the camera
+	mesh_instance.mesh.radius = 0.2 if is_player_bolt else 0.8
 
 
-func fire(t : Node3D, f : Node3D) -> void:
-	target = t
+func fire(t : Vector3, f : Node3D) -> void:
+	target_position = t
 	firer = f
 	shapecast.add_exception(firer)
-	target_position = target.global_position
 	look_at(target_position)
 	fired = true
 	ttl_timer.start()

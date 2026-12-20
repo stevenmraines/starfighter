@@ -2,14 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://djoswh6cnnx75" path="res://scenes/fighters/virago_mesh.tscn" id="1_e76d8"]
 [ext_resource type="Script" uid="uid://3w6jrylsu0xm" path="res://scripts/fighters/virago.gd" id="1_liaiu"]
+[ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_6kjpp"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="3_fws4p"]
 [ext_resource type="PackedScene" uid="uid://dounen65h0ov5" path="res://scenes/effects/laser_explosion_fx.tscn" id="3_l3pbk"]
 [ext_resource type="AudioStream" uid="uid://dypvko31o26hw" path="res://assets/sound_effects/explosions_and_impacts/EXPLOSION Bang Blast 02.wav" id="4_l3pbk"]
 [ext_resource type="AudioStream" uid="uid://6gnhmdl1pijm" path="res://assets/sound_effects/explosions_and_impacts/EXPLOSION Bang Blast 03.wav" id="5_6kjpp"]
+[ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://assets/sound_effects/weapons/sci-fi_weapon_laser_small_03.wav" id="8_hyeda"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e76d8"]
 radius = 24.0
 height = 50.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hyeda"]
+size = Vector3(180, 180, 5000)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hyeda"]
 streams_count = 3
@@ -17,10 +22,16 @@ stream_0/stream = ExtResource("3_fws4p")
 stream_1/stream = ExtResource("4_l3pbk")
 stream_2/stream = ExtResource("5_6kjpp")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mpr2j"]
+streams_count = 1
+stream_0/stream = ExtResource("8_hyeda")
+
 [node name="Virago" type="CharacterBody3D" unique_id=758697020 groups=["Targetable"]]
 collision_layer = 9
 collision_mask = 7
 script = ExtResource("1_liaiu")
+laser_scene = ExtResource("2_6kjpp")
+base_laser_dmg = null
 speed = 1350.0
 
 [node name="Mesh" parent="." unique_id=2081927536 instance=ExtResource("1_e76d8")]
@@ -28,6 +39,26 @@ speed = 1350.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=957676928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
 shape = SubResource("CapsuleShape3D_e76d8")
+
+[node name="LaserPositions" type="Node3D" parent="." unique_id=906806127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6729355, 47)
+
+[node name="RearLaserLO" type="Node3D" parent="LaserPositions" unique_id=1749765069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 0)
+
+[node name="RearLaserLI" type="Node3D" parent="LaserPositions" unique_id=142020241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 0)
+
+[node name="RearLaserRI" type="Node3D" parent="LaserPositions" unique_id=72037095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="RearLaserRO" type="Node3D" parent="LaserPositions" unique_id=1643053698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0, 0)
+
+[node name="RearTargetingShapecast" type="ShapeCast3D" parent="." unique_id=1390015705]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 6.6729355, 47)
+shape = SubResource("BoxShape3D_hyeda")
+target_position = Vector3(0, 0, -2500)
 
 [node name="ExplosionFXEmitter" parent="." unique_id=1808616371 instance=ExtResource("3_l3pbk")]
 
@@ -37,3 +68,21 @@ shape = SubResource("CapsuleShape3D_e76d8")
 stream = SubResource("AudioStreamRandomizer_hyeda")
 volume_db = 50.0
 bus = &"Sound Effects"
+
+[node name="LaserBoltSFXPlayer" type="AudioStreamPlayer3D" parent="SFXPlayers" unique_id=67042567]
+stream = SubResource("AudioStreamRandomizer_mpr2j")
+volume_db = 41.169
+pitch_scale = 2.32
+bus = &"Sound Effects"
+
+[node name="Timers" type="Node" parent="." unique_id=1474587917]
+
+[node name="LaserBurstTimer" type="Timer" parent="Timers" unique_id=1428885158]
+wait_time = 0.5
+one_shot = true
+
+[node name="LaserFireRateTimer" type="Timer" parent="Timers" unique_id=1957685975]
+wait_time = 0.1
+one_shot = true
+
+[connection signal="timeout" from="Timers/LaserBurstTimer" to="." method="_on_laser_burst_timer_timeout"]

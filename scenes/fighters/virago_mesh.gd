@@ -4,6 +4,8 @@ extends Node3D
 @export var close_wings_anim : Animation
 @export var open_wings_anim : Animation
 
+@onready var left_cannon := %LeftCannon_001
+@onready var right_cannon := %RightCannon_001
 @onready var anim_player := $AnimationPlayer
 
 var wings_closed := false:
@@ -39,3 +41,8 @@ func close_wings() -> void:
 
 func open_wings() -> void:
 	anim_player.play("open_wings")
+
+
+func can_fire_backwards() -> bool:
+	return is_equal_approx(rad_to_deg(absf(left_cannon.rotation.z)), 180) \
+		and is_equal_approx(rad_to_deg(absf(right_cannon.rotation.z)), 180)

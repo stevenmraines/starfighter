@@ -54,13 +54,17 @@ func _ready() -> void:
 	var targetables = get_tree().get_nodes_in_group(TARGETABLE_GROUP)
 	
 	for node in $Entities.get_children():
-		if node is TieFighter:
-			node.laser_fired.connect(_on_tie_fighter_laser_fired)
-			node.set_allies(targetables.filter(func(t): return t != node and t != player_fighter))
+		if "laser_fired" in node and node != player_fighter:
+			node.laser_fired.connect(_on_enemy_laser_fired)
+		
 		if "destroyed" in node:
 			node.destroyed.connect(_on_fighter_destroyed)
+		
 		if "set_player" in node:
 			node.set_player(player_fighter)
+		
+		if node is TieFighter:
+			node.set_allies(targetables.filter(func(t): return t != node and t != player_fighter))
 	
 	if ! terrain.visible:
 		for node in terrain.get_children():
@@ -211,7 +215,7 @@ func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_targ
 	laser_bolts_container.add_child(laser_bolt)
 	laser_bolt.global_position = origin.global_position
 	laser_bolt.hit.connect(_on_laser_bolt_hit)
-	laser_bolt.fire(target if target else default_target, firer)
+	laser_bolt.fire(target.global_position if target else default_target.global_position, firer)
 
 
 func _on_cockpit_laser_overheat_changed(percentage_of_max_laser_overheat: float) -> void:
@@ -275,11 +279,11 @@ func _on_refresh_targets_timer_timeout() -> void:
 			target.material.next_pass = shader_material
 
 
-func _on_tie_fighter_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_target: Node3D, firer: Node3D) -> void:
+func _on_enemy_laser_fired(laser_bolt: LaserBolt, origin: Node3D, target_pos: Vector3, firer: Node3D) -> void:
 	laser_bolts_container.add_child(laser_bolt)
 	laser_bolt.global_position = origin.global_position
 	laser_bolt.hit.connect(_on_laser_bolt_hit)
-	laser_bolt.fire(default_target, firer)
+	laser_bolt.fire(target_pos, firer)
 
 
 func _on_fighter_destroyed(fighter : Node3D) -> void:
