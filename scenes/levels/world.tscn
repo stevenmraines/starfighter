@@ -9,18 +9,12 @@
 [ext_resource type="AudioStream" uid="uid://p4fg8cfvc5nf" path="res://assets/music/Gaffed Card - Ace Combat 8 Wings of Theve Soundtrack.mp3" id="3_xidr1"]
 [ext_resource type="AudioStream" uid="uid://dlbixh13arvm7" path="res://assets/music/Top Gun - Danger Zone.mp3" id="4_8c33x"]
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
+[ext_resource type="Texture2D" uid="uid://dli7ra0hkd5ri" path="res://resources/laser_overheat_gradient.tres" id="5_y40x4"]
 [ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://scenes/fighters/tie.tscn" id="7_q5onr"]
 [ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://assets/music/Star Wars V - Hoth Battle soundtrack.mp3" id="9_w7kh3"]
 [ext_resource type="AudioStream" uid="uid://y0k86nxqhjs4" path="res://assets/music/death_theme.wav" id="14_o8fc1"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="15_xo05s"]
-
-[sub_resource type="Gradient" id="Gradient_y40x4"]
-offsets = PackedFloat32Array(0, 0.35915494, 0.69953054, 1)
-colors = PackedColorArray(0, 0, 0.34901962, 1, 0.8317322, 0.3773043, 1.92523e-07, 1, 1, 0.74509805, 0, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_q418o"]
-gradient = SubResource("Gradient_y40x4")
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_pj0xw"]
 panorama = ExtResource("2_q418o")
@@ -181,7 +175,7 @@ script = ExtResource("1_4wyf3")
 hoth_battle_theme = ExtResource("9_w7kh3")
 ace_combat_theme = ExtResource("3_xidr1")
 top_gun_theme = ExtResource("4_8c33x")
-laser_overheat_gradient = SubResource("GradientTexture1D_q418o")
+laser_overheat_gradient = ExtResource("5_y40x4")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1866319374]
 environment = SubResource("Environment_k0juu")
@@ -227,6 +221,7 @@ transform = Transform3D(40, 0, 0, 0, 40.000004, 0, 0, 0, 40, 5750, 355, 38)
 collision_mask = 8
 
 [node name="Terrain" type="Node3D" parent="." unique_id=870797471]
+visible = false
 
 [node name="Ground" type="MeshInstance3D" parent="Terrain" unique_id=956256017]
 mesh = SubResource("QuadMesh_lmksl")
