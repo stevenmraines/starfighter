@@ -143,8 +143,16 @@ func _fire_laser() -> void:
 	var laser_range = rear_targeting_shapecast.shape.size.z
 	var laser_spawn_point = laser_indices[current_laser_index].global_position
 	var laser_end_point = laser_spawn_point + global_basis.z * laser_range
-	var lerp_to = player.global_position + -player.global_basis.z * player.velocity * last_delta
-	var target = lerp(laser_end_point, lerp_to, rear_targeting_aim_assist)
+	
+	var intercept = get_intercept_point(
+		laser_spawn_point,
+		velocity,
+		player.global_position,
+		player.velocity,
+		laser_bolt.speed
+	)
+	
+	var target = lerp(laser_end_point, intercept, rear_targeting_aim_assist)
 	
 	laser_fired.emit( \
 		laser_bolt, \
@@ -162,6 +170,36 @@ func _fire_laser() -> void:
 	
 	if shots_fired_in_laser_burst == SHOTS_IN_LASER_BURST:
 		laser_burst_timer.start()
+
+
+func get_intercept_point(shooter_pos: Vector3, shooter_vel: Vector3,
+		target_pos: Vector3, target_vel: Vector3, bolt_speed: float) -> Vector3:
+	var rel_pos = target_pos - shooter_pos
+	var rel_vel = target_vel - shooter_vel
+
+	# Solve |rel_pos + rel_vel * t| = bolt_speed * t
+	var a = rel_vel.dot(rel_vel) - bolt_speed * bolt_speed
+	var b = 2.0 * rel_pos.dot(rel_vel)
+	var c = rel_pos.dot(rel_pos)
+
+	var t = 0.0
+	if abs(a) < 0.0001:
+		if abs(b) > 0.0001:
+			t = -c / b
+	else:
+		var disc = b * b - 4.0 * a * c
+		if disc >= 0.0:
+			var sq = sqrt(disc)
+			var t1 = (-b - sq) / (2.0 * a)
+			var t2 = (-b + sq) / (2.0 * a)
+			if t1 > 0.0 and t2 > 0.0:
+				t = min(t1, t2)
+			else:
+				t = max(t1, t2)
+
+	t = max(t, 0.0)
+	# Aim direction in the shooter's frame, expressed as a world point
+	return shooter_pos + rel_pos + rel_vel * t
 
 
 func close_wings() -> void:

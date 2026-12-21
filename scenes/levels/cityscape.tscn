@@ -108,7 +108,7 @@ wings_closed = true
 player = NodePath("../Cockpit")
 health = 200
 rear_targeting_aim_assist = 0.5
-rear_targeting_reaction_delay = 0.3
+rear_targeting_reaction_delay = 0.2
 speed = 0.017
 speed_dist_modifier = 12.0
 path_follow = NodePath("../../Path3D/PathFollow3D")
@@ -120,7 +120,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -312.73413, 3404.9705, -2124.
 curve = SubResource("Curve3D_etbdj")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=684742368]
-transform = Transform3D(-0.52258295, 0.19884446, 0.8290762, 0, 0.9724219, -0.23322462, -0.8525882, -0.12187915, -0.50817156, -975.60986, -523.48315, -1291.605)
+transform = Transform3D(-0.52258295, 0.19884445, 0.8290762, 0, 0.9724218, -0.23322462, -0.8525882, -0.121879146, -0.50817156, -975.60986, -523.48315, -1291.605)
 rotation_mode = 4
 use_model_front = true
 
