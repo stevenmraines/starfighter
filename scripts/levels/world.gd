@@ -15,7 +15,6 @@ signal restart_button_up
 @onready var terrain := $Terrain
 @onready var entities := $Entities
 @onready var player_fighter := $Entities/Cockpit
-@onready var dashboard := $Entities/Cockpit/Dashboard
 @onready var laser_bolts_container := $LaserBoltsContainer
 @onready var collision_fx_container := $CollisionFXContainer
 @onready var targeting_raycast := $TargetingRaycast
@@ -330,7 +329,7 @@ func _on_settings_enemy_behavior_state_changed(state_name : String) -> void:
 
 func _on_settings_debug_overlay_toggled(toggled_on : bool) -> void:
 	debug_overlay.visible = toggled_on
-	dashboard.visible = ! toggled_on
+	player_fighter.x_wing_cockpit.visible = ! toggled_on
 
 
 func _on_settings_inversion_toggled(x : bool, y : bool) -> void:

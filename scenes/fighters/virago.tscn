@@ -31,8 +31,10 @@ collision_layer = 9
 collision_mask = 7
 script = ExtResource("1_liaiu")
 laser_scene = ExtResource("2_6kjpp")
-base_laser_dmg = null
+rear_targeting_aim_assist = null
 speed = 1350.0
+position_smoothness = null
+rotation_smoothness = null
 
 [node name="Mesh" parent="." unique_id=2081927536 instance=ExtResource("1_e76d8")]
 

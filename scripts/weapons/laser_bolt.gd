@@ -1,7 +1,7 @@
 extends Node3D
 class_name LaserBolt
 
-signal hit(laser_bolt : LaserBolt, collider : Object, collision_point : Vector3, collision_fx_scene : PackedScene)
+signal hit(laser_bolt : LaserBolt, collider : Object, shape : CollisionShape3D, normal : Vector3, collision_point : Vector3, collision_fx_scene : PackedScene)
 
 @export var base_damage := 10.0
 @export var speed := 1000.0

@@ -90,7 +90,9 @@ metadata/_custom_type_script = "uid://cijpmgtiuexxc"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, 0)
 
 [node name="PCam" type="Node3D" parent="PCamParent" unique_id=746897613 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2186508e-06, 0)
 script = ExtResource("3_1x072")
+priority = 1
 follow_mode = 2
 follow_target = NodePath("../../PCamFollowTargetParent/PCamFollowTarget")
 look_at_mode = 1
@@ -106,7 +108,7 @@ align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="PCamFollowTargetParent" type="Node3D" parent="." unique_id=2004826905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -2)
 
 [node name="PCamFollowTarget" type="Node3D" parent="PCamFollowTargetParent" unique_id=1932321385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
@@ -118,7 +120,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, -2)
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.2793516, -2.6906128)
 shape = SubResource("CapsuleShape3D_c64bt")
 
-[node name="XWing" parent="." unique_id=76264614 instance=ExtResource("17_pjr0t")]
+[node name="XWingCockpit" parent="." unique_id=76264614 instance=ExtResource("17_pjr0t")]
 transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 0.029, 0.023, -0.387)
 
 [node name="Dashboard" parent="." unique_id=582782527 instance=ExtResource("5_0w1fp")]

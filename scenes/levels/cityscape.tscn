@@ -91,7 +91,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -284.3253, 3163.8115, 0)
 top_level = true
 far = 20000.0
 
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1967054195]
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1319117531]
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("2_7xy0t")
@@ -107,19 +107,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468.74933, 3129.474, -1363.1
 wings_closed = true
 player = NodePath("../Cockpit")
 health = 200
-base_laser_dmg = 5.0
-rear_targeting_reaction_delay = 0.35
+rear_targeting_aim_assist = 0.5
+rear_targeting_reaction_delay = 0.3
 speed = 0.017
 speed_dist_modifier = 12.0
 path_follow = NodePath("../../Path3D/PathFollow3D")
+position_smoothness = 8.0
+rotation_smoothness = 8.0
 
 [node name="Path3D" type="Path3D" parent="." unique_id=1032966168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -312.73413, 3404.9705, -2124.154)
 curve = SubResource("Curve3D_etbdj")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=684742368]
-transform = Transform3D(-0.52258295, 0.19884457, 0.82907623, 0, 0.9724225, -0.23322462, -0.8525882, -0.12187922, -0.50817156, -975.60986, -523.48315, -1291.605)
-rotation_mode = 2
+transform = Transform3D(-0.52258295, 0.19884446, 0.8290762, 0, 0.9724219, -0.23322462, -0.8525882, -0.12187915, -0.50817156, -975.60986, -523.48315, -1291.605)
+rotation_mode = 4
 use_model_front = true
 
 [node name="Terrain" type="Node3D" parent="." unique_id=1720337089]

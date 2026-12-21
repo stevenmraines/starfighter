@@ -17,10 +17,13 @@ signal destroyed(fighter : Node3D)
 @export var health := 300
 @export var laser_scene : PackedScene
 @export var base_laser_dmg := 5.0
+@export var rear_targeting_aim_assist := 0.5
 @export var rear_targeting_reaction_delay := 0.5
 @export var speed := 30.0
 @export var speed_dist_modifier := 1.0
 @export var path_follow : PathFollow3D
+@export var position_smoothness: float = 8.0
+@export var rotation_smoothness: float = 8.0
 
 @onready var mesh := $Mesh
 @onready var collision_shape := $CollisionShape3D
@@ -40,6 +43,7 @@ var current_laser_index := 0
 var laser_indices := {}
 var shots_fired_in_laser_burst := 0
 var player_sighted_in_rear := false
+var last_delta := 0.0
 
 const OPEN_WINGS_DUR := 1.2
 const OPEN_CAPSULE_POS := Vector3(0,0,-4)
@@ -83,17 +87,18 @@ func _physics_process(delta):
 	if _can_fire_laser():
 		_fire_laser()
 	
-	print(health)
+	#print(health)
 	
 	var dist_to_player = (player.global_position - global_position).length()
 	var dist_modifier = speed_dist_modifier * (1 / dist_to_player) * 100
 	path_follow.progress_ratio += delta * speed * dist_modifier
-	position = path_follow.global_position
+	global_position = global_position.lerp(path_follow.global_position, 1.0 - exp(-position_smoothness * delta))
 	
 	var new_basis = path_follow.global_basis
-	# PathFollow3D.use_model_front makes forward +Z, and I'm using -Z
-	new_basis.z *= -1
-	global_basis = new_basis.orthonormalized()
+	# PathFollow3D.use_model_front appears to make forward +Z,
+	# and I'm using -Z, so we need to rotate 180 degrees
+	new_basis = new_basis.rotated(new_basis.y, PI).get_rotation_quaternion()
+	global_basis = global_basis.get_rotation_quaternion().slerp(new_basis, 1.0 - exp(-rotation_smoothness * delta))
 	
 	if ! player_sighted_in_rear and rear_targeting_shapecast.is_colliding():
 		for i in range(rear_targeting_shapecast.get_collision_count()):
@@ -102,6 +107,8 @@ func _physics_process(delta):
 				await get_tree().create_timer(rear_targeting_reaction_delay).timeout
 				player_sighted_in_rear = true
 				break
+	
+	last_delta = delta
 
 
 func _spawn_in_laser_bolts() -> void:
@@ -111,6 +118,7 @@ func _spawn_in_laser_bolts() -> void:
 		laser_bolt.is_player_bolt = false
 		laser_bolt.visible = false
 		laser_bolt.base_damage = base_laser_dmg
+		laser_bolt.speed *= 1.5
 
 
 func _can_fire_laser() -> bool:
@@ -134,12 +142,14 @@ func _fire_laser() -> void:
 	
 	var laser_range = rear_targeting_shapecast.shape.size.z
 	var laser_spawn_point = laser_indices[current_laser_index].global_position
+	var laser_end_point = laser_spawn_point + global_basis.z * laser_range
+	var lerp_to = player.global_position + -player.global_basis.z * player.velocity * last_delta
+	var target = lerp(laser_end_point, lerp_to, rear_targeting_aim_assist)
 	
-	# TODO Make lasers a little more accurate
 	laser_fired.emit( \
 		laser_bolt, \
 		laser_indices[current_laser_index], \
-		laser_spawn_point + global_basis.z * laser_range, \
+		target, \
 		self \
 	)
 	

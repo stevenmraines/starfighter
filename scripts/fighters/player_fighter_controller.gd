@@ -62,6 +62,7 @@ signal damage_taken(health : float, damage : float)
 @export var laser_cooldown_rate := 2.0
 @export_range(1.0, 10000.0) var targeting_range := 1000.0
 
+@onready var x_wing_cockpit := $XWingCockpit
 @onready var pcam_noise_manager := $PCamNoiseManager
 @onready var pcam_parent := $PCamParent
 @onready var pcam := $PCamParent/PCam
