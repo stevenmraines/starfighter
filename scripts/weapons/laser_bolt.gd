@@ -19,6 +19,7 @@ signal hit(laser_bolt : LaserBolt, collider : Object, shape : CollisionShape3D, 
 @onready var shapecast := $ShapeCast3D
 @onready var ttl_timer := $TTLTimer
 
+var velocity := Vector3.ZERO
 var target_position : Vector3
 var fired := false
 var firer : Node3D
@@ -37,7 +38,14 @@ func fire(t : Vector3, f : Node3D) -> void:
 	target_position = t
 	firer = f
 	shapecast.add_exception(firer)
-	look_at(target_position)
+	
+	# Make laser inherit the firer's velocity so
+	# the player isn't outrunning their own laser bolts
+	var dir = (t - global_position).normalized()
+	var inherited = f.velocity if "velocity" in f else Vector3.ZERO
+	velocity = dir * speed + inherited
+	
+	look_at(global_position + velocity)
 	fired = true
 	ttl_timer.start()
 	visible = true
