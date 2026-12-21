@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://y0k86nxqhjs4" path="res://assets/music/death_theme.wav" id="6_x0tbv"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="7_lhd37"]
 [ext_resource type="PackedScene" uid="uid://cgksv6lni474f" path="res://scenes/fighters/virago.tscn" id="9_etbdj"]
+[ext_resource type="PackedScene" uid="uid://dwj57ggi1ejp" path="res://scenes/levels/bridge.tscn" id="13_0bfxq"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ybabs"]
 panorama = ExtResource("1_gyj3r")
@@ -107,8 +108,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468.74933, 3129.474, -1363.1
 wings_closed = true
 player = NodePath("../Cockpit")
 health = 200
-rear_targeting_aim_assist = 0.5
-rear_targeting_reaction_delay = 0.2
+rear_targeting_aim_assist = 0.85
+rear_targeting_reaction_delay = 0.15
 speed = 0.017
 speed_dist_modifier = 12.0
 path_follow = NodePath("../../Path3D/PathFollow3D")
@@ -120,7 +121,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -312.73413, 3404.9705, -2124.
 curve = SubResource("Curve3D_etbdj")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=684742368]
-transform = Transform3D(-0.52258295, 0.19884445, 0.8290762, 0, 0.9724218, -0.23322462, -0.8525882, -0.121879146, -0.50817156, -975.60986, -523.48315, -1291.605)
+transform = Transform3D(-0.52258295, 0.19884443, 0.8290762, 0, 0.97242177, -0.23322462, -0.8525882, -0.12187913, -0.50817156, -975.60986, -523.48315, -1291.605)
 rotation_mode = 4
 use_model_front = true
 
@@ -155,6 +156,12 @@ transform = Transform3D(63.63961, 0, 63.63961, 0, 250, 0, -63.63961, 0, 63.63961
 
 [node name="Buildings6" parent="Terrain" unique_id=67668436 instance=ExtResource("4_7xy0t")]
 transform = Transform3D(84.85281, 0, 84.85281, 0, 250, 0, -84.85281, 0, 84.85281, 1948, 0, 1416)
+
+[node name="Bridge" parent="Terrain" unique_id=1237378007 instance=ExtResource("13_0bfxq")]
+transform = Transform3D(-1.4142135, 0, 1.4142135, 0, 2, 0, -1.4142135, 0, -1.4142135, 1652.2408, 988.81903, 1219.5648)
+
+[node name="Bridge2" parent="Terrain" unique_id=225504135 instance=ExtResource("13_0bfxq")]
+transform = Transform3D(1.4142133, 0, -1.4142135, 0, 2, 0, 1.4142135, 0, 1.4142133, 1652.2408, 908.78656, 1219.5648)
 
 [node name="LaserBoltsContainer" type="Node3D" parent="." unique_id=434392540]
 

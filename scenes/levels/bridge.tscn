@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dwj57ggi1ejp"]
+
+[ext_resource type="PackedScene" uid="uid://3lk4bdaagdot" path="res://assets/models/levels/bridge.glb" id="1_j4rto"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j4rto"]
+size = Vector3(24.467285, 3.3131104, 1.9984741)
+
+[node name="Bridge" unique_id=1813996365 instance=ExtResource("1_j4rto")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Bridge" parent_id_path=PackedInt32Array(1576634109) index="0" unique_id=28472384]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bridge/StaticBody3D" index="0" unique_id=803165278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.052978516, 0.22491455, -0.007171631)
+shape = SubResource("BoxShape3D_j4rto")
