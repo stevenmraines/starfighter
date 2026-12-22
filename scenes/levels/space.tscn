@@ -1,15 +1,12 @@
 [gd_scene format=3 uid="uid://bh23r46ykm2m7"]
 
-[ext_resource type="Script" uid="uid://cr1y3f8dmh3fv" path="res://scripts/levels/world.gd" id="1_4wyf3"]
+[ext_resource type="Script" uid="uid://cr1y3f8dmh3fv" path="res://scripts/levels/space.gd" id="1_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://dcwrvraijtbyh" path="res://addons/kenney_prototype_textures/green/texture_01.png" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://gjppyvtfv0qt" path="res://addons/kenney_prototype_textures/orange/texture_01.png" id="2_k0juu"]
 [ext_resource type="Texture2D" uid="uid://b7ynjxheity0w" path="res://assets/skyboxes/space-panorama.png" id="2_q418o"]
 [ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://scenes/fighters/cockpit.tscn" id="2_rwgxs"]
-[ext_resource type="AudioStream" uid="uid://p4fg8cfvc5nf" path="res://assets/music/Gaffed Card - Ace Combat 8 Wings of Theve Soundtrack.mp3" id="3_xidr1"]
-[ext_resource type="AudioStream" uid="uid://dlbixh13arvm7" path="res://assets/music/Top Gun - Danger Zone.mp3" id="4_8c33x"]
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
-[ext_resource type="Texture2D" uid="uid://dli7ra0hkd5ri" path="res://resources/laser_overheat_gradient.tres" id="5_y40x4"]
 [ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://scenes/fighters/tie.tscn" id="7_q5onr"]
 [ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://assets/music/Star Wars V - Hoth Battle soundtrack.mp3" id="9_w7kh3"]
@@ -170,12 +167,8 @@ uv2_scale = Vector3(5, 5, 5)
 streams_count = 1
 stream_0/stream = ExtResource("15_xo05s")
 
-[node name="World" type="Node3D" unique_id=115269088]
+[node name="Space" type="Node3D" unique_id=115269088]
 script = ExtResource("1_4wyf3")
-hoth_battle_theme = ExtResource("9_w7kh3")
-ace_combat_theme = ExtResource("3_xidr1")
-top_gun_theme = ExtResource("4_8c33x")
-laser_overheat_gradient = ExtResource("5_y40x4")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1866319374]
 environment = SubResource("Environment_k0juu")

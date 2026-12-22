@@ -1,6 +1,8 @@
 extends Node3D
+class_name Level
 
 signal restart_button_up
+signal return_button_up
 
 # TODO Some kind of global songs dictionary like Dictionary[String, AudioStream] would be good, wouldn't have to define these here and in settings.gd
 @export var hoth_battle_theme : AudioStream
@@ -46,6 +48,7 @@ func _ready() -> void:
 	settings.inversion_toggled.connect(_on_settings_inversion_toggled)
 	settings.joypad_deadzones_changed.connect(_on_settings_joypad_deadzones_changed)
 	settings.get_node("%RestartButton").button_up.connect(_on_main_restart_button_up)
+	settings.get_node("%ReturnButton").button_up.connect(_on_main_return_button_up)
 	settings.music_changed.connect(_on_settings_music_changed)
 	
 	_refresh_targets()
@@ -64,9 +67,6 @@ func _ready() -> void:
 		
 		if node is TieFighter:
 			node.set_allies(targetables.filter(func(t): return t != node and t != player_fighter))
-		
-		if node is Virago:
-			node.damage_taken.connect(_on_boss_damage_taken)
 	
 	if ! terrain.visible:
 		for node in terrain.get_children():
@@ -298,8 +298,6 @@ func _on_fighter_destroyed(fighter : Node3D) -> void:
 func _on_cockpit_damage_taken(health, _damage):
 	ui.set_health(health)
 	if health == 0:
-		if $UI/BossInfo:
-			$UI/BossInfo.visible = false
 		ui.show_speed_boost_vfx(false)
 		death_sfx_player.play()
 		player_fighter.process_mode = Node.PROCESS_MODE_DISABLED
@@ -312,14 +310,12 @@ func _on_cockpit_damage_taken(health, _damage):
 		ui.show_death_screen()
 
 
-# TODO This level needs it's own script at this point
-func _on_boss_damage_taken(_t : Node3D, health : int, _max_health : int, _damage : int) -> void:
-	if $UI/BossInfo:
-		$UI/BossInfo.health = health
-
-
 func _on_main_restart_button_up() -> void:
 	restart_button_up.emit()
+
+
+func _on_main_return_button_up() -> void:
+	return_button_up.emit()
 
 
 func _on_main_settings_menu_hidden():

@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://brmljyg3w07ca"]
+
+[ext_resource type="FontFile" uid="uid://c0nbkqc5niuh8" path="res://assets/fonts/soloist/soloist1.ttf" id="1_r4y5g"]
+[ext_resource type="Texture2D" uid="uid://b57mpior6wfv3" path="res://assets/images/space-level-preview.jpg" id="2_48dmm"]
+[ext_resource type="Texture2D" uid="uid://bupqryvkcflkn" path="res://assets/images/nar-shaddaa-level-preview.jpg" id="3_hvilc"]
+
+[node name="LevelSelection" type="Control" unique_id=2053914676]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=416109592]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=633094090]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1348058275]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1159664865]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.86065835, 3.200695e-06, 8.663535e-07, 1)
+theme_override_fonts/font = ExtResource("1_r4y5g")
+theme_override_font_sizes/font_size = 72
+text = "select a level"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=2127492704]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 100
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=684603234]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1577990724]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=483710331]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SpaceButton" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Control" unique_id=1905544641]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -470.5
+offset_top = -470.5
+offset_right = 470.5
+offset_bottom = 470.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(470, 470)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_48dmm")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2088965107]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Space"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1131099788]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1068756149]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NarShaddaaButton" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/Control" unique_id=1936060112]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -470.5
+offset_top = -470.5
+offset_right = 470.5
+offset_bottom = 470.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(470, 470)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("3_hvilc")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=120728534]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Nar Shaddaa"
+horizontal_alignment = 1
+vertical_alignment = 1

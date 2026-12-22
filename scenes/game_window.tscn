@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://ns4ish4kvd46"]
 
 [ext_resource type="Script" uid="uid://b5p3m48x38aeu" path="res://scripts/game_window.gd" id="1_wyien"]
-[ext_resource type="PackedScene" uid="uid://bh23r46ykm2m7" path="res://scenes/levels/world.tscn" id="2_5snyb"]
+[ext_resource type="PackedScene" uid="uid://bh23r46ykm2m7" path="res://scenes/levels/space.tscn" id="2_5snyb"]
+[ext_resource type="PackedScene" uid="uid://cf16q4kl35tl6" path="res://scenes/levels/nar_shaddaa.tscn" id="3_5snyb"]
+[ext_resource type="PackedScene" uid="uid://brmljyg3w07ca" path="res://scenes/ui/level_selection.tscn" id="4_xqmpp"]
 
 [node name="GameWindow" type="Node3D" unique_id=1200640450]
 script = ExtResource("1_wyien")
-world_scene = ExtResource("2_5snyb")
+space_level_scene = ExtResource("2_5snyb")
+nar_shaddaa_level_scene = ExtResource("3_5snyb")
 
-[node name="World" parent="." unique_id=115269088 instance=ExtResource("2_5snyb")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=107645468]
+
+[node name="LevelSelection" parent="CanvasLayer" unique_id=2053914676 instance=ExtResource("4_xqmpp")]
