@@ -1,8 +1,10 @@
 @tool
 extends CharacterBody3D
+class_name Virago
 
 signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target_pos : Vector3, firer : Node3D)
 signal destroyed(fighter : Node3D)
+signal damage_taken(target : Node3D, current : int, max : int, damage : int)
 
 @export var wings_closed := false:
 	set(value):
@@ -14,13 +16,13 @@ signal destroyed(fighter : Node3D)
 		mesh.wings_closed = wings_closed
 
 @export var player : Node3D
-@export var health := 300
+@export var max_health := 300
 @export var laser_scene : PackedScene
 @export var base_laser_dmg := 5.0
 @export var rear_targeting_aim_assist := 0.5
 @export var rear_targeting_reaction_delay := 0.5
 @export var speed := 30.0
-@export var speed_dist_modifier := 1.0
+@export var speed_dist_modifier := 1000.0
 @export var path_follow : PathFollow3D
 @export var position_smoothness: float = 8.0
 @export var rotation_smoothness: float = 8.0
@@ -38,6 +40,7 @@ signal destroyed(fighter : Node3D)
 @onready var laser_burst_timer := $Timers/LaserBurstTimer
 @onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
 
+var health := max_health
 var laser_bolts := []
 var current_laser_index := 0
 var laser_indices := {}
@@ -61,6 +64,8 @@ const SHOTS_IN_LASER_BURST := 4
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	
+	health = max_health
 	
 	laser_indices = {
 		0: laser_rear_lo,
@@ -90,7 +95,7 @@ func _physics_process(delta):
 	#print(health)
 	
 	var dist_to_player = (player.global_position - global_position).length()
-	var dist_modifier = speed_dist_modifier * (1 / dist_to_player) * 100
+	var dist_modifier = speed_dist_modifier * (1 / dist_to_player)
 	path_follow.progress_ratio += delta * speed * dist_modifier
 	global_position = global_position.lerp(path_follow.global_position, 1.0 - exp(-position_smoothness * delta))
 	
@@ -282,6 +287,8 @@ func _apply_damage_to_health(damage : float) -> void:
 		return
 	
 	health = max(0, health - damage)
+	
+	damage_taken.emit(self, health, max_health, damage)
 	
 	if health == 0:
 		_die()

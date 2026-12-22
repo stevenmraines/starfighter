@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="7_lhd37"]
 [ext_resource type="PackedScene" uid="uid://cgksv6lni474f" path="res://scenes/fighters/virago.tscn" id="9_etbdj"]
 [ext_resource type="PackedScene" uid="uid://dwj57ggi1ejp" path="res://scenes/levels/bridge.tscn" id="13_0bfxq"]
+[ext_resource type="PackedScene" uid="uid://dmvy8bgalykct" path="res://scenes/ui/boss_info.tscn" id="15_uths5"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ybabs"]
 panorama = ExtResource("1_gyj3r")
@@ -107,14 +108,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -284.3253, 3163.4316, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468.74933, 3129.474, -1363.1687)
 wings_closed = true
 player = NodePath("../Cockpit")
-health = 200
-rear_targeting_aim_assist = 0.85
+rear_targeting_aim_assist = 0.9
 rear_targeting_reaction_delay = 0.15
 speed = 0.017
-speed_dist_modifier = 12.0
+speed_dist_modifier = 1500.0
 path_follow = NodePath("../../Path3D/PathFollow3D")
-position_smoothness = 8.0
-rotation_smoothness = 8.0
 
 [node name="Path3D" type="Path3D" parent="." unique_id=1032966168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -312.73413, 3404.9705, -2124.154)
@@ -180,6 +178,12 @@ one_shot = true
 process_mode = 3
 
 [node name="Main" parent="UI" unique_id=1378360412 instance=ExtResource("4_3levs")]
+
+[node name="BossInfo" parent="UI" unique_id=368160273 instance=ExtResource("15_uths5")]
+mouse_behavior_recursive = 1
+boss_name = "The Virago"
+health = 200.0
+max_health = 200.0
 
 [node name="Audio" type="Node" parent="." unique_id=290930757]
 

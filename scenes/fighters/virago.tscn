@@ -30,11 +30,10 @@ stream_0/stream = ExtResource("8_hyeda")
 collision_layer = 9
 collision_mask = 7
 script = ExtResource("1_liaiu")
+max_health = 200
 laser_scene = ExtResource("2_6kjpp")
-rear_targeting_aim_assist = null
 speed = 1350.0
-position_smoothness = null
-rotation_smoothness = null
+speed_dist_modifier = 1.0
 
 [node name="Mesh" parent="." unique_id=2081927536 instance=ExtResource("1_e76d8")]
 

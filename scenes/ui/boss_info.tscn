@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dmvy8bgalykct"]
+
+[ext_resource type="Script" uid="uid://doxlxutbs7nx7" path="res://scripts/ui/boss_info.gd" id="1_ao0g7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2sq6m"]
+bg_color = Color(0.78891283, 2.9841065e-06, 5.7756904e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ao0g7"]
+content_margin_left = 16.0
+content_margin_top = 0.0
+content_margin_right = 16.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.73333335)
+
+[node name="BossInfo" type="Control" unique_id=368160273]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ao0g7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=658009678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 150
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1817782727]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 7
+
+[node name="BossHealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=1936202281]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_2sq6m")
+show_percentage = false
+
+[node name="BossNameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1312907170]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_ao0g7")
+text = "Virago"

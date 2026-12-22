@@ -101,6 +101,7 @@ layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxTexture_4kltc")
 theme_override_styles/fill = SubResource("StyleBoxFlat_f5cxw")
 fill_mode = 3
+show_percentage = false
 
 [node name="MarginContainerCenter" type="MarginContainer" parent="." unique_id=2060455944]
 layout_mode = 1
@@ -121,10 +122,12 @@ theme_override_constants/margin_bottom = 25
 
 [node name="HealthProgressBar" type="ProgressBar" parent="MarginContainerCenter" unique_id=414367302]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_styles/fill = SubResource("StyleBoxFlat_0dwhk")
 value = 100.0
+show_percentage = false
 
 [node name="Reticle" type="TextureRect" parent="." unique_id=714515265]
 material = SubResource("ShaderMaterial_0dwhk")
