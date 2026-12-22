@@ -6,7 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://gjppyvtfv0qt" path="res://addons/kenney_prototype_textures/orange/texture_01.png" id="2_k0juu"]
 [ext_resource type="Texture2D" uid="uid://b7ynjxheity0w" path="res://assets/skyboxes/space-panorama.png" id="2_q418o"]
 [ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://scenes/fighters/cockpit.tscn" id="2_rwgxs"]
+[ext_resource type="AudioStream" uid="uid://p4fg8cfvc5nf" path="res://assets/music/Gaffed Card - Ace Combat 8 Wings of Theve Soundtrack.mp3" id="3_ww4xg"]
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
+[ext_resource type="AudioStream" uid="uid://dlbixh13arvm7" path="res://assets/music/Top Gun - Danger Zone.mp3" id="4_ry7he"]
+[ext_resource type="Texture2D" uid="uid://dli7ra0hkd5ri" path="res://resources/laser_overheat_gradient.tres" id="5_qprh7"]
 [ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://scenes/fighters/tie.tscn" id="7_q5onr"]
 [ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://assets/music/Star Wars V - Hoth Battle soundtrack.mp3" id="9_w7kh3"]
@@ -169,6 +172,10 @@ stream_0/stream = ExtResource("15_xo05s")
 
 [node name="Space" type="Node3D" unique_id=115269088]
 script = ExtResource("1_4wyf3")
+hoth_battle_theme = ExtResource("9_w7kh3")
+ace_combat_theme = ExtResource("3_ww4xg")
+top_gun_theme = ExtResource("4_ry7he")
+laser_overheat_gradient = ExtResource("5_qprh7")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1866319374]
 environment = SubResource("Environment_k0juu")

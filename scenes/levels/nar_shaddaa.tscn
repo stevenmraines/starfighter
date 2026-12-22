@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dduqerxifhuiq" path="res://scripts/levels/nar_shaddaa.gd" id="1_52xvp"]
 [ext_resource type="Texture2D" uid="uid://b7ynjxheity0w" path="res://assets/skyboxes/space-panorama.png" id="2_cmixm"]
+[ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://assets/music/Star Wars V - Hoth Battle soundtrack.mp3" id="2_ttgk8"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_p7rhx"]
+[ext_resource type="AudioStream" uid="uid://dlbixh13arvm7" path="res://assets/music/Top Gun - Danger Zone.mp3" id="4_t3ahp"]
 [ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://scenes/fighters/cockpit.tscn" id="4_ttgk8"]
+[ext_resource type="Texture2D" uid="uid://dli7ra0hkd5ri" path="res://resources/laser_overheat_gradient.tres" id="5_qom6q"]
 [ext_resource type="PackedScene" uid="uid://cgksv6lni474f" path="res://scenes/fighters/virago.tscn" id="5_t3ahp"]
 [ext_resource type="Texture2D" uid="uid://3il707nxxkg4" path="res://assets/models/levels/city_wall_collage.jpg" id="6_qom6q"]
 [ext_resource type="Texture2D" uid="uid://cybb0b0cftwuu" path="res://assets/models/levels/city_wall_collage_emission.jpg" id="7_yxl16"]
@@ -68,6 +71,10 @@ stream_0/stream = ExtResource("14_v3fv5")
 
 [node name="NarShaddaa" type="Node3D" unique_id=1876100356]
 script = ExtResource("1_52xvp")
+hoth_battle_theme = ExtResource("2_ttgk8")
+ace_combat_theme = ExtResource("12_5nll1")
+top_gun_theme = ExtResource("4_t3ahp")
+laser_overheat_gradient = ExtResource("5_qom6q")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1677459607]
 environment = SubResource("Environment_0kklr")

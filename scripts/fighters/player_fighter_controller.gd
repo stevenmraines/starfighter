@@ -353,7 +353,8 @@ func _physics_process(delta: float) -> void:
 	# HANDLE PITCH AND YAW
 	############################################################################
 	var direction_vector = Input.get_vector("Yaw Port", "Yaw Starboard", "Pitch Up", "Pitch Down")
-	var mouse_in_use = mouse_movement.x != 0 or mouse_movement.y != 0
+	# FIXME Just turning this off until I figure out how to do this without disabling joypad input
+	var mouse_in_use = false and (mouse_movement.x != 0 or mouse_movement.y != 0)
 	
 	# FIXME This breaks pressing Q and E for yaw once you move the mouse, because it just starts ignoring Input.get_vector in favor of mouse_movement
 	if mouse_in_use:
