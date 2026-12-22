@@ -217,7 +217,7 @@ func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_targ
 	laser_bolts_container.add_child(laser_bolt)
 	laser_bolt.global_position = origin.global_position
 	laser_bolt.hit.connect(_on_laser_bolt_hit)
-	laser_bolt.fire(target.global_position if target else default_target.global_position, firer)
+	laser_bolt.fire(origin, target.global_position if target else default_target.global_position, firer)
 
 
 func _on_cockpit_laser_overheat_changed(percentage_of_max_laser_overheat: float) -> void:
@@ -285,7 +285,7 @@ func _on_enemy_laser_fired(laser_bolt: LaserBolt, origin: Node3D, target_pos: Ve
 	laser_bolts_container.add_child(laser_bolt)
 	laser_bolt.global_position = origin.global_position
 	laser_bolt.hit.connect(_on_laser_bolt_hit)
-	laser_bolt.fire(target_pos, firer)
+	laser_bolt.fire(origin, target_pos, firer)
 
 
 func _on_fighter_destroyed(fighter : Node3D) -> void:

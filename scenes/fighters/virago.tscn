@@ -14,7 +14,7 @@ radius = 24.0
 height = 50.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hyeda"]
-size = Vector3(180, 180, 5000)
+size = Vector3(160, 160, 5000)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hyeda"]
 streams_count = 3
@@ -34,6 +34,7 @@ max_health = 200
 laser_scene = ExtResource("2_6kjpp")
 speed = 1350.0
 speed_dist_modifier = 1.0
+speed_dist_modifier_min_dist = null
 
 [node name="Mesh" parent="." unique_id=2081927536 instance=ExtResource("1_e76d8")]
 

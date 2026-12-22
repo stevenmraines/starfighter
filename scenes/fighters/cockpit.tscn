@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://coupup1qkxd5k" path="res://assets/sound_effects/alarms/alarm_siren_warning_01_doubled.mp3" id="8_ii7n3"]
 [ext_resource type="AudioStream" uid="uid://b3icdgyesvmg6" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Down 02.wav" id="8_pyrtv"]
 [ext_resource type="AudioStream" uid="uid://c4m7yy7rhpnd7" path="res://assets/sound_effects/alarms/laser_overheat.mp3" id="8_qsh1d"]
+[ext_resource type="PackedScene" uid="uid://j72fsx8e28wl" path="res://scenes/fighters/x_wing.tscn" id="9_wc1vk"]
 [ext_resource type="AudioStream" uid="uid://jhpmpxlsi807" path="res://assets/sound_effects/ambient_and_loops/sci-fi_vehicle_spaceship_jet_engine_loop3.wav" id="10_vu1bt"]
 [ext_resource type="AudioStream" uid="uid://bemloinmrd1qh" path="res://assets/sound_effects/ambient_and_loops/sci-fi_forcefield_hum_loop_02.wav" id="11_ii7n3"]
 [ext_resource type="AudioStream" uid="uid://ddd7c7nys6lr3" path="res://assets/sound_effects/ambient_and_loops/sci-fi_forcefield_hum_loop_09.wav" id="12_mjrw6"]
@@ -38,6 +39,18 @@ positional_noise = true
 positional_multiplier_y = 0.8
 positional_multiplier_z = 0.0
 metadata/_custom_type_script = "uid://cuffvge5ad4aa"
+
+[sub_resource type="Resource" id="Resource_jfm0c"]
+script = ExtResource("4_pjr0t")
+
+[sub_resource type="Resource" id="Resource_wc1vk"]
+script = ExtResource("5_jfm0c")
+
+[sub_resource type="Resource" id="Resource_yk3qq"]
+script = ExtResource("4_pjr0t")
+
+[sub_resource type="Resource" id="Resource_71pk7"]
+script = ExtResource("5_jfm0c")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c64bt"]
 radius = 6.0
@@ -87,7 +100,7 @@ kill_noise_freq = 3.0
 metadata/_custom_type_script = "uid://cijpmgtiuexxc"
 
 [node name="PCamParent" type="Node3D" parent="." unique_id=20230637]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
 
 [node name="PCam" type="Node3D" parent="PCamParent" unique_id=746897613 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2186508e-06, 0)
@@ -102,6 +115,43 @@ tween_on_load = false
 camera_3d_resource = SubResource("Resource_02yy8")
 up_target = NodePath("../../PCamFollowTargetParent")
 noise = SubResource("Resource_declv")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="DistantThirdPersonPCamParent" type="Node3D" parent="." unique_id=1426471808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 50)
+
+[node name="DistantThirdPersonPCam" type="Node3D" parent="DistantThirdPersonPCamParent" unique_id=810813399 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
+transform = Transform3D(0.9999989, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999989, 0, 0, 0)
+script = ExtResource("3_1x072")
+follow_mode = 2
+follow_target = NodePath("..")
+look_at_mode = 1
+look_at_target = NodePath("../..")
+tween_resource = SubResource("Resource_jfm0c")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_wc1vk")
+up_target = NodePath("../..")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="CloseThirdPersonPCamParent" type="Node3D" parent="." unique_id=1464635982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 30)
+
+[node name="CloseThirdPersonPCam" type="Node3D" parent="CloseThirdPersonPCamParent" unique_id=1157285378 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
+script = ExtResource("3_1x072")
+follow_mode = 2
+follow_target = NodePath("..")
+look_at_mode = 1
+look_at_target = NodePath("../..")
+tween_resource = SubResource("Resource_yk3qq")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_71pk7")
+up_target = NodePath("../..")
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 align_rotation_with_view = Callable()
@@ -123,21 +173,25 @@ shape = SubResource("CapsuleShape3D_c64bt")
 [node name="XWingCockpit" parent="." unique_id=76264614 instance=ExtResource("17_pjr0t")]
 transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 0.029, 0.023, -0.387)
 
+[node name="XWing" parent="." unique_id=2033631315 instance=ExtResource("9_wc1vk")]
+transform = Transform3D(-2.4, 0, -3.6238995e-07, 0, 2.4, 0, 3.6238995e-07, 0, -2.4, 0, -1.8908525, 7.688541)
+visible = false
+
 [node name="Dashboard" parent="." unique_id=582782527 instance=ExtResource("5_0w1fp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, -2)
 visible = false
 
 [node name="LaserTL" type="Node3D" parent="." unique_id=660347305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.14633, 2.545313, -8.407257)
 
 [node name="LaserTR" type="Node3D" parent="." unique_id=1252425772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.150693, 2.545313, -8.407257)
 
 [node name="LaserBL" type="Node3D" parent="." unique_id=2025201883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.64633, -6.3132143, -8.407257)
 
 [node name="LaserBR" type="Node3D" parent="." unique_id=805971046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.650693, -6.3132143, -8.407257)
 
 [node name="LaserCrossPoint" type="Node3D" parent="." unique_id=850534041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -360)

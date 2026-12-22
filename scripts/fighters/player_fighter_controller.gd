@@ -63,9 +63,12 @@ signal damage_taken(health : float, damage : float)
 @export_range(1.0, 10000.0) var targeting_range := 1000.0
 
 @onready var x_wing_cockpit := $XWingCockpit
+@onready var x_wing := $XWing
 @onready var pcam_noise_manager := $PCamNoiseManager
 @onready var pcam_parent := $PCamParent
 @onready var pcam := $PCamParent/PCam
+@onready var distant_third_person_pcam := $DistantThirdPersonPCamParent/DistantThirdPersonPCam
+@onready var close_third_person_pcam := $CloseThirdPersonPCamParent/CloseThirdPersonPCam
 @onready var pcam_follow_target_parent := $PCamFollowTargetParent
 @onready var pcam_follow_target := $PCamFollowTargetParent/PCamFollowTarget
 @onready var laser_tl := $LaserTL
@@ -111,6 +114,7 @@ var current_laser_index := 0
 var laser_indices := {}
 var laser_heat := 0.0
 
+var current_pcam_index := 0
 var pcam_parent_initial_orientation : Basis
 var pcam_follow_target_starting_z := 0.0
 var follow_target_parent_initial_orientation : Basis
@@ -118,6 +122,10 @@ var follow_target_parent_yaw_recenter_tween : Tween
 var follow_target_parent_pitch_recenter_tween : Tween
 var follow_target_parent_roll_recenter_tween : Tween
 var follow_target_parent_throttle_recenter_tween : Tween
+
+const PCAM_INDEX := 0
+const CLOSE_THIRD_PERSON_PCAM_INDEX := 1
+const DISTANT_THIRD_PERSON_PCAM_INDEX := 2
 
 
 func _ready() -> void:
@@ -169,6 +177,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_released("Clear Target"):
 		target_cleared.emit()
+		get_viewport().set_input_as_handled()
+	
+	if event.is_action_released("Switch Camera"):
+		_switch_camera()
 		get_viewport().set_input_as_handled()
 
 
@@ -231,11 +243,11 @@ func _physics_process(delta: float) -> void:
 	throttle = new_throttle
 	var is_boosted = (throttle / max_throttle) * 100 >= throttle_boost_activation_percentage
 	
-	if throttling_up and throttle < max_throttle and (throttle / max_throttle) * 100 >= 55 and throttle_up_sfx_timer.time_left == 0:
+	if throttling_up and throttle < max_throttle and (throttle / max_throttle) * 100 >= 70 and throttle_up_sfx_timer.time_left == 0:
 		throttle_up_sfx_player.play()
 		throttle_up_sfx_timer.start()
 	
-	if throttling_down and throttle > 0 and (throttle / max_throttle) * 100 < 65 and throttle_down_sfx_timer.time_left == 0:
+	if throttling_down and throttle > 0 and (throttle / max_throttle) * 100 < 30 and throttle_down_sfx_timer.time_left == 0:
 		throttle_down_sfx_player.play()
 		throttle_down_sfx_timer.start()
 	
@@ -500,6 +512,34 @@ func _physics_process(delta: float) -> void:
 			# FIXME Figure out a more sophisticated way to get this rotation
 			if velocity.normalized() != Vector3.ZERO:
 				global_transform.basis = global_basis.rotated(velocity.normalized(), collision_rotation)
+
+
+func _switch_camera() -> void:
+	current_pcam_index = 0 if current_pcam_index == 2 else current_pcam_index + 1
+	x_wing_cockpit.visible = current_pcam_index == PCAM_INDEX
+	x_wing.visible = current_pcam_index != PCAM_INDEX
+	
+	# PhantomCamera whines with a bunch of warnings if
+	# you set priority to whatever value it already has
+	match current_pcam_index:
+		PCAM_INDEX:
+			pcam.priority = 1
+			if close_third_person_pcam.priority != 0:
+				close_third_person_pcam.priority = 0
+			if distant_third_person_pcam.priority != 0:
+				distant_third_person_pcam.priority = 0
+		CLOSE_THIRD_PERSON_PCAM_INDEX:
+			close_third_person_pcam.priority = 1
+			if pcam.priority != 0:
+				pcam.priority = 0
+			if distant_third_person_pcam.priority != 0:
+				distant_third_person_pcam.priority = 0
+		_:
+			distant_third_person_pcam.priority = 1
+			if pcam.priority != 0:
+				pcam.priority = 0
+			if close_third_person_pcam.priority != 0:
+				close_third_person_pcam.priority = 0
 
 
 func _spawn_in_laser_bolts() -> void:

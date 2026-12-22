@@ -18,11 +18,18 @@ signal damage_taken(target : Node3D, current : int, max : int, damage : int)
 @export var player : Node3D
 @export var max_health := 300
 @export var laser_scene : PackedScene
+# Jotting down these values since they feel pretty well dialed in right now:
+# base_laser_dmg: 7
+# rear_targeting_aim_assist: 0.95
+# rear_targeting_reaction_delay: 0.2
+# speed: 0.016
+# speed_dist_modifier: 1000
 @export var base_laser_dmg := 5.0
 @export var rear_targeting_aim_assist := 0.5
 @export var rear_targeting_reaction_delay := 0.5
 @export var speed := 30.0
 @export var speed_dist_modifier := 1000.0
+@export var speed_dist_modifier_min_dist := 1000.0
 @export var path_follow : PathFollow3D
 @export var position_smoothness: float = 8.0
 @export var rotation_smoothness: float = 8.0
@@ -50,8 +57,8 @@ var last_delta := 0.0
 
 const OPEN_WINGS_DUR := 1.2
 const OPEN_CAPSULE_POS := Vector3(0,0,-4)
-const OPEN_CAPSULE_RADIUS := 40
-const OPEN_CAPSULE_HEIGHT := 100
+const OPEN_CAPSULE_RADIUS := 50
+const OPEN_CAPSULE_HEIGHT := 120
 
 const CLOSE_WINGS_DUR := 1.5
 const CLOSED_CAPSULE_POS := Vector3.ZERO
@@ -96,6 +103,8 @@ func _physics_process(delta):
 	
 	var dist_to_player = (player.global_position - global_position).length()
 	var dist_modifier = speed_dist_modifier * (1 / dist_to_player)
+		# TODO Figure this out
+		#if dist_to_player >= speed_dist_modifier_min_dist else 1.0
 	path_follow.progress_ratio += delta * speed * dist_modifier
 	global_position = global_position.lerp(path_follow.global_position, 1.0 - exp(-position_smoothness * delta))
 	
@@ -130,7 +139,8 @@ func _can_fire_laser() -> bool:
 	return mesh.can_fire_backwards() \
 		and player_sighted_in_rear \
 		and laser_fire_rate_timer.time_left == 0 \
-		and laser_burst_timer.time_left == 0
+		and laser_burst_timer.time_left == 0 \
+		and health > 0
 
 
 func _fire_laser() -> void:

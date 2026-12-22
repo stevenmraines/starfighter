@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1kc0m7tkitww"]
 
-[ext_resource type="PackedScene" uid="uid://c24c5ly483ky6" path="res://assets/models/fighters/tie.glb" id="1_7pfnf"]
+[ext_resource type="PackedScene" uid="uid://c24c5ly483ky6" path="res://assets/models/fighters/tie_fighter/tie.glb" id="1_7pfnf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7pfnf"]
 albedo_color = Color(0.49803922, 0.49803922, 0.49803922, 1)

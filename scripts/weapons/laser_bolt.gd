@@ -34,7 +34,7 @@ func _ready() -> void:
 	mesh_instance.mesh.radius = 0.2 if is_player_bolt else 0.8
 
 
-func fire(t : Vector3, f : Node3D) -> void:
+func fire(o : Node3D, t : Vector3, f : Node3D) -> void:
 	target_position = t
 	firer = f
 	shapecast.add_exception(firer)
@@ -45,6 +45,8 @@ func fire(t : Vector3, f : Node3D) -> void:
 	var inherited = f.velocity if "velocity" in f else Vector3.ZERO
 	velocity = dir * speed + inherited
 	
+	# TODO Figure out how to fix laser spawn position at high speed, because both this and the inherited velocity stuff ain't cutting it
+	global_position = o.global_position
 	look_at(global_position + velocity)
 	fired = true
 	ttl_timer.start()
