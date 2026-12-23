@@ -138,10 +138,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.650693, -6.3132143, -8.407
 [node name="TieFighter" type="Node3D" parent="LaserSpawnPoints" unique_id=36225180]
 
 [node name="Laser1" type="Node3D" parent="LaserSpawnPoints/TieFighter" unique_id=1577818210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49448776, -1.5281892, -1.315843)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -1.528, -1.316)
 
 [node name="Laser2" type="Node3D" parent="LaserSpawnPoints/TieFighter" unique_id=1847254215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4492495, -1.5281892, -1.315843)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -1.528, -1.316)
 
 [node name="LaserCrossPoint" type="Node3D" parent="." unique_id=850534041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -360)

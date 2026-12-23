@@ -573,6 +573,9 @@ func _spawn_in_laser_bolts() -> void:
 		# FIXME This is gonna be a problem now that we can play as a Tie fighter, depending on what it's used for
 		laser_bolt.is_player_bolt = ship_type == "X-Wing"
 		laser_bolt.visible = false
+		await laser_bolt.ready
+		# TODO Figure this out
+		laser_bolt.get_node("MeshInstance3D").mesh.radius = 0.2 if ship_type == "TIE Fighter" else 0.8
 
 
 func _can_fire_laser() -> bool:
