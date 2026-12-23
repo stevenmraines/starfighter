@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bm8ww1x26xn3r"]
+
+[ext_resource type="PackedScene" uid="uid://3r0iexwxx0he" path="res://assets/models/fighters/tie_fighter_cockpit/tie_fighter_cockpit_version_2_sketchfab_by_michaelega.glb" id="1_3iniq"]
+
+[node name="TIECockpitMesh" unique_id=222857795 instance=ExtResource("1_3iniq")]

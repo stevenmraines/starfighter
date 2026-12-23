@@ -16,7 +16,7 @@ signal return_button_up
 @onready var camera := $Camera3D
 @onready var terrain := $Terrain
 @onready var entities := $Entities
-@onready var player_fighter := $Entities/Cockpit
+@onready var player := $Entities/Player
 @onready var laser_bolts_container := $LaserBoltsContainer
 @onready var collision_fx_container := $CollisionFXContainer
 @onready var targeting_raycast := $TargetingRaycast
@@ -42,7 +42,7 @@ const TARGETABLE_GROUP = "Targetable"
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	throttle_boost_activation_percentage = player_fighter.throttle_boost_activation_percentage
+	throttle_boost_activation_percentage = player.throttle_boost_activation_percentage
 	settings.enemy_behavior_state_changed.connect(_on_settings_enemy_behavior_state_changed)
 	settings.debug_overlay_toggled.connect(_on_settings_debug_overlay_toggled)
 	settings.inversion_toggled.connect(_on_settings_inversion_toggled)
@@ -56,17 +56,17 @@ func _ready() -> void:
 	var targetables = get_tree().get_nodes_in_group(TARGETABLE_GROUP)
 	
 	for node in $Entities.get_children():
-		if "laser_fired" in node and node != player_fighter:
+		if "laser_fired" in node and node != player:
 			node.laser_fired.connect(_on_enemy_laser_fired)
 		
 		if "destroyed" in node:
 			node.destroyed.connect(_on_fighter_destroyed)
 		
 		if "set_player" in node:
-			node.set_player(player_fighter)
+			node.set_player(player)
 		
 		if node is TieFighter:
-			node.set_allies(targetables.filter(func(t): return t != node and t != player_fighter))
+			node.set_allies(targetables.filter(func(t): return t != node and t != player))
 	
 	if ! terrain.visible:
 		for node in terrain.get_children():
@@ -82,8 +82,8 @@ func _ready() -> void:
 		_on_settings_debug_overlay_toggled(true)
 		settings.debug_overlay_button.button_pressed = true
 	
-	player_fighter.invert_x = invert_x
-	player_fighter.invert_y = invert_y
+	player.invert_x = invert_x
+	player.invert_y = invert_y
 	settings.invert_x_button.button_pressed = invert_x
 	settings.invert_y_button.button_pressed = invert_y
 	debug_overlay.get_node("%InvertX").button_pressed = invert_x
@@ -148,7 +148,7 @@ func _refresh_targets() -> void:
 		var y_position = absf(candidate_screen_space_position.y)
 		
 		if behind or x_position > viewport_size.x or y_position > viewport_size.y \
-				or screen_to_candidate_distance > player_fighter.targeting_range:
+				or screen_to_candidate_distance > player.targeting_range:
 			continue
 		
 		targets.append(candidate)
@@ -177,7 +177,7 @@ func _choose_target_from_candidates() -> void:
 	var best_dot := 0.0
 	var viewport_size = get_viewport().get_visible_rect().size
 	var screen_center = Vector2(viewport_size.x / 2, viewport_size.y / 2)
-	var targeting_range = player_fighter.targeting_range
+	var targeting_range = player.targeting_range
 	
 	for candidate in targets:
 		var screen_center_world = camera.project_position(screen_center, 0)
@@ -292,7 +292,7 @@ func _on_fighter_destroyed(fighter : Node3D) -> void:
 	if fighter == target:
 		_on_cockpit_target_cleared()
 	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)
-	player_fighter.pcam_noise_manager.kill(fighter)
+	player.pcam_noise_manager.kill(fighter)
 
 
 func _on_cockpit_damage_taken(health, _damage):
@@ -300,7 +300,7 @@ func _on_cockpit_damage_taken(health, _damage):
 	if health == 0:
 		ui.show_speed_boost_vfx(false)
 		death_sfx_player.play()
-		player_fighter.process_mode = Node.PROCESS_MODE_DISABLED
+		player.process_mode = Node.PROCESS_MODE_DISABLED
 		var timer = get_tree().create_timer(1.2)
 		await timer.timeout
 		process_mode = Node.PROCESS_MODE_DISABLED
@@ -336,14 +336,14 @@ func _on_settings_enemy_behavior_state_changed(state_name : String) -> void:
 
 func _on_settings_debug_overlay_toggled(toggled_on : bool) -> void:
 	debug_overlay.visible = toggled_on
-	player_fighter.x_wing_cockpit.visible = ! toggled_on
+	player.x_wing_cockpit.visible = ! toggled_on
 
 
 func _on_settings_inversion_toggled(x : bool, y : bool) -> void:
 	invert_x = x
 	invert_y = y
-	player_fighter.invert_x = x
-	player_fighter.invert_y = y
+	player.invert_x = x
+	player.invert_y = y
 	debug_overlay.get_node("%InvertX").button_pressed = x
 	debug_overlay.get_node("%InvertY").button_pressed = y
 

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://j72fsx8e28wl"]
+
+[ext_resource type="PackedScene" uid="uid://d1isruxx03fsp" path="res://assets/models/fighters/x_wing/x_wing_fighter_sketchfab_by_heataker.glb" id="1_3hiha"]
+
+[node name="XWing" unique_id=2033631315 instance=ExtResource("1_3hiha")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Foil1_11" parent="Sketchfab_model/root/GLTF_SceneRootNode/S-Foils_28" parent_id_path=PackedInt32Array(1236665824) index="0" unique_id=1510286031]
+transform = Transform3D(0.9659257, -1.4894326e-09, -0.25881928, -0.25881928, -1.1313351e-08, -0.9659257, -1.4894325e-09, 1, -1.131335e-08, 0, 0, 0)
+
+[node name="Foil2_22" parent="Sketchfab_model/root/GLTF_SceneRootNode/S-Foils_28" parent_id_path=PackedInt32Array(1236665824) index="1" unique_id=1429105860]
+transform = Transform3D(0.96592593, 1.3675248e-08, 0.2588186, 0.2588186, -1.03874065e-07, -0.96592593, 1.3675248e-08, 1, -1.03874065e-07, 0, 0, 0)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://djoswh6cnnx75"]
 
 [ext_resource type="PackedScene" uid="uid://dno7hai8hp4wg" path="res://assets/models/fighters/virago/virago_sketchfab_by_daniel.glb" id="1_gsmy8"]
-[ext_resource type="Script" uid="uid://cmcqnrcplpsrk" path="res://scenes/fighters/virago_mesh.gd" id="2_uod3n"]
+[ext_resource type="Script" uid="uid://cmcqnrcplpsrk" path="res://scripts/fighters/virago_mesh.gd" id="2_uod3n"]
 [ext_resource type="Animation" uid="uid://cyo2pxy41yfds" path="res://resources/animations/fighters/virago/close_wings.res" id="3_m8h5y"]
 [ext_resource type="Animation" uid="uid://dt2ca6x4ffmm0" path="res://resources/animations/fighters/virago/open_wings.res" id="4_puav2"]
 
