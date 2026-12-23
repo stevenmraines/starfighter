@@ -1,4 +1,5 @@
 extends CharacterBody3D
+class_name PlayerShipController
 
 signal direction_changed(direction_vector : Vector2)
 signal throttle_changed(percentage_of_max_throttle : float)
@@ -11,7 +12,6 @@ signal target_cleared
 signal damage_taken(health : float, damage : float)
 
 @export var health := 100.0
-@export_enum("X-Wing", "TIE Fighter") var ship_type := "X-Wing"
 
 @export_category("Controls")
 # TODO Rename a bunch of these vars to match these subgroups, and generally just clean up and rename a lot of these vars, shorten things up, etc.
@@ -63,10 +63,6 @@ signal damage_taken(health : float, damage : float)
 @export var laser_cooldown_rate := 2.0
 @export_range(1.0, 10000.0) var targeting_range := 1000.0
 
-@onready var x_wing_fp_mesh := $Meshes/XWing/FirstPersonMesh
-@onready var x_wing_tp_mesh := $Meshes/XWing/ThirdPerson
-@onready var tie_fighter_fp_mesh := $Meshes/TieFighter/FirstPersonMesh
-@onready var tie_fighter_tp_mesh := $Meshes/TieFighter/ThirdPersonMesh
 @onready var pcam_noise_manager := $PCamNoiseManager
 @onready var pcam_parent := $PCamParent
 @onready var pcam := $PCamParent/PCam
@@ -74,12 +70,6 @@ signal damage_taken(health : float, damage : float)
 @onready var close_third_person_pcam := $CloseThirdPersonPCamParent/CloseThirdPersonPCam
 @onready var pcam_follow_target_parent := $PCamFollowTargetParent
 @onready var pcam_follow_target := $PCamFollowTargetParent/PCamFollowTarget
-@onready var x_wing_laser_1 := $LaserSpawnPoints/XWing/Laser1
-@onready var x_wing_laser_2 := $LaserSpawnPoints/XWing/Laser2
-@onready var x_wing_laser_3 := $LaserSpawnPoints/XWing/Laser3
-@onready var x_wing_laser_4 := $LaserSpawnPoints/XWing/Laser4
-@onready var tie_fighter_laser_1 := $LaserSpawnPoints/TieFighter/Laser1
-@onready var tie_fighter_laser_2 := $LaserSpawnPoints/TieFighter/Laser2
 @onready var laser_cross_point := $LaserCrossPoint
 
 # Timers
@@ -129,6 +119,8 @@ var follow_target_parent_yaw_recenter_tween : Tween
 var follow_target_parent_pitch_recenter_tween : Tween
 var follow_target_parent_roll_recenter_tween : Tween
 var follow_target_parent_throttle_recenter_tween : Tween
+var model : GlobalEnums.ShipModel
+var faction : GlobalEnums.Faction
 
 const PCAM_INDEX := 0
 const CLOSE_THIRD_PERSON_PCAM_INDEX := 1
@@ -136,26 +128,6 @@ const DISTANT_THIRD_PERSON_PCAM_INDEX := 2
 
 
 func _ready() -> void:
-	if ship_type == "X-Wing":
-		fp_mesh = x_wing_fp_mesh
-		tp_mesh = x_wing_tp_mesh
-		tie_fighter_fp_mesh.visible = false
-		tie_fighter_tp_mesh.visible = false
-		laser_indices = {
-			0: x_wing_laser_1,
-			1: x_wing_laser_2,
-			2: x_wing_laser_3,
-			3: x_wing_laser_4,
-		}
-	else:
-		fp_mesh = tie_fighter_fp_mesh
-		tp_mesh = tie_fighter_tp_mesh
-		x_wing_fp_mesh.visible = false
-		x_wing_tp_mesh.visible = false
-		laser_indices = {
-			0: tie_fighter_laser_1,
-			1: tie_fighter_laser_2,
-		}
 	fp_mesh.visible = true
 	tp_mesh.visible = false
 	_spawn_in_laser_bolts()
@@ -571,11 +543,12 @@ func _spawn_in_laser_bolts() -> void:
 		var laser_bolt = laser_bolt_scene.instantiate()
 		laser_bolts.append(laser_bolt)
 		# FIXME This is gonna be a problem now that we can play as a Tie fighter, depending on what it's used for
-		laser_bolt.is_player_bolt = ship_type == "X-Wing"
+		laser_bolt.is_player_bolt = faction == GlobalEnums.Faction.REBELS
 		laser_bolt.visible = false
 		await laser_bolt.ready
 		# TODO Figure this out
-		laser_bolt.get_node("MeshInstance3D").mesh.radius = 0.2 if ship_type == "TIE Fighter" else 0.8
+		laser_bolt.get_node("MeshInstance3D").mesh.radius = \
+			0.2 if faction == GlobalEnums.Faction.EMPIRE else 0.8
 
 
 func _can_fire_laser() -> bool:

@@ -16,7 +16,7 @@ signal return_button_up
 @onready var camera := $Camera3D
 @onready var terrain := $Terrain
 @onready var entities := $Entities
-@onready var player := $Entities/Player
+@onready var player_ship_wrapper := $Entities/Player
 @onready var laser_bolts_container := $LaserBoltsContainer
 @onready var collision_fx_container := $CollisionFXContainer
 @onready var targeting_raycast := $TargetingRaycast
@@ -30,6 +30,7 @@ signal return_button_up
 @onready var target_candidate_shader := load("res://shaders/spatial/target_candidate.gdshader")
 @onready var targeted_shader := load("res://shaders/spatial/targeted.gdshader")
 
+var player : PlayerShipController
 var targets := []
 var target : Node3D
 var throttle_boost_activation_percentage : float
@@ -42,6 +43,7 @@ const TARGETABLE_GROUP = "Targetable"
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	player = player_ship_wrapper.player_ship
 	throttle_boost_activation_percentage = player.throttle_boost_activation_percentage
 	settings.enemy_behavior_state_changed.connect(_on_settings_enemy_behavior_state_changed)
 	settings.debug_overlay_toggled.connect(_on_settings_debug_overlay_toggled)

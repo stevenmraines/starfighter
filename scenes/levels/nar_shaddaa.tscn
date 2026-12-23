@@ -5,12 +5,12 @@
 [ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://assets/music/Star Wars V - Hoth Battle soundtrack.mp3" id="2_ttgk8"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_p7rhx"]
 [ext_resource type="AudioStream" uid="uid://dlbixh13arvm7" path="res://assets/music/Top Gun - Danger Zone.mp3" id="4_t3ahp"]
-[ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://scenes/fighters/x_wing_player.tscn" id="4_ttgk8"]
 [ext_resource type="Texture2D" uid="uid://dli7ra0hkd5ri" path="res://resources/laser_overheat_gradient.tres" id="5_qom6q"]
 [ext_resource type="PackedScene" uid="uid://cgksv6lni474f" path="res://scenes/fighters/virago_enemy.tscn" id="5_t3ahp"]
 [ext_resource type="Texture2D" uid="uid://3il707nxxkg4" path="res://assets/models/levels/city_wall_collage.jpg" id="6_qom6q"]
 [ext_resource type="Texture2D" uid="uid://cybb0b0cftwuu" path="res://assets/models/levels/city_wall_collage_emission.jpg" id="7_yxl16"]
 [ext_resource type="PackedScene" uid="uid://bdliodclysjin" path="res://scenes/levels/nar_shaddaa_buildings.tscn" id="8_7lg35"]
+[ext_resource type="PackedScene" uid="uid://dho4iglwoekcj" path="res://scenes/fighters/player_ship_wrapper.tscn" id="8_t3ahp"]
 [ext_resource type="PackedScene" uid="uid://dwj57ggi1ejp" path="res://scenes/levels/bridge.tscn" id="9_00fke"]
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="10_62lvq"]
 [ext_resource type="PackedScene" uid="uid://dmvy8bgalykct" path="res://scenes/ui/boss_info.tscn" id="11_2yajd"]
@@ -101,13 +101,13 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="Entities" type="Node3D" parent="." unique_id=1084814071]
 
-[node name="Player" parent="Entities" unique_id=79140730 instance=ExtResource("4_ttgk8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -284.3253, 3163.4316, 0)
+[node name="Player" parent="Entities" unique_id=1341479339 instance=ExtResource("8_t3ahp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -362.7458, 3044.8955, 0)
 
-[node name="Virago" parent="Entities" unique_id=758697020 node_paths=PackedStringArray("player", "path_follow") instance=ExtResource("5_t3ahp")]
+[node name="Virago" parent="Entities" unique_id=758697020 node_paths=PackedStringArray("player_ship_wrapper", "path_follow") instance=ExtResource("5_t3ahp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468.74933, 3129.474, -1363.1687)
 wings_closed = true
-player = NodePath("../Player")
+player_ship_wrapper = NodePath("../Player")
 base_laser_dmg = 7.0
 rear_targeting_aim_assist = 0.95
 rear_targeting_reaction_delay = 0.2
@@ -208,10 +208,6 @@ bus = &"Sound Effects"
 [connection signal="direction_changed" from="Entities/Player" to="." method="_on_cockpit_direction_changed"]
 [connection signal="laser_fired" from="Entities/Player" to="." method="_on_cockpit_laser_fired"]
 [connection signal="laser_overheat_changed" from="Entities/Player" to="." method="_on_cockpit_laser_overheat_changed"]
-[connection signal="target_cleared" from="Entities/Player" to="." method="_on_cockpit_target_cleared"]
-[connection signal="targeting_button_pressed" from="Entities/Player" to="." method="_on_cockpit_targeting_button_pressed"]
-[connection signal="targeting_button_released" from="Entities/Player" to="." method="_on_cockpit_targeting_button_released"]
-[connection signal="throttle_changed" from="Entities/Player" to="." method="_update_ui_throttle"]
 [connection signal="damage_taken" from="Entities/Virago" to="." method="_on_virago_damage_taken"]
 [connection signal="restart_button_up" from="UI/Main" to="." method="_on_main_restart_button_up"]
 [connection signal="settings_menu_hidden" from="UI/Main" to="." method="_on_main_settings_menu_hidden"]
