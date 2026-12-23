@@ -9,6 +9,7 @@ var chosen_level_scene : PackedScene
 var level : Node3D
 var space_level_button : TextureButton
 var nar_shaddaa_level_button : TextureButton
+var chosen_ship_type := "X-Wing"
 
 
 func _ready() -> void:
@@ -31,6 +32,10 @@ func _start_level(scene : PackedScene) -> void:
 	level = chosen_level_scene.instantiate()
 	level.restart_button_up.connect(_on_level_restart_button_up)
 	level.return_button_up.connect(_on_level_return_button_up)
+	var ship_type_button = level_selection_ui.get_node("%ShipTypeButton")
+	chosen_ship_type = ship_type_button.get_item_text(ship_type_button.selected)
+	var player = level.get_node("Entities/Player")
+	player.ship_type = chosen_ship_type
 	level_selection_ui.visible = false
 	add_child(level)
 

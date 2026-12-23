@@ -53,19 +53,49 @@ theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 150
 theme_override_constants/margin_bottom = 100
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=684603234]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=2021584850]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2021772868]
+layout_mode = 2
+theme_override_constants/margin_left = 75
+theme_override_constants/margin_right = 75
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=1777737179]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1381911836]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Ship Type "
+vertical_alignment = 1
+
+[node name="ShipTypeButton" type="OptionButton" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=554099084]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+allow_reselect = true
+item_count = 2
+popup/item_0/text = "X-Wing"
+popup/item_0/id = 0
+popup/item_1/text = "TIE Fighter"
+popup/item_1/id = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=684603234]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1577990724]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1577990724]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=483710331]
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=483710331]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SpaceButton" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/Control" unique_id=1905544641]
+[node name="SpaceButton" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Control" unique_id=1905544641]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -86,22 +116,22 @@ size_flags_vertical = 4
 texture_normal = ExtResource("2_48dmm")
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2088965107]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2088965107]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Space"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1131099788]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1131099788]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1068756149]
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1068756149]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="NarShaddaaButton" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/Control" unique_id=1936060112]
+[node name="NarShaddaaButton" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/Control" unique_id=1936060112]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -122,7 +152,7 @@ size_flags_vertical = 4
 texture_normal = ExtResource("3_hvilc")
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=120728534]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=120728534]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Nar Shaddaa"

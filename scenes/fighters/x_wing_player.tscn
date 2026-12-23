@@ -5,11 +5,12 @@
 [ext_resource type="Script" uid="uid://cijpmgtiuexxc" path="res://scripts/managers/PCamNoiseManager.gd" id="3_ucfm8"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_uqoiq"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_5cyod"]
+[ext_resource type="PackedScene" uid="uid://bm8ww1x26xn3r" path="res://scenes/fighters/tie_fighter_cockpit_mesh.tscn" id="5_7fprp"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="6_f8o8j"]
+[ext_resource type="PackedScene" uid="uid://f5qwfxxykwsw" path="res://scenes/fighters/tie_fighter_mesh_high_poly.tscn" id="6_ujj7y"]
 [ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="7_b5ltg"]
 [ext_resource type="PackedScene" uid="uid://ght0xjjkhjur" path="res://scenes/fighters/x_wing_cockpit_mesh.tscn" id="8_xe5ac"]
 [ext_resource type="PackedScene" uid="uid://j72fsx8e28wl" path="res://scenes/fighters/x_wing_mesh.tscn" id="9_pfjuj"]
-[ext_resource type="PackedScene" uid="uid://ojfq37qxbyui" path="res://scenes/fighters/x_wing_cockpit_mesh_low_poly.tscn" id="10_awt7l"]
 [ext_resource type="AudioStream" uid="uid://o2o87m5x4fge" path="res://assets/sound_effects/ambient_and_loops/sci-fi_spaceship_background_room_tone_hum_loop_03.wav" id="11_ih2yt"]
 [ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://assets/sound_effects/weapons/sci-fi_weapon_laser_small_03.wav" id="12_8q8ki"]
 [ext_resource type="AudioStream" uid="uid://dk62nu7lx0cue" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Up 03.wav" id="13_qg6m7"]
@@ -23,6 +24,10 @@
 [sub_resource type="Curve" id="Curve_0w1fp"]
 _data = [Vector2(0, 0.3), 0.0, 1.723146, 0, 0, Vector2(0.475, 0.15), -3.4017117, 0.0, 0, 0, Vector2(0.525, 0.15), 0.0, 4.025377, 0, 0, Vector2(1, 0.75162053), 0.05116102, 0.0, 0, 0]
 point_count = 4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c64bt"]
+radius = 6.0
+height = 29.034058
 
 [sub_resource type="Resource" id="Resource_djpw2"]
 script = ExtResource("5_5cyod")
@@ -51,10 +56,6 @@ script = ExtResource("5_5cyod")
 
 [sub_resource type="Resource" id="Resource_71pk7"]
 script = ExtResource("6_f8o8j")
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c64bt"]
-radius = 6.0
-height = 29.034058
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qsh1d"]
 playback_mode = 1
@@ -88,6 +89,62 @@ follow_target_parent_recenter_duration = 0.25
 laser_bolt_scene = ExtResource("2_ujj7y")
 laser_overheat_amount = 2.0
 laser_cooldown_rate = 4.0
+
+[node name="XWingCollisionShape" type="CollisionShape3D" parent="." unique_id=2137486822]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.2793516, -2.6906128)
+shape = SubResource("CapsuleShape3D_c64bt")
+
+[node name="Meshes" type="Node3D" parent="." unique_id=1114531634]
+
+[node name="XWing" type="Node3D" parent="Meshes" unique_id=1276365808]
+
+[node name="FirstPersonMesh" parent="Meshes/XWing" unique_id=76264614 instance=ExtResource("8_xe5ac")]
+transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 0.029, 0.023, -0.387)
+visible = false
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Meshes/XWing/FirstPersonMesh" unique_id=316161545]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.014499972, -0.0115, 0.18317144)
+light_energy = 0.2
+
+[node name="ThirdPerson" parent="Meshes/XWing" unique_id=2033631315 instance=ExtResource("9_pfjuj")]
+transform = Transform3D(-2.4, 0, -3.6238995e-07, 0, 2.4, 0, 3.6238995e-07, 0, -2.4, 0, -1.8908525, 7.688541)
+visible = false
+
+[node name="TieFighter" type="Node3D" parent="Meshes" unique_id=1985563902]
+
+[node name="FirstPersonMesh" parent="Meshes/TieFighter" unique_id=222857795 instance=ExtResource("5_7fprp")]
+transform = Transform3D(-1.5, 0, -2.2649371e-07, 0, 1.5, 0, 2.2649371e-07, 0, -1.5, 0, 0.22987202, 0.3319984)
+
+[node name="ThirdPersonMesh" parent="Meshes/TieFighter" unique_id=1061558353 instance=ExtResource("6_ujj7y")]
+transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 0, -0.10429752, 0.57079816)
+visible = false
+
+[node name="LaserSpawnPoints" type="Node3D" parent="." unique_id=87850683]
+
+[node name="XWing" type="Node3D" parent="LaserSpawnPoints" unique_id=1805507569]
+
+[node name="Laser1" type="Node3D" parent="LaserSpawnPoints/XWing" unique_id=660347305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.14633, 2.545313, -8.407257)
+
+[node name="Laser2" type="Node3D" parent="LaserSpawnPoints/XWing" unique_id=1252425772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.150693, 2.545313, -8.407257)
+
+[node name="Laser3" type="Node3D" parent="LaserSpawnPoints/XWing" unique_id=2025201883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.64633, -6.3132143, -8.407257)
+
+[node name="Laser4" type="Node3D" parent="LaserSpawnPoints/XWing" unique_id=805971046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.650693, -6.3132143, -8.407257)
+
+[node name="TieFighter" type="Node3D" parent="LaserSpawnPoints" unique_id=36225180]
+
+[node name="Laser1" type="Node3D" parent="LaserSpawnPoints/TieFighter" unique_id=1577818210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49448776, -1.5281892, -1.315843)
+
+[node name="Laser2" type="Node3D" parent="LaserSpawnPoints/TieFighter" unique_id=1847254215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4492495, -1.5281892, -1.315843)
+
+[node name="LaserCrossPoint" type="Node3D" parent="." unique_id=850534041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -360)
 
 [node name="PCamNoiseManager" type="Node" parent="." unique_id=378468095 node_paths=PackedStringArray("player", "pcam")]
 script = ExtResource("3_ucfm8")
@@ -164,40 +221,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 
 [node name="PCamLookAtTarget" type="Node3D" parent="." unique_id=2046393965]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, -2)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2137486822]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.2793516, -2.6906128)
-shape = SubResource("CapsuleShape3D_c64bt")
-
-[node name="XWingCockpit" parent="." unique_id=76264614 instance=ExtResource("8_xe5ac")]
-transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 0.029, 0.023, -0.387)
-
-[node name="XWing" parent="." unique_id=2033631315 instance=ExtResource("9_pfjuj")]
-transform = Transform3D(-2.4, 0, -3.6238995e-07, 0, 2.4, 0, 3.6238995e-07, 0, -2.4, 0, -1.8908525, 7.688541)
-visible = false
-
-[node name="Dashboard" parent="." unique_id=582782527 instance=ExtResource("10_awt7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, -2)
-visible = false
-
-[node name="LaserTL" type="Node3D" parent="." unique_id=660347305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.14633, 2.545313, -8.407257)
-
-[node name="LaserTR" type="Node3D" parent="." unique_id=1252425772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.150693, 2.545313, -8.407257)
-
-[node name="LaserBL" type="Node3D" parent="." unique_id=2025201883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.64633, -6.3132143, -8.407257)
-
-[node name="LaserBR" type="Node3D" parent="." unique_id=805971046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.650693, -6.3132143, -8.407257)
-
-[node name="LaserCrossPoint" type="Node3D" parent="." unique_id=850534041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -360)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=316161545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.75334287)
-light_energy = 0.2
 
 [node name="SFXPlayers" type="Node" parent="." unique_id=1397907345]
 

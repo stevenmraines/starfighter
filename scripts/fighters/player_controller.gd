@@ -11,6 +11,7 @@ signal target_cleared
 signal damage_taken(health : float, damage : float)
 
 @export var health := 100.0
+@export_enum("X-Wing", "TIE Fighter") var ship_type := "X-Wing"
 
 @export_category("Controls")
 # TODO Rename a bunch of these vars to match these subgroups, and generally just clean up and rename a lot of these vars, shorten things up, etc.
@@ -62,8 +63,10 @@ signal damage_taken(health : float, damage : float)
 @export var laser_cooldown_rate := 2.0
 @export_range(1.0, 10000.0) var targeting_range := 1000.0
 
-@onready var x_wing_cockpit := $XWingCockpit
-@onready var x_wing := $XWing
+@onready var x_wing_fp_mesh := $Meshes/XWing/FirstPersonMesh
+@onready var x_wing_tp_mesh := $Meshes/XWing/ThirdPerson
+@onready var tie_fighter_fp_mesh := $Meshes/TieFighter/FirstPersonMesh
+@onready var tie_fighter_tp_mesh := $Meshes/TieFighter/ThirdPersonMesh
 @onready var pcam_noise_manager := $PCamNoiseManager
 @onready var pcam_parent := $PCamParent
 @onready var pcam := $PCamParent/PCam
@@ -71,10 +74,12 @@ signal damage_taken(health : float, damage : float)
 @onready var close_third_person_pcam := $CloseThirdPersonPCamParent/CloseThirdPersonPCam
 @onready var pcam_follow_target_parent := $PCamFollowTargetParent
 @onready var pcam_follow_target := $PCamFollowTargetParent/PCamFollowTarget
-@onready var laser_tl := $LaserTL
-@onready var laser_tr := $LaserTR
-@onready var laser_bl := $LaserBL
-@onready var laser_br := $LaserBR
+@onready var x_wing_laser_1 := $LaserSpawnPoints/XWing/Laser1
+@onready var x_wing_laser_2 := $LaserSpawnPoints/XWing/Laser2
+@onready var x_wing_laser_3 := $LaserSpawnPoints/XWing/Laser3
+@onready var x_wing_laser_4 := $LaserSpawnPoints/XWing/Laser4
+@onready var tie_fighter_laser_1 := $LaserSpawnPoints/TieFighter/Laser1
+@onready var tie_fighter_laser_2 := $LaserSpawnPoints/TieFighter/Laser2
 @onready var laser_cross_point := $LaserCrossPoint
 
 # Timers
@@ -114,6 +119,8 @@ var current_laser_index := 0
 var laser_indices := {}
 var laser_heat := 0.0
 
+var fp_mesh : Node3D
+var tp_mesh : Node3D
 var current_pcam_index := 0
 var pcam_parent_initial_orientation : Basis
 var pcam_follow_target_starting_z := 0.0
@@ -129,12 +136,28 @@ const DISTANT_THIRD_PERSON_PCAM_INDEX := 2
 
 
 func _ready() -> void:
-	laser_indices = {
-		0: laser_tl,
-		1: laser_tr,
-		2: laser_bl,
-		3: laser_br,
-	}
+	if ship_type == "X-Wing":
+		fp_mesh = x_wing_fp_mesh
+		tp_mesh = x_wing_tp_mesh
+		tie_fighter_fp_mesh.visible = false
+		tie_fighter_tp_mesh.visible = false
+		laser_indices = {
+			0: x_wing_laser_1,
+			1: x_wing_laser_2,
+			2: x_wing_laser_3,
+			3: x_wing_laser_4,
+		}
+	else:
+		fp_mesh = tie_fighter_fp_mesh
+		tp_mesh = tie_fighter_tp_mesh
+		x_wing_fp_mesh.visible = false
+		x_wing_tp_mesh.visible = false
+		laser_indices = {
+			0: tie_fighter_laser_1,
+			1: tie_fighter_laser_2,
+		}
+	fp_mesh.visible = true
+	tp_mesh.visible = false
 	_spawn_in_laser_bolts()
 	pcam_parent_initial_orientation = pcam_parent.basis
 	follow_target_parent_initial_orientation \
@@ -517,8 +540,8 @@ func _physics_process(delta: float) -> void:
 
 func _switch_camera() -> void:
 	current_pcam_index = 0 if current_pcam_index == 2 else current_pcam_index + 1
-	x_wing_cockpit.visible = current_pcam_index == PCAM_INDEX
-	x_wing.visible = current_pcam_index != PCAM_INDEX
+	fp_mesh.visible = current_pcam_index == PCAM_INDEX
+	tp_mesh.visible = current_pcam_index != PCAM_INDEX
 	
 	# PhantomCamera whines with a bunch of warnings if
 	# you set priority to whatever value it already has
@@ -547,8 +570,8 @@ func _spawn_in_laser_bolts() -> void:
 	for i in range(4):
 		var laser_bolt = laser_bolt_scene.instantiate()
 		laser_bolts.append(laser_bolt)
-		# FIXME Seems like player bolts are red at first and then turn green? Not sure what's up with that
-		laser_bolt.is_player_bolt = true
+		# FIXME This is gonna be a problem now that we can play as a Tie fighter, depending on what it's used for
+		laser_bolt.is_player_bolt = ship_type == "X-Wing"
 		laser_bolt.visible = false
 
 
