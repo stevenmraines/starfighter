@@ -5,13 +5,13 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://gjppyvtfv0qt" path="res://addons/kenney_prototype_textures/orange/texture_01.png" id="2_k0juu"]
 [ext_resource type="Texture2D" uid="uid://b7ynjxheity0w" path="res://assets/skyboxes/space-panorama.png" id="2_q418o"]
-[ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://scenes/fighters/x_wing_player.tscn" id="2_rwgxs"]
 [ext_resource type="AudioStream" uid="uid://p4fg8cfvc5nf" path="res://assets/music/Gaffed Card - Ace Combat 8 Wings of Theve Soundtrack.mp3" id="3_ww4xg"]
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
 [ext_resource type="AudioStream" uid="uid://dlbixh13arvm7" path="res://assets/music/Top Gun - Danger Zone.mp3" id="4_ry7he"]
 [ext_resource type="Texture2D" uid="uid://dli7ra0hkd5ri" path="res://resources/laser_overheat_gradient.tres" id="5_qprh7"]
 [ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://scenes/fighters/tie_fighter_enemy.tscn" id="7_q5onr"]
+[ext_resource type="PackedScene" uid="uid://dho4iglwoekcj" path="res://scenes/fighters/player_ship_wrapper.tscn" id="8_ww4xg"]
 [ext_resource type="AudioStream" uid="uid://cufhbui30ueby" path="res://assets/music/Star Wars V - Hoth Battle soundtrack.mp3" id="9_w7kh3"]
 [ext_resource type="AudioStream" uid="uid://y0k86nxqhjs4" path="res://assets/music/death_theme.wav" id="14_o8fc1"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="15_xo05s"]
@@ -189,7 +189,6 @@ shadow_enabled = true
 [node name="Camera3D" type="Camera3D" parent="." unique_id=938123978]
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000.38, 0)
-top_level = true
 far = 20000.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=272162699]
@@ -200,9 +199,7 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="Entities" type="Node3D" parent="." unique_id=223574119]
 
-[node name="Player" parent="Entities" unique_id=79140730 instance=ExtResource("2_rwgxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
-targeting_range = 3000.0
+[node name="PlayerShipWrapper" parent="Entities" unique_id=1341479339 instance=ExtResource("8_ww4xg")]
 
 [node name="TieFighter" parent="Entities" unique_id=1386573940 instance=ExtResource("7_q5onr")]
 transform = Transform3D(39.999996, 0, 0, 0, 40, 0, 0, 0, 39.999996, 1697, 1843, -2215)
@@ -466,14 +463,14 @@ bus = &"Music"
 stream = SubResource("AudioStreamRandomizer_dss4m")
 bus = &"Sound Effects"
 
-[connection signal="damage_taken" from="Entities/Player" to="." method="_on_cockpit_damage_taken"]
-[connection signal="direction_changed" from="Entities/Player" to="." method="_on_cockpit_direction_changed"]
-[connection signal="laser_fired" from="Entities/Player" to="." method="_on_cockpit_laser_fired"]
-[connection signal="laser_overheat_changed" from="Entities/Player" to="." method="_on_cockpit_laser_overheat_changed"]
-[connection signal="target_cleared" from="Entities/Player" to="." method="_on_cockpit_target_cleared"]
-[connection signal="targeting_button_pressed" from="Entities/Player" to="." method="_on_cockpit_targeting_button_pressed"]
-[connection signal="targeting_button_released" from="Entities/Player" to="." method="_on_cockpit_targeting_button_released"]
-[connection signal="throttle_changed" from="Entities/Player" to="." method="_update_ui_throttle"]
+[connection signal="damage_taken" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_damage_taken"]
+[connection signal="direction_changed" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_direction_changed"]
+[connection signal="laser_fired" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_laser_fired"]
+[connection signal="laser_overheat_changed" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_laser_overheat_changed"]
+[connection signal="target_cleared" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_target_cleared"]
+[connection signal="targeting_button_pressed" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_targeting_button_pressed"]
+[connection signal="targeting_button_released" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_targeting_button_released"]
+[connection signal="throttle_changed" from="Entities/PlayerShipWrapper" to="." method="_update_ui_throttle"]
 [connection signal="timeout" from="Timers/RefreshTargetsTimer" to="." method="_on_refresh_targets_timer_timeout"]
 [connection signal="restart_button_up" from="UI/Main" to="." method="_on_main_restart_button_up"]
 [connection signal="settings_menu_hidden" from="UI/Main" to="." method="_on_main_settings_menu_hidden"]

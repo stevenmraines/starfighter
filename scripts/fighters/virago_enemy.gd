@@ -15,7 +15,7 @@ signal damage_taken(target : Node3D, current : int, max : int, damage : int)
 		
 		mesh.wings_closed = wings_closed
 
-@export var player : Node3D
+@export var player_ship_wrapper : Node3D
 @export var max_health := 300
 @export var laser_scene : PackedScene
 # Jotting down these values since they feel pretty well dialed in right now:
@@ -47,6 +47,7 @@ signal damage_taken(target : Node3D, current : int, max : int, damage : int)
 @onready var laser_burst_timer := $Timers/LaserBurstTimer
 @onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
 
+var player : PlayerShipController
 var health := max_health
 var laser_bolts := []
 var current_laser_index := 0
@@ -71,6 +72,8 @@ const SHOTS_IN_LASER_BURST := 4
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	
+	player = player_ship_wrapper.player_ship
 	
 	health = max_health
 	

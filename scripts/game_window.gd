@@ -34,8 +34,9 @@ func _start_level(scene : PackedScene) -> void:
 	level.return_button_up.connect(_on_level_return_button_up)
 	var ship_type_button = level_selection_ui.get_node("%ShipTypeButton")
 	chosen_ship_type = ship_type_button.get_item_text(ship_type_button.selected)
-	var player = level.get_node("Entities/Player")
-	player.ship_type = chosen_ship_type
+	var model = GlobalEnums.ShipModelText.find_key(chosen_ship_type)
+	var player_ship_wrapper = level.get_node("Entities/Player")
+	player_ship_wrapper.chosen_model = model
 	level_selection_ui.visible = false
 	add_child(level)
 
@@ -49,6 +50,9 @@ func _restart_level() -> void:
 	var new_level = chosen_level_scene.instantiate()
 	new_level.restart_button_up.connect(_on_level_restart_button_up)
 	new_level.return_button_up.connect(_on_level_return_button_up)
+	var model = GlobalEnums.ShipModelText.find_key(chosen_ship_type)
+	var player_ship_wrapper = new_level.get_node("Entities/Player")
+	player_ship_wrapper.chosen_model = model
 	add_child(new_level)
 	level = new_level
 
