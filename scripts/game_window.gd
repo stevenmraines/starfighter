@@ -50,6 +50,9 @@ func _restart_level() -> void:
 	var new_level = chosen_level_scene.instantiate()
 	new_level.restart_button_up.connect(_on_level_restart_button_up)
 	new_level.return_button_up.connect(_on_level_return_button_up)
+	var model = GlobalEnums.ShipModelText.find_key(chosen_ship_type)
+	var player_ship_wrapper = new_level.get_node("Entities/Player")
+	player_ship_wrapper.chosen_model = model
 	add_child(new_level)
 	level = new_level
 
