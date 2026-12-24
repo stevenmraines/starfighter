@@ -4,7 +4,7 @@ class_name PlayerShipController
 signal direction_changed(direction_vector : Vector2)
 signal throttle_changed(percentage_of_max_throttle : float)
 signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
-signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, default_target : Node3D, firer : Node3D)
+signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, default_target : Vector3, firer : Node3D)
 signal targeting_button_pressed
 signal targeting_button_released
 signal target_cleared
@@ -571,7 +571,7 @@ func _fire_laser() -> void:
 	laser_fired.emit( \
 		laser_bolt, \
 		laser_indices[current_laser_index], \
-		laser_cross_point, \
+		laser_cross_point.global_position, \
 		self \
 	)
 	laser_bolt_sfx_player.play()

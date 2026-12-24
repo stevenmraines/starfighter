@@ -58,7 +58,7 @@ func _ready() -> void:
 	var targetables = get_tree().get_nodes_in_group(TARGETABLE_GROUP)
 	
 	for node in $Entities.get_children():
-		if "laser_fired" in node and node != player:
+		if "laser_fired" in node and node != player_ship_wrapper:
 			node.laser_fired.connect(_on_enemy_laser_fired)
 		
 		if "destroyed" in node:
@@ -215,11 +215,11 @@ func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
 		ui.show_speed_boost_vfx(false)
 
 
-func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_target: Node3D, firer: Node3D) -> void:
+func _on_cockpit_laser_fired(laser_bolt: LaserBolt, origin: Node3D, default_target: Vector3, firer: Node3D) -> void:
 	laser_bolts_container.add_child(laser_bolt)
 	laser_bolt.global_position = origin.global_position
 	laser_bolt.hit.connect(_on_laser_bolt_hit)
-	laser_bolt.fire(origin, target.global_position if target else default_target.global_position, firer)
+	laser_bolt.fire(origin, target.global_position if target else default_target, firer)
 
 
 func _on_cockpit_laser_overheat_changed(percentage_of_max_laser_overheat: float) -> void:

@@ -41,7 +41,7 @@ func fire(o : Node3D, t : Vector3, f : Node3D) -> void:
 	
 	# Make laser inherit the firer's velocity so
 	# the player isn't outrunning their own laser bolts
-	var dir = (t - global_position).normalized()
+	var dir = (target_position - global_position).normalized()
 	var inherited = f.velocity if "velocity" in f else Vector3.ZERO
 	velocity = dir * speed + inherited
 	
