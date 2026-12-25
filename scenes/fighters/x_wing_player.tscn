@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://j72fsx8e28wl" path="res://scenes/fighters/x_wing_mesh.tscn" id="9_pfjuj"]
 [ext_resource type="AudioStream" uid="uid://o2o87m5x4fge" path="res://assets/sound_effects/ambient_and_loops/sci-fi_spaceship_background_room_tone_hum_loop_03.wav" id="11_ih2yt"]
 [ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://assets/sound_effects/weapons/sci-fi_weapon_laser_small_03.wav" id="12_8q8ki"]
+[ext_resource type="Resource" uid="uid://e1uxggnep0e" path="res://resources/pcam_noise_settings.tres" id="12_ucfm8"]
 [ext_resource type="AudioStream" uid="uid://dk62nu7lx0cue" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Up 03.wav" id="13_qg6m7"]
 [ext_resource type="AudioStream" uid="uid://b3icdgyesvmg6" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Down 02.wav" id="14_7s1tl"]
 [ext_resource type="AudioStream" uid="uid://coupup1qkxd5k" path="res://assets/sound_effects/alarms/alarm_siren_warning_01_doubled.mp3" id="15_adk4g"]
@@ -147,13 +148,36 @@ pivot_roll_rot_deg = 10.0
 pivot_throttle_distance = 10.0
 metadata/_custom_type_script = "uid://cov7suk7mj3x3"
 
-[node name="PCamNoiseManager" type="Node" parent="PCamManagers" unique_id=378468095 node_paths=PackedStringArray("player", "pcam")]
+[node name="PCamFPNoiseManager" type="Node" parent="PCamManagers" unique_id=378468095 node_paths=PackedStringArray("player", "pcam")]
 script = ExtResource("3_ucfm8")
 player = NodePath("../..")
 pcam = NodePath("../../PCamParent/PCam")
 hit_noise_amp = 20.0
 hit_noise_freq = 3.0
+kill_noise_dist = 60.0
 kill_noise_amp = 20.0
+kill_noise_freq = 3.0
+metadata/_custom_type_script = "uid://cijpmgtiuexxc"
+
+[node name="PCamTPDNoiseManager" type="Node" parent="PCamManagers" unique_id=702269647 node_paths=PackedStringArray("player", "pcam")]
+script = ExtResource("3_ucfm8")
+player = NodePath("../..")
+pcam = NodePath("../../DistantThirdPersonPCamParent/DistantThirdPersonPCam")
+hit_noise_amp = 20.0
+hit_noise_freq = 3.0
+kill_noise_dist = 60.0
+kill_noise_amp = 10.0
+kill_noise_freq = 3.0
+metadata/_custom_type_script = "uid://cijpmgtiuexxc"
+
+[node name="PCamTPCNoiseManager" type="Node" parent="PCamManagers" unique_id=345382737 node_paths=PackedStringArray("player", "pcam")]
+script = ExtResource("3_ucfm8")
+player = NodePath("../..")
+pcam = NodePath("../../CloseThirdPersonPCamParent/CloseThirdPersonPCam")
+hit_noise_amp = 20.0
+hit_noise_freq = 3.0
+kill_noise_dist = 60.0
+kill_noise_amp = 10.0
 kill_noise_freq = 3.0
 metadata/_custom_type_script = "uid://cijpmgtiuexxc"
 
@@ -190,6 +214,7 @@ tween_resource = SubResource("Resource_jfm0c")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_wc1vk")
 up_target = NodePath("../../PCamTPFollowTargetParent")
+noise = ExtResource("12_ucfm8")
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 align_rotation_with_view = Callable()
@@ -208,6 +233,7 @@ tween_resource = SubResource("Resource_yk3qq")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_71pk7")
 up_target = NodePath("../../PCamTPFollowTargetParent")
+noise = ExtResource("12_ucfm8")
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 align_rotation_with_view = Callable()

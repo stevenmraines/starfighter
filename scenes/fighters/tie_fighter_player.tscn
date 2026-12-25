@@ -10,8 +10,8 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="7_q5fwy"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="8_7c1fq"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="9_rms3g"]
-[ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="10_fdjv1"]
 [ext_resource type="AudioStream" uid="uid://o2o87m5x4fge" path="res://assets/sound_effects/ambient_and_loops/sci-fi_spaceship_background_room_tone_hum_loop_03.wav" id="11_awuyi"]
+[ext_resource type="Resource" uid="uid://e1uxggnep0e" path="res://resources/pcam_noise_settings.tres" id="11_m3hf3"]
 [ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://assets/sound_effects/weapons/sci-fi_weapon_laser_small_03.wav" id="12_qu7qu"]
 [ext_resource type="AudioStream" uid="uid://dk62nu7lx0cue" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Up 03.wav" id="13_gmwnv"]
 [ext_resource type="AudioStream" uid="uid://b3icdgyesvmg6" path="res://assets/sound_effects/tech_chargers/TECH CHARGER Power Down 02.wav" id="14_gv4vq"]
@@ -31,15 +31,6 @@ script = ExtResource("8_7c1fq")
 [sub_resource type="Resource" id="Resource_kjnho"]
 script = ExtResource("9_rms3g")
 far = 20000.0
-
-[sub_resource type="Resource" id="Resource_xfx67"]
-script = ExtResource("10_fdjv1")
-amplitude = 0.0
-rotational_noise = false
-positional_noise = true
-positional_multiplier_y = 0.8
-positional_multiplier_z = 0.0
-metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 
 [sub_resource type="Resource" id="Resource_yeicb"]
 script = ExtResource("8_7c1fq")
@@ -134,13 +125,36 @@ pivot_roll_rot_deg = 10.0
 pivot_throttle_distance = 10.0
 metadata/_custom_type_script = "uid://cov7suk7mj3x3"
 
-[node name="PCamNoiseManager" type="Node" parent="PCamManagers" unique_id=1846067175 node_paths=PackedStringArray("player", "pcam")]
+[node name="PCamFPNoiseManager" type="Node" parent="PCamManagers" unique_id=1846067175 node_paths=PackedStringArray("player", "pcam")]
 script = ExtResource("6_0ne10")
 player = NodePath("../..")
 pcam = NodePath("../../PCamParent/PCam")
 hit_noise_amp = 20.0
 hit_noise_freq = 3.0
+kill_noise_dist = 60.0
 kill_noise_amp = 20.0
+kill_noise_freq = 3.0
+metadata/_custom_type_script = "uid://cijpmgtiuexxc"
+
+[node name="PCamTPDNoiseManager" type="Node" parent="PCamManagers" unique_id=1981494449 node_paths=PackedStringArray("player", "pcam")]
+script = ExtResource("6_0ne10")
+player = NodePath("../..")
+pcam = NodePath("../../DistantThirdPersonPCamParent/DistantThirdPersonPCam")
+hit_noise_amp = 20.0
+hit_noise_freq = 3.0
+kill_noise_dist = 60.0
+kill_noise_amp = 10.0
+kill_noise_freq = 3.0
+metadata/_custom_type_script = "uid://cijpmgtiuexxc"
+
+[node name="PCamTPCNoiseManager" type="Node" parent="PCamManagers" unique_id=1315383239 node_paths=PackedStringArray("player", "pcam")]
+script = ExtResource("6_0ne10")
+player = NodePath("../..")
+pcam = NodePath("../../CloseThirdPersonPCamParent/CloseThirdPersonPCam")
+hit_noise_amp = 20.0
+hit_noise_freq = 3.0
+kill_noise_dist = 60.0
+kill_noise_amp = 10.0
 kill_noise_freq = 3.0
 metadata/_custom_type_script = "uid://cijpmgtiuexxc"
 
@@ -158,7 +172,7 @@ tween_resource = SubResource("Resource_c3trc")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_kjnho")
 up_target = NodePath("../../PCamFPFollowTargetParent")
-noise = SubResource("Resource_xfx67")
+noise = ExtResource("11_m3hf3")
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 align_rotation_with_view = Callable()
@@ -178,6 +192,7 @@ tween_resource = SubResource("Resource_yeicb")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_fj54i")
 up_target = NodePath("../../PCamTPFollowTargetParent")
+noise = ExtResource("11_m3hf3")
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 align_rotation_with_view = Callable()
@@ -196,6 +211,7 @@ tween_resource = SubResource("Resource_5cqg5")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_1nced")
 up_target = NodePath("../../PCamTPFollowTargetParent")
+noise = ExtResource("11_m3hf3")
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 align_rotation_with_view = Callable()

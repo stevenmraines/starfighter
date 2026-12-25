@@ -294,7 +294,9 @@ func _on_fighter_destroyed(fighter : Node3D) -> void:
 	if fighter == target:
 		_on_cockpit_target_cleared()
 	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)
-	player.pcam_noise_manager.kill(fighter)
+	player.pcam_fp_noise_manager.kill(fighter)
+	player.pcam_tpd_noise_manager.kill(fighter)
+	player.pcam_tpc_noise_manager.kill(fighter)
 
 
 func _on_cockpit_damage_taken(health, _damage):

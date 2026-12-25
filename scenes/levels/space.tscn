@@ -189,6 +189,7 @@ shadow_enabled = true
 [node name="Camera3D" type="Camera3D" parent="." unique_id=938123978]
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000.38, 0)
+top_level = true
 far = 20000.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=272162699]
@@ -199,7 +200,7 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="Entities" type="Node3D" parent="." unique_id=223574119]
 
-[node name="PlayerShipWrapper" parent="Entities" unique_id=1341479339 instance=ExtResource("8_ww4xg")]
+[node name="Player" parent="Entities" unique_id=1341479339 instance=ExtResource("8_ww4xg")]
 
 [node name="TieFighter" parent="Entities" unique_id=1386573940 instance=ExtResource("7_q5onr")]
 transform = Transform3D(39.999996, 0, 0, 0, 40, 0, 0, 0, 39.999996, 1697, 1843, -2215)
@@ -463,14 +464,14 @@ bus = &"Music"
 stream = SubResource("AudioStreamRandomizer_dss4m")
 bus = &"Sound Effects"
 
-[connection signal="damage_taken" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_damage_taken"]
-[connection signal="direction_changed" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_direction_changed"]
-[connection signal="laser_fired" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_laser_fired"]
-[connection signal="laser_overheat_changed" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_laser_overheat_changed"]
-[connection signal="target_cleared" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_target_cleared"]
-[connection signal="targeting_button_pressed" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_targeting_button_pressed"]
-[connection signal="targeting_button_released" from="Entities/PlayerShipWrapper" to="." method="_on_cockpit_targeting_button_released"]
-[connection signal="throttle_changed" from="Entities/PlayerShipWrapper" to="." method="_update_ui_throttle"]
+[connection signal="damage_taken" from="Entities/Player" to="." method="_on_cockpit_damage_taken"]
+[connection signal="direction_changed" from="Entities/Player" to="." method="_on_cockpit_direction_changed"]
+[connection signal="laser_fired" from="Entities/Player" to="." method="_on_cockpit_laser_fired"]
+[connection signal="laser_overheat_changed" from="Entities/Player" to="." method="_on_cockpit_laser_overheat_changed"]
+[connection signal="target_cleared" from="Entities/Player" to="." method="_on_cockpit_target_cleared"]
+[connection signal="targeting_button_pressed" from="Entities/Player" to="." method="_on_cockpit_targeting_button_pressed"]
+[connection signal="targeting_button_released" from="Entities/Player" to="." method="_on_cockpit_targeting_button_released"]
+[connection signal="throttle_changed" from="Entities/Player" to="." method="_update_ui_throttle"]
 [connection signal="timeout" from="Timers/RefreshTargetsTimer" to="." method="_on_refresh_targets_timer_timeout"]
 [connection signal="restart_button_up" from="UI/Main" to="." method="_on_main_restart_button_up"]
 [connection signal="settings_menu_hidden" from="UI/Main" to="." method="_on_main_settings_menu_hidden"]

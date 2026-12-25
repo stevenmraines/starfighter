@@ -63,10 +63,12 @@ signal damage_taken(health : float, damage : float)
 @export var laser_cooldown_rate := 2.0
 @export_range(1.0, 10000.0) var targeting_range := 1000.0
 
-@onready var pcam_noise_manager := $PCamManagers/PCamNoiseManager
 @onready var pcam_fp_centrifugal_force_manager := $PCamManagers/PCamFPCentrifugalForceManager
 @onready var pcam_tpd_centrifugal_force_manager := $PCamManagers/PCamTPDCentrifugalForceManager
 @onready var pcam_tpc_centrifugal_force_manager := $PCamManagers/PCamTPCCentrifugalForceManager
+@onready var pcam_fp_noise_manager := $PCamManagers/PCamFPNoiseManager
+@onready var pcam_tpd_noise_manager := $PCamManagers/PCamTPDNoiseManager
+@onready var pcam_tpc_noise_manager := $PCamManagers/PCamTPCNoiseManager
 @onready var pcam_parent := $PCamParent
 @onready var pcam := $PCamParent/PCam
 @onready var distant_third_person_pcam := $DistantThirdPersonPCamParent/DistantThirdPersonPCam
@@ -252,7 +254,9 @@ func _physics_process(delta: float) -> void:
 	pcam_tpd_centrifugal_force_manager.change_speed(throttle, max_throttle, delta)
 	pcam_tpc_centrifugal_force_manager.change_speed(throttle, max_throttle, delta)
 	
-	pcam_noise_manager.change_speed(throttle, is_boosted)
+	pcam_fp_noise_manager.change_speed(throttle, is_boosted)
+	pcam_tpd_noise_manager.change_speed(throttle, is_boosted)
+	pcam_tpc_noise_manager.change_speed(throttle, is_boosted)
 	
 	############################################################################
 	# HANDLE ROLL
@@ -412,7 +416,9 @@ func _physics_process(delta: float) -> void:
 			var collision_speed = velocity.length() * delta
 			var adj_collision_dmg = collision_damage * collision_speed
 			_apply_damage_to_health(adj_collision_dmg)
-			pcam_noise_manager.hit(adj_collision_dmg)
+			pcam_fp_noise_manager.hit(adj_collision_dmg)
+			pcam_tpd_noise_manager.hit(adj_collision_dmg)
+			pcam_tpc_noise_manager.hit(adj_collision_dmg)
 			var normal = collisions.get_normal(i)
 			var collision_rotation = deg_to_rad(90) * delta * collision_speed
 			velocity = velocity.bounce(normal)
@@ -508,7 +514,9 @@ func _apply_damage_to_health(damage : float) -> void:
 
 func take_weapon_damage(weapon : Object, _collider : Object, _shape : CollisionShape3D, _normal : Vector3, _collision_point : Vector3) -> void:
 	_apply_damage_to_health(weapon.base_damage)
-	pcam_noise_manager.hit(weapon.base_damage)
+	pcam_fp_noise_manager.hit(weapon.base_damage)
+	pcam_tpd_noise_manager.hit(weapon.base_damage)
+	pcam_tpc_noise_manager.hit(weapon.base_damage)
 
 
 func _is_free_look_active() -> bool:
