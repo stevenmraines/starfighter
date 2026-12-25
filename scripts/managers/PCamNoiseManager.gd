@@ -2,7 +2,7 @@ extends Node
 # TODO A class like this may be nice for the player pitch, yaw, roll, and throttle tween stuff
 class_name PCamNoiseManager
 
-@export var player : Node3D
+@export var player : PlayerShipController
 @export var pcam : PhantomCamera3D
 @export_category("Stop")
 @export var stop_dur := 0.3

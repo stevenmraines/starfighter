@@ -63,13 +63,16 @@ signal damage_taken(health : float, damage : float)
 @export var laser_cooldown_rate := 2.0
 @export_range(1.0, 10000.0) var targeting_range := 1000.0
 
-@onready var pcam_noise_manager := $PCamNoiseManager
+@onready var pcam_noise_manager := $PCamManagers/PCamNoiseManager
+@onready var pcam_fp_centrifugal_force_manager := $PCamManagers/PCamFPCentrifugalForceManager
+@onready var pcam_tpd_centrifugal_force_manager := $PCamManagers/PCamTPDCentrifugalForceManager
+@onready var pcam_tpc_centrifugal_force_manager := $PCamManagers/PCamTPCCentrifugalForceManager
 @onready var pcam_parent := $PCamParent
 @onready var pcam := $PCamParent/PCam
 @onready var distant_third_person_pcam := $DistantThirdPersonPCamParent/DistantThirdPersonPCam
 @onready var close_third_person_pcam := $CloseThirdPersonPCamParent/CloseThirdPersonPCam
-@onready var pcam_follow_target_parent := $PCamFollowTargetParent
-@onready var pcam_follow_target := $PCamFollowTargetParent/PCamFollowTarget
+@onready var pcam_fp_follow_target_parent := $PCamFPFollowTargetParent
+@onready var pcam_fp_follow_target := $PCamFPFollowTargetParent/PCamFPFollowTarget
 @onready var laser_cross_point := $LaserCrossPoint
 
 # Timers
@@ -113,12 +116,6 @@ var fp_mesh : Node3D
 var tp_mesh : Node3D
 var current_pcam_index := 0
 var pcam_parent_initial_orientation : Basis
-var pcam_follow_target_starting_z := 0.0
-var follow_target_parent_initial_orientation : Basis
-var follow_target_parent_yaw_recenter_tween : Tween
-var follow_target_parent_pitch_recenter_tween : Tween
-var follow_target_parent_roll_recenter_tween : Tween
-var follow_target_parent_throttle_recenter_tween : Tween
 var model : GlobalEnums.ShipModel
 var faction : GlobalEnums.Faction
 
@@ -132,9 +129,6 @@ func _ready() -> void:
 	tp_mesh.visible = false
 	_spawn_in_laser_bolts()
 	pcam_parent_initial_orientation = pcam_parent.basis
-	follow_target_parent_initial_orientation \
-		= pcam_follow_target_parent.basis
-	pcam_follow_target_starting_z = pcam_follow_target.position.z
 
 
 func _input(event : InputEvent) -> void:
@@ -254,29 +248,9 @@ func _physics_process(delta: float) -> void:
 	if throttling_down and ! is_boosted and boost_sfx_player.playing:
 		Util.fade_out_volume(boost_sfx_player, Tween.TRANS_LINEAR, Tween.EASE_OUT, 1.5)
 	
-	if throttle != 0:
-		if follow_target_parent_throttle_recenter_tween \
-				and follow_target_parent_throttle_recenter_tween.is_valid():
-			follow_target_parent_throttle_recenter_tween.kill()
-			follow_target_parent_throttle_recenter_tween = null
-		
-		var new_z_pos = pcam_follow_target_starting_z + clampf( \
-			(throttle / 100) * delta, \
-			0.0, \
-			follow_target_parent_throttle_distance \
-		)
-		
-		pcam_follow_target.position.z = new_z_pos
-	elif not (follow_target_parent_throttle_recenter_tween \
-			and follow_target_parent_throttle_recenter_tween.is_valid()):
-		follow_target_parent_throttle_recenter_tween = create_tween()
-		
-		follow_target_parent_throttle_recenter_tween.tween_property( \
-			pcam_follow_target, \
-			"position:z", \
-			pcam_follow_target_starting_z, \
-			follow_target_parent_recenter_duration \
-		)
+	pcam_fp_centrifugal_force_manager.change_speed(throttle, max_throttle, delta)
+	pcam_tpd_centrifugal_force_manager.change_speed(throttle, max_throttle, delta)
+	pcam_tpc_centrifugal_force_manager.change_speed(throttle, max_throttle, delta)
 	
 	pcam_noise_manager.change_speed(throttle, is_boosted)
 	
@@ -289,30 +263,9 @@ func _physics_process(delta: float) -> void:
 	var roll_rotation = delta * roll_speed * roll_direction
 	global_transform.basis = global_basis.rotated(roll_axis, roll_rotation)
 	
-	if roll_rotation != 0:
-		if follow_target_parent_roll_recenter_tween \
-				and follow_target_parent_roll_recenter_tween.is_valid():
-			follow_target_parent_roll_recenter_tween.kill()
-			follow_target_parent_roll_recenter_tween = null
-		
-		var current_roll_deg := rad_to_deg(pcam_follow_target_parent.rotation.z)
-		var new_roll_deg := clampf(
-			current_roll_deg + rad_to_deg(roll_rotation),
-			-follow_target_parent_roll_rot_deg,
-			follow_target_parent_roll_rot_deg
-		)
-		
-		pcam_follow_target_parent.rotation.z = deg_to_rad(new_roll_deg)
-	elif not (follow_target_parent_roll_recenter_tween \
-			and follow_target_parent_roll_recenter_tween.is_valid()):
-		follow_target_parent_roll_recenter_tween = create_tween()
-		
-		follow_target_parent_roll_recenter_tween.tween_property( \
-			pcam_follow_target_parent, \
-			"rotation:z", \
-			0.0, \
-			follow_target_parent_recenter_duration \
-		)
+	pcam_fp_centrifugal_force_manager.change_roll(roll_rotation, delta)
+	pcam_tpd_centrifugal_force_manager.change_roll(roll_rotation, delta)
+	pcam_tpc_centrifugal_force_manager.change_roll(roll_rotation, delta)
 	
 	# TODO Uncomment all of this when I get it working
 	#if roll_direction != 0:
@@ -372,30 +325,9 @@ func _physics_process(delta: float) -> void:
 	var pitch_rotation = delta * -direction_vector.y * (1 / pitch_speed)
 	global_basis = global_basis.rotated(pitch_axis, pitch_rotation)
 	
-	if pitch_rotation != 0:
-		if follow_target_parent_pitch_recenter_tween \
-				and follow_target_parent_pitch_recenter_tween.is_valid():
-			follow_target_parent_pitch_recenter_tween.kill()
-			follow_target_parent_pitch_recenter_tween = null
-		
-		var current_pitch_deg := rad_to_deg(pcam_follow_target_parent.rotation.x)
-		var new_pitch_deg := clampf(
-			current_pitch_deg + rad_to_deg(pitch_rotation),
-			-follow_target_parent_pitch_rot_deg,
-			follow_target_parent_pitch_rot_deg
-		)
-		
-		pcam_follow_target_parent.rotation.x = deg_to_rad(new_pitch_deg)
-	elif not (follow_target_parent_pitch_recenter_tween \
-			and follow_target_parent_pitch_recenter_tween.is_valid()):
-		follow_target_parent_pitch_recenter_tween = create_tween()
-		
-		follow_target_parent_pitch_recenter_tween.tween_property( \
-			pcam_follow_target_parent, \
-			"rotation:x", \
-			0.0, \
-			follow_target_parent_recenter_duration \
-		)
+	pcam_fp_centrifugal_force_manager.change_pitch(pitch_rotation, delta)
+	pcam_tpd_centrifugal_force_manager.change_pitch(pitch_rotation, delta)
+	pcam_tpc_centrifugal_force_manager.change_pitch(pitch_rotation, delta)
 	
 	# TODO Add yaw_decay_speed, or do this some other way
 	mouse_movement.x *= 1 / pitch_decay_speed
@@ -407,30 +339,9 @@ func _physics_process(delta: float) -> void:
 	var yaw_rotation = delta * yaw_speed * -direction_vector.x
 	global_basis = global_basis.rotated(yaw_axis, yaw_rotation)
 	
-	if yaw_rotation != 0:
-		if follow_target_parent_yaw_recenter_tween \
-				and follow_target_parent_yaw_recenter_tween.is_valid():
-			follow_target_parent_yaw_recenter_tween.kill()
-			follow_target_parent_yaw_recenter_tween = null
-		
-		var current_deg := rad_to_deg(pcam_follow_target_parent.rotation.y)
-		var new_deg := clampf(
-			current_deg + rad_to_deg(yaw_rotation),
-			-follow_target_parent_yaw_rot_deg,
-			follow_target_parent_yaw_rot_deg
-		)
-		
-		pcam_follow_target_parent.rotation.y = deg_to_rad(new_deg)
-	elif not (follow_target_parent_yaw_recenter_tween \
-			and follow_target_parent_yaw_recenter_tween.is_valid()):
-		follow_target_parent_yaw_recenter_tween = create_tween()
-		
-		follow_target_parent_yaw_recenter_tween.tween_property( \
-			pcam_follow_target_parent, \
-			"rotation:y", \
-			0.0, \
-			follow_target_parent_recenter_duration \
-		)
+	pcam_fp_centrifugal_force_manager.change_yaw(yaw_rotation, delta)
+	pcam_tpd_centrifugal_force_manager.change_yaw(yaw_rotation, delta)
+	pcam_tpc_centrifugal_force_manager.change_yaw(yaw_rotation, delta)
 	
 	#var pitch_axis = global_basis.x
 	#var pitch_direction = -1 * mouse_movement.y if ! invert_y else mouse_movement.y
