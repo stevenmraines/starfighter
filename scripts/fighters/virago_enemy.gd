@@ -276,14 +276,12 @@ func open_wings() -> void:
 		)
 
 
-func apply_material(_mat : ShaderMaterial) -> void:
-	pass
-	#cockpit_mesh.get_surface_override_material(0).next_pass = mat
+func apply_material(mat : Material) -> void:
+	mesh.apply_material(mat)
 
 
 func clear_material() -> void:
-	pass
-	#cockpit_mesh.get_surface_override_material(0).next_pass = null
+	mesh.clear_material()
 
 
 func take_weapon_damage(weapon : Object, _collider : Object, _shape : CollisionShape3D, _normal : Vector3, _collision_point : Vector3) -> void:

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="4_k0juu"]
 [ext_resource type="AudioStream" uid="uid://dlbixh13arvm7" path="res://assets/music/Top Gun - Danger Zone.mp3" id="4_ry7he"]
 [ext_resource type="Texture2D" uid="uid://dli7ra0hkd5ri" path="res://resources/laser_overheat_gradient.tres" id="5_qprh7"]
+[ext_resource type="Script" uid="uid://b62s5bmh5yvvq" path="res://scripts/managers/EnemyManager.gd" id="6_ry7he"]
 [ext_resource type="Texture2D" uid="uid://43uoese53r6m" path="res://addons/kenney_prototype_textures/purple/texture_11.png" id="7_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://dhu0l1qt37ndf" path="res://scenes/fighters/tie_fighter_enemy.tscn" id="7_q5onr"]
 [ext_resource type="PackedScene" uid="uid://dho4iglwoekcj" path="res://scenes/fighters/player_ship_wrapper.tscn" id="8_ww4xg"]
@@ -198,17 +199,25 @@ process_physics_priority = 300
 script = ExtResource("2_e3hyu")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
+[node name="Managers" type="Node" parent="." unique_id=479364800]
+
+[node name="EnemyManager" type="Node" parent="Managers" unique_id=2117369597 node_paths=PackedStringArray("player_ship_wrapper", "enemies")]
+script = ExtResource("6_ry7he")
+player_ship_wrapper = NodePath("../../Entities/Player")
+enemies = [NodePath("../../Entities/TieFighterRed"), NodePath("../../Entities/TieFighterGreen"), NodePath("../../Entities/TieFighterBlue")]
+metadata/_custom_type_script = "uid://b62s5bmh5yvvq"
+
 [node name="Entities" type="Node3D" parent="." unique_id=223574119]
 
 [node name="Player" parent="Entities" unique_id=1341479339 instance=ExtResource("8_ww4xg")]
 
-[node name="TieFighter" parent="Entities" unique_id=1386573940 instance=ExtResource("7_q5onr")]
+[node name="TieFighterRed" parent="Entities" unique_id=1386573940 instance=ExtResource("7_q5onr")]
 transform = Transform3D(39.999996, 0, 0, 0, 40, 0, 0, 0, 39.999996, 1697, 1843, -2215)
 
-[node name="TieFighter2" parent="Entities" unique_id=1108574117 instance=ExtResource("7_q5onr")]
+[node name="TieFighterGreen" parent="Entities" unique_id=1108574117 instance=ExtResource("7_q5onr")]
 transform = Transform3D(39.999992, 0, 0, 0, 40, 0, 0, 0, 39.999992, 47, 936, -3897)
 
-[node name="TieFighter3" parent="Entities" unique_id=626858525 instance=ExtResource("7_q5onr")]
+[node name="TieFighterBlue" parent="Entities" unique_id=626858525 instance=ExtResource("7_q5onr")]
 transform = Transform3D(40, 0, 0, 0, 40.000004, 0, 0, 0, 40, 5750, 355, 38)
 
 [node name="LaserBoltsContainer" type="Node3D" parent="." unique_id=1070767696]
@@ -469,7 +478,6 @@ bus = &"Sound Effects"
 [connection signal="laser_fired" from="Entities/Player" to="." method="_on_cockpit_laser_fired"]
 [connection signal="laser_overheat_changed" from="Entities/Player" to="." method="_on_cockpit_laser_overheat_changed"]
 [connection signal="target_cleared" from="Entities/Player" to="." method="_on_cockpit_target_cleared"]
-[connection signal="targeting_button_pressed" from="Entities/Player" to="." method="_on_cockpit_targeting_button_pressed"]
 [connection signal="targeting_button_released" from="Entities/Player" to="." method="_on_cockpit_targeting_button_released"]
 [connection signal="throttle_changed" from="Entities/Player" to="." method="_update_ui_throttle"]
 [connection signal="timeout" from="Timers/RefreshTargetsTimer" to="." method="_on_refresh_targets_timer_timeout"]

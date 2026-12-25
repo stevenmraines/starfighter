@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dhu0l1qt37ndf"]
 
 [ext_resource type="Script" uid="uid://cqbnehpcvp7tu" path="res://scripts/fighters/tie_fighter_enemy.gd" id="1_py6ix"]
-[ext_resource type="PackedScene" uid="uid://c1kc0m7tkitww" path="res://scenes/fighters/tie_fighter_mesh_low_poly.tscn" id="1_sqail"]
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_7s5ad"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="3_2otqw"]
 [ext_resource type="PackedScene" uid="uid://f5qwfxxykwsw" path="res://scenes/fighters/tie_fighter_mesh_high_poly.tscn" id="4_4gysd"]
@@ -88,13 +87,11 @@ transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 0, 0)
 collision_layer = 9
 collision_mask = 15
 script = ExtResource("1_py6ix")
+state = 0
 speed = 1250.0
 ally_min_distance = 500.0
 max_wander_distance = 15000.0
 laser_bolt_scene = ExtResource("2_7s5ad")
-
-[node name="Mesh" parent="." unique_id=1761659965 instance=ExtResource("1_sqail")]
-visible = false
 
 [node name="TIE" parent="." unique_id=1061558353 instance=ExtResource("4_4gysd")]
 transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, 0, 0, 0)
@@ -148,5 +145,3 @@ one_shot = true
 libraries/ = SubResource("AnimationLibrary_a7384")
 
 [connection signal="timeout" from="Timers/TargetPositionUpdateTimer" to="." method="_on_target_position_update_timer_timeout"]
-
-[editable path="Mesh"]

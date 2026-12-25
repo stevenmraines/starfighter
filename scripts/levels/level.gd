@@ -15,6 +15,7 @@ signal return_button_up
 
 @onready var camera := $Camera3D
 @onready var terrain := $Terrain
+@onready var enemy_manager := $Managers/EnemyManager
 @onready var entities := $Entities
 @onready var player_ship_wrapper := $Entities/Player
 @onready var laser_bolts_container := $LaserBoltsContainer
@@ -118,6 +119,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _process(_delta: float) -> void:
+	# FIXME Eh, put this back the way it was I guess
+	if Input.is_action_just_pressed("Target Ahead"):
+		_on_cockpit_targeting_button_pressed()
+
+
 func _physics_process(_delta):
 	ui.update_enemy_direction_icons(get_tree().get_nodes_in_group(TARGETABLE_GROUP), camera)
 
@@ -203,6 +210,7 @@ func _choose_target_from_candidates() -> void:
 	
 	if candidate_with_best_dot:
 		target = candidate_with_best_dot
+		enemy_manager.enemy_targeted = target
 
 
 func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
@@ -251,6 +259,7 @@ func _on_cockpit_target_cleared():
 		else:
 			target.material.next_pass = null
 	target = null
+	enemy_manager.enemy_targeted = null
 	ui.clear_selected_target()
 
 
@@ -270,10 +279,16 @@ func _on_refresh_targets_timer_timeout() -> void:
 	_set_target_candidates_shaders(true)
 	_choose_target_from_candidates()
 	
+	# FIXME Seems like our target candidates shader is broken now
+	# Clear targeted_shader on all enemies
+	for targetable in get_tree().get_nodes_in_group(TARGETABLE_GROUP):
+		if "clear_material" in targetable:
+			targetable.clear_material()
+		else:
+			targetable.material.next_pass = null
+	
 	if target:
 		ui.set_selected_target(target)
-		# FIXME Just saw a bug where this was being applied to more than one object, I think it happens if you're holding T and Q/E and then release T when the previous target is off-screen
-		# FIXME Every TIE is getting marked as the target
 		var shader_material = ShaderMaterial.new()
 		shader_material.shader = targeted_shader
 		
@@ -336,7 +351,8 @@ func _on_cockpit_direction_changed(direction_vector):
 func _on_settings_enemy_behavior_state_changed(state_name : String) -> void:
 	for node in get_tree().get_nodes_in_group(TARGETABLE_GROUP):
 		if node is TieFighter:
-			node.state = TieFighter.States.HOSTILE if state_name == "Hostile" else TieFighter.States.IDLE
+			node.state = GlobalEnums.BehaviorState.ATTACK_AND_CHASE if state_name == "Hostile" \
+				else GlobalEnums.BehaviorState.IDLE
 
 
 func _on_settings_debug_overlay_toggled(toggled_on : bool) -> void:

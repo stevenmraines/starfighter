@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://3il707nxxkg4" path="res://assets/models/levels/city_wall_collage.jpg" id="6_qom6q"]
 [ext_resource type="Texture2D" uid="uid://cybb0b0cftwuu" path="res://assets/models/levels/city_wall_collage_emission.jpg" id="7_yxl16"]
 [ext_resource type="PackedScene" uid="uid://bdliodclysjin" path="res://scenes/levels/nar_shaddaa_buildings.tscn" id="8_7lg35"]
+[ext_resource type="Script" uid="uid://b62s5bmh5yvvq" path="res://scripts/managers/EnemyManager.gd" id="8_qom6q"]
 [ext_resource type="PackedScene" uid="uid://dho4iglwoekcj" path="res://scenes/fighters/player_ship_wrapper.tscn" id="8_t3ahp"]
 [ext_resource type="PackedScene" uid="uid://dwj57ggi1ejp" path="res://scenes/levels/bridge.tscn" id="9_00fke"]
 [ext_resource type="PackedScene" uid="uid://bfq216xddmkoc" path="res://scenes/ui/ui.tscn" id="10_62lvq"]
@@ -99,6 +100,14 @@ process_physics_priority = 300
 script = ExtResource("3_p7rhx")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
+[node name="Managers" type="Node" parent="." unique_id=391712579]
+
+[node name="EnemyManager" type="Node" parent="Managers" unique_id=642467509 node_paths=PackedStringArray("player_ship_wrapper", "enemies")]
+script = ExtResource("8_qom6q")
+player_ship_wrapper = NodePath("../../Entities/Player")
+enemies = [NodePath("../../Entities/Virago")]
+metadata/_custom_type_script = "uid://b62s5bmh5yvvq"
+
 [node name="Entities" type="Node3D" parent="." unique_id=1084814071]
 
 [node name="Player" parent="Entities" unique_id=1341479339 instance=ExtResource("8_t3ahp")]
@@ -111,7 +120,7 @@ player_ship_wrapper = NodePath("../Player")
 base_laser_dmg = 7.0
 rear_targeting_aim_assist = 0.95
 rear_targeting_reaction_delay = 0.2
-speed = 0.016
+speed = 0.002
 speed_dist_modifier = 1000.0
 speed_dist_modifier_min_dist = 1500.0
 path_follow = NodePath("../../Path3D/PathFollow3D")
@@ -209,7 +218,6 @@ bus = &"Sound Effects"
 [connection signal="laser_fired" from="Entities/Player" to="." method="_on_cockpit_laser_fired"]
 [connection signal="laser_overheat_changed" from="Entities/Player" to="." method="_on_cockpit_laser_overheat_changed"]
 [connection signal="target_cleared" from="Entities/Player" to="." method="_on_cockpit_target_cleared"]
-[connection signal="targeting_button_pressed" from="Entities/Player" to="." method="_on_cockpit_targeting_button_pressed"]
 [connection signal="targeting_button_released" from="Entities/Player" to="." method="_on_cockpit_targeting_button_released"]
 [connection signal="throttle_changed" from="Entities/Player" to="." method="_update_ui_throttle"]
 [connection signal="damage_taken" from="Entities/Virago" to="." method="_on_virago_damage_taken"]

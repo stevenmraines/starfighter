@@ -4,7 +4,8 @@ class_name TieFighter
 signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, target_pos : Vector3, firer : Node3D)
 signal destroyed(fighter : Node3D)
 
-@export var state := States.HOSTILE
+@export var color : Color
+@export var state := GlobalEnums.BehaviorState.ATTACK_AND_CHASE
 @export var health := 100.0
 @export var speed := 500.0
 @export var collision_damage := 10.0
@@ -12,10 +13,10 @@ signal destroyed(fighter : Node3D)
 @export var max_wander_distance := 10000.0
 @export var laser_bolt_scene : PackedScene
 
-@onready var mesh := $Mesh
-@onready var cockpit_mesh := $Mesh/Cockpit
-@onready var left_wing_mesh := $Mesh/LeftWing
-@onready var right_wing_mesh := $Mesh/RightWing
+@onready var mesh := $TIE
+# TODO Figure these out again
+#@onready var left_wing_mesh := $Mesh/LeftWing
+#@onready var right_wing_mesh := $Mesh/RightWing
 @onready var cockpit_collision_shape := $CockpitCollisionShape
 @onready var left_wing_collision_shape := $LeftWingCollisionShape
 @onready var right_wing_collision_shape := $RightWingCollisionShape
@@ -29,6 +30,7 @@ signal destroyed(fighter : Node3D)
 @onready var laser_fire_rate_timer := $Timers/LaserFireRateTimer
 @onready var animation_player := $AnimationPlayer
 
+var cockpit_meshes : Array[MeshInstance3D]
 var player : Node3D
 var allies := []
 var laser_bolts := []
@@ -38,17 +40,19 @@ var target : Node3D
 var last_shape_hit : CollisionShape3D
 var in_death_spin := false
 
-enum States {
-	HOSTILE,
-	IDLE,
-}
-
 
 func _ready() -> void:
+	if color:
+		for mesh_instance in mesh.get_mesh_instances():
+			var mat = StandardMaterial3D.new()
+			mat.albedo_color = color
+			mesh_instance.set_surface_override_material(0, mat)
+	
 	laser_indices = {
 		0: left_laser_spawn_point,
 		1: right_laser_spawn_point,
 	}
+	
 	_spawn_in_laser_bolts()
 
 
@@ -63,7 +67,8 @@ func _physics_process(delta):
 	
 	velocity = -global_basis.z * delta * speed * (2.0 if in_death_spin else 1.0)
 	
-	if target and _can_fire_laser() and state == States.HOSTILE:
+	if target and _can_fire_laser() \
+			and state == GlobalEnums.BehaviorState.ATTACK_AND_CHASE:
 		# TODO What's with this??
 		var copy = self
 		copy.look_at(target.global_position)
@@ -96,16 +101,12 @@ func set_allies(a : Array) -> void:
 	allies = a
 
 
-func apply_material(mat : ShaderMaterial) -> void:
-	cockpit_mesh.get_surface_override_material(0).next_pass = mat
-	left_wing_mesh.get_surface_override_material(0).next_pass = mat
-	right_wing_mesh.get_surface_override_material(0).next_pass = mat
+func apply_material(mat : Material) -> void:
+	mesh.apply_material(mat)
 
 
 func clear_material() -> void:
-	cockpit_mesh.get_surface_override_material(0).next_pass = null
-	left_wing_mesh.get_surface_override_material(0).next_pass = null
-	right_wing_mesh.get_surface_override_material(0).next_pass = null
+	mesh.clear_material()
 
 
 func take_weapon_damage(weapon : Object, _collider : Object, shape : CollisionShape3D, _normal : Vector3, _collision_point : Vector3) -> void:
@@ -137,11 +138,11 @@ func _apply_damage_to_health(damage : float) -> void:
 				in_death_spin = true
 				
 				if left_wing_hit:
-					left_wing_mesh.visible = false
+					#left_wing_mesh.visible = false
 					left_wing_collision_shape.disabled = true
 					animation_player.play("death_spin_left")
 				elif right_wing_hit:
-					right_wing_mesh.visible = false
+					#right_wing_mesh.visible = false
 					right_wing_collision_shape.disabled = true
 					animation_player.play("death_spin_right")
 				
@@ -213,7 +214,7 @@ func _on_target_position_update_timer_timeout():
 	if health == 0:
 		return
 	
-	if target and state == States.HOSTILE:
+	if target and state == GlobalEnums.BehaviorState.ATTACK_AND_CHASE:
 		var duration = target_position_update_timer.wait_time * 0.8
 		tween_look_at_3d(self, target.global_position, duration)
 

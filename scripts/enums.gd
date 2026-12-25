@@ -17,3 +17,10 @@ static var ShipModelText := {
 	ShipModel.TIE_FIGHTER: "TIE Fighter",
 	ShipModel.VIRAGO: "The Virago",
 }
+
+enum BehaviorState {
+	IDLE,
+	CHASE,
+	ATTACK_AND_CHASE,
+	EVADE,
+}

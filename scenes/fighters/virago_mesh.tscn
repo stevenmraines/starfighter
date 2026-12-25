@@ -69,25 +69,73 @@ script = ExtResource("2_uod3n")
 close_wings_anim = ExtResource("3_m8h5y")
 open_wings_anim = ExtResource("4_puav2")
 
-[node name="Body" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(547819932) index="0" unique_id=2018880591]
+[node name="Body" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(1777958380) index="0" unique_id=1949868742]
 visible = false
 
-[node name="Body_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(547819932) index="1" unique_id=1844216201]
+[node name="Body_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(1777958380) index="1" unique_id=287713127]
 transform = Transform3D(100, 0, 0, 0, -1.6292068e-05, 100, 0, -100, -1.6292068e-05, 3.8952112, 0, 0)
 
-[node name="RightCannon_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="4" unique_id=1643998535]
+[node name="Body_001_Metal_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="0" unique_id=1557056679]
+unique_name_in_owner = true
+
+[node name="Body_001_PolishedMetalDark_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="1" unique_id=1994065774]
+unique_name_in_owner = true
+
+[node name="Body_001_DarkWindow_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="2" unique_id=727297995]
+unique_name_in_owner = true
+
+[node name="Body_001_RedEngineGlow_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="3" unique_id=1041799705]
+unique_name_in_owner = true
+
+[node name="RightCannon_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="4" unique_id=227234466]
 unique_name_in_owner = true
 transform = Transform3D(-1.0000001, -8.7422784e-08, 0, 8.7422784e-08, -1.0000001, 0, 0, 0, 1.0000001, -2.7639163, 1.9941018, 0.0555301)
 
-[node name="UpperWings_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="5" unique_id=1891247065]
+[node name="RightCannon_001_Metal_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/RightCannon_001" index="0" unique_id=1300529073]
+unique_name_in_owner = true
+
+[node name="UpperWings_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="5" unique_id=788113239]
 transform = Transform3D(1.0000001, 0, 0, 0, 0.5, -0.86602557, 0, 0.86602557, 0.5, 0, -2.8629577, 1.1806275)
 
-[node name="LowerWings_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="6" unique_id=1022123072]
+[node name="UpperWings_001_Metal_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/UpperWings_001" index="0" unique_id=116776622]
+unique_name_in_owner = true
+
+[node name="UpperWings_001_Dark_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/UpperWings_001" index="1" unique_id=2113748316]
+unique_name_in_owner = true
+
+[node name="LowerWings_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="6" unique_id=38451835]
 transform = Transform3D(1.0000001, 0, 0, 0, 0.5, 0.86602557, 0, -0.86602557, 0.5, 0, -2.8629575, -1.1806266)
 
-[node name="LeftCannon_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="9" unique_id=1236529089]
+[node name="LowerWings_001_Metal_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/LowerWings_001" index="0" unique_id=12019877]
+unique_name_in_owner = true
+
+[node name="LowerWings_001_Dark_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/LowerWings_001" index="1" unique_id=190607798]
+unique_name_in_owner = true
+
+[node name="Interior_001_PolishedMetalBlack_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/Interior_001" parent_id_path=PackedInt32Array(1492737756) index="0" unique_id=364489195]
+unique_name_in_owner = true
+
+[node name="Interior_001_BlankScreen_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/Interior_001" parent_id_path=PackedInt32Array(1492737756) index="1" unique_id=831616942]
+unique_name_in_owner = true
+
+[node name="Interior_001_Metal_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/Interior_001" parent_id_path=PackedInt32Array(1492737756) index="2" unique_id=71526615]
+unique_name_in_owner = true
+
+[node name="Interior_001_MetalDark_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/Interior_001" parent_id_path=PackedInt32Array(1492737756) index="3" unique_id=1861601114]
+unique_name_in_owner = true
+
+[node name="Interior_001_Rubber_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/Interior_001" parent_id_path=PackedInt32Array(1492737756) index="4" unique_id=2101720705]
+unique_name_in_owner = true
+
+[node name="Interior_001_Leather_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/Interior_001" parent_id_path=PackedInt32Array(1492737756) index="5" unique_id=893588868]
+unique_name_in_owner = true
+
+[node name="LeftCannon_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001" index="9" unique_id=2065396314]
 unique_name_in_owner = true
 transform = Transform3D(-1.0000001, 8.7422784e-08, 0, -8.7422784e-08, -1.0000001, 0, 0, 0, 1.0000001, 2.7639174, 1.9941024, 0.0555301)
+
+[node name="LeftCannon_001_Metal_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body_001/LeftCannon_001" index="0" unique_id=1251936330]
+unique_name_in_owner = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1301137553]
 libraries/ = SubResource("AnimationLibrary_ijwfr")

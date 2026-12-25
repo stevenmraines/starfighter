@@ -1,5 +1,12 @@
 [gd_scene format=3 uid="uid://f5qwfxxykwsw"]
 
 [ext_resource type="PackedScene" uid="uid://4cu4ccekxk25" path="res://assets/models/fighters/tie_fighter/tie_fighter_sketchfab_by_heataker.glb" id="1_igvqa"]
+[ext_resource type="Script" uid="uid://bsjc48t4fsflt" path="res://scripts/fighters/tie_fighter_mesh_high_poly.gd" id="2_yqio6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqio6"]
 
 [node name="TIE" unique_id=1061558353 instance=ExtResource("1_igvqa")]
+script = ExtResource("2_yqio6")
+
+[node name="Object_4" parent="Sketchfab_model/root/GLTF_SceneRootNode/Cockpit_0" parent_id_path=PackedInt32Array(141067521) index="0" unique_id=877187835]
+surface_material_override/0 = SubResource("StandardMaterial3D_yqio6")
