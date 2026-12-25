@@ -60,13 +60,16 @@ signal damage_taken(health : float, damage : float)
 @onready var pcam_fp_centrifugal_force_manager := $PCamManagers/PCamFPCentrifugalForceManager
 @onready var pcam_tpd_centrifugal_force_manager := $PCamManagers/PCamTPDCentrifugalForceManager
 @onready var pcam_tpc_centrifugal_force_manager := $PCamManagers/PCamTPCCentrifugalForceManager
+@onready var pcam_tpcin_centrifugal_force_manager := $PCamManagers/PCamTPCinCentrifugalForceManager
 @onready var pcam_fp_noise_manager := $PCamManagers/PCamFPNoiseManager
 @onready var pcam_tpd_noise_manager := $PCamManagers/PCamTPDNoiseManager
 @onready var pcam_tpc_noise_manager := $PCamManagers/PCamTPCNoiseManager
+@onready var pcam_tpcin_noise_manager := $PCamManagers/PCamTPCinNoiseManager
 @onready var pcam_parent := $PCamParent
 @onready var pcam := $PCamParent/PCam
 @onready var distant_third_person_pcam := $DistantThirdPersonPCamParent/DistantThirdPersonPCam
 @onready var close_third_person_pcam := $CloseThirdPersonPCamParent/CloseThirdPersonPCam
+@onready var cinematic_third_person_pcam := $CinematicThirdPersonPCamParent/CinematicThirdPersonPCam
 @onready var pcam_fp_follow_target_parent := $PCamFPFollowTargetParent
 @onready var pcam_fp_follow_target := $PCamFPFollowTargetParent/PCamFPFollowTarget
 @onready var laser_cross_point := $LaserCrossPoint
@@ -118,12 +121,15 @@ var faction : GlobalEnums.Faction
 const PCAM_INDEX := 0
 const CLOSE_THIRD_PERSON_PCAM_INDEX := 1
 const DISTANT_THIRD_PERSON_PCAM_INDEX := 2
+const CINEMATIC_THIRD_PERSON_PCAM_INDEX := 3
+const NUM_OF_PCAMS := 4
 
 
 func _ready() -> void:
 	fp_mesh.visible = true
 	tp_mesh.visible = false
 	_spawn_in_laser_bolts()
+	# TODO I guess we need to do this for every cam, for free look
 	pcam_parent_initial_orientation = pcam_parent.basis
 
 
@@ -247,10 +253,12 @@ func _physics_process(delta: float) -> void:
 	pcam_fp_centrifugal_force_manager.change_speed(throttle, max_throttle, delta)
 	pcam_tpd_centrifugal_force_manager.change_speed(throttle, max_throttle, delta)
 	pcam_tpc_centrifugal_force_manager.change_speed(throttle, max_throttle, delta)
+	pcam_tpcin_centrifugal_force_manager.change_speed(throttle, max_throttle, delta)
 	
 	pcam_fp_noise_manager.change_speed(throttle, is_boosted)
 	pcam_tpd_noise_manager.change_speed(throttle, is_boosted)
 	pcam_tpc_noise_manager.change_speed(throttle, is_boosted)
+	pcam_tpcin_noise_manager.change_speed(throttle, is_boosted)
 	
 	############################################################################
 	# HANDLE ROLL
@@ -264,6 +272,7 @@ func _physics_process(delta: float) -> void:
 	pcam_fp_centrifugal_force_manager.change_roll(roll_rotation, delta)
 	pcam_tpd_centrifugal_force_manager.change_roll(roll_rotation, delta)
 	pcam_tpc_centrifugal_force_manager.change_roll(roll_rotation, delta)
+	pcam_tpcin_centrifugal_force_manager.change_roll(roll_rotation, delta)
 	
 	# TODO Uncomment all of this when I get it working
 	#if roll_direction != 0:
@@ -326,6 +335,7 @@ func _physics_process(delta: float) -> void:
 	pcam_fp_centrifugal_force_manager.change_pitch(pitch_rotation, delta)
 	pcam_tpd_centrifugal_force_manager.change_pitch(pitch_rotation, delta)
 	pcam_tpc_centrifugal_force_manager.change_pitch(pitch_rotation, delta)
+	pcam_tpcin_centrifugal_force_manager.change_pitch(pitch_rotation, delta)
 	
 	# TODO Add yaw_decay_speed, or do this some other way
 	mouse_movement.x *= 1 / pitch_decay_speed
@@ -340,6 +350,7 @@ func _physics_process(delta: float) -> void:
 	pcam_fp_centrifugal_force_manager.change_yaw(yaw_rotation, delta)
 	pcam_tpd_centrifugal_force_manager.change_yaw(yaw_rotation, delta)
 	pcam_tpc_centrifugal_force_manager.change_yaw(yaw_rotation, delta)
+	pcam_tpcin_centrifugal_force_manager.change_yaw(yaw_rotation, delta)
 	
 	#var pitch_axis = global_basis.x
 	#var pitch_direction = -1 * mouse_movement.y if ! invert_y else mouse_movement.y
@@ -413,6 +424,7 @@ func _physics_process(delta: float) -> void:
 			pcam_fp_noise_manager.hit(adj_collision_dmg)
 			pcam_tpd_noise_manager.hit(adj_collision_dmg)
 			pcam_tpc_noise_manager.hit(adj_collision_dmg)
+			pcam_tpcin_noise_manager.hit(adj_collision_dmg)
 			var normal = collisions.get_normal(i)
 			var collision_rotation = deg_to_rad(90) * delta * collision_speed
 			velocity = velocity.bounce(normal)
@@ -422,7 +434,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _switch_camera() -> void:
-	current_pcam_index = 0 if current_pcam_index == 2 else current_pcam_index + 1
+	current_pcam_index = 0 if current_pcam_index == NUM_OF_PCAMS - 1 \
+		else current_pcam_index + 1
 	fp_mesh.visible = current_pcam_index == PCAM_INDEX
 	tp_mesh.visible = current_pcam_index != PCAM_INDEX
 	
@@ -431,22 +444,37 @@ func _switch_camera() -> void:
 	match current_pcam_index:
 		PCAM_INDEX:
 			pcam.priority = 1
+			# HACK Think of a smarter way to do this
 			if close_third_person_pcam.priority != 0:
 				close_third_person_pcam.priority = 0
 			if distant_third_person_pcam.priority != 0:
 				distant_third_person_pcam.priority = 0
+			if cinematic_third_person_pcam.priority != 0:
+				cinematic_third_person_pcam.priority = 0
 		CLOSE_THIRD_PERSON_PCAM_INDEX:
 			close_third_person_pcam.priority = 1
 			if pcam.priority != 0:
 				pcam.priority = 0
 			if distant_third_person_pcam.priority != 0:
 				distant_third_person_pcam.priority = 0
-		_:
+			if cinematic_third_person_pcam.priority != 0:
+				cinematic_third_person_pcam.priority = 0
+		DISTANT_THIRD_PERSON_PCAM_INDEX:
 			distant_third_person_pcam.priority = 1
 			if pcam.priority != 0:
 				pcam.priority = 0
 			if close_third_person_pcam.priority != 0:
 				close_third_person_pcam.priority = 0
+			if cinematic_third_person_pcam.priority != 0:
+				cinematic_third_person_pcam.priority = 0
+		_:
+			cinematic_third_person_pcam.priority = 1
+			if pcam.priority != 0:
+				pcam.priority = 0
+			if close_third_person_pcam.priority != 0:
+				close_third_person_pcam.priority = 0
+			if distant_third_person_pcam.priority != 0:
+				distant_third_person_pcam.priority = 0
 
 
 func _spawn_in_laser_bolts() -> void:
@@ -511,6 +539,7 @@ func take_weapon_damage(weapon : Object, _collider : Object, _shape : CollisionS
 	pcam_fp_noise_manager.hit(weapon.base_damage)
 	pcam_tpd_noise_manager.hit(weapon.base_damage)
 	pcam_tpc_noise_manager.hit(weapon.base_damage)
+	pcam_tpcin_noise_manager.hit(weapon.base_damage)
 
 
 func _is_free_look_active() -> bool:

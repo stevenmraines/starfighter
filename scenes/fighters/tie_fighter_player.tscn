@@ -44,6 +44,12 @@ script = ExtResource("8_7c1fq")
 [sub_resource type="Resource" id="Resource_1nced"]
 script = ExtResource("9_rms3g")
 
+[sub_resource type="Resource" id="Resource_m3hf3"]
+script = ExtResource("8_7c1fq")
+
+[sub_resource type="Resource" id="Resource_3ttjc"]
+script = ExtResource("9_rms3g")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ne7sd"]
 playback_mode = 1
 random_pitch = 2.0670643
@@ -121,6 +127,15 @@ pivot_roll_rot_deg = 10.0
 pivot_throttle_distance = 10.0
 metadata/_custom_type_script = "uid://cov7suk7mj3x3"
 
+[node name="PCamTPCinCentrifugalForceManager" type="Node" parent="PCamManagers" unique_id=2008528207 node_paths=PackedStringArray("player", "pivot", "follow_target")]
+script = ExtResource("6_m3hf3")
+player = NodePath("../..")
+pivot = NodePath("../../PCamTPCinFollowTargetParent")
+follow_target = NodePath("../../PCamTPCinFollowTargetParent/PCamTPCinFollowTarget")
+pivot_roll_rot_deg = 10.0
+pivot_throttle_distance = 5.0
+metadata/_custom_type_script = "uid://cov7suk7mj3x3"
+
 [node name="PCamFPNoiseManager" type="Node" parent="PCamManagers" unique_id=1846067175 node_paths=PackedStringArray("player", "pcam")]
 script = ExtResource("6_0ne10")
 player = NodePath("../..")
@@ -147,6 +162,17 @@ metadata/_custom_type_script = "uid://cijpmgtiuexxc"
 script = ExtResource("6_0ne10")
 player = NodePath("../..")
 pcam = NodePath("../../CloseThirdPersonPCamParent/CloseThirdPersonPCam")
+hit_noise_amp = 20.0
+hit_noise_freq = 3.0
+kill_noise_dist = 60.0
+kill_noise_amp = 10.0
+kill_noise_freq = 3.0
+metadata/_custom_type_script = "uid://cijpmgtiuexxc"
+
+[node name="PCamTPCinNoiseManager" type="Node" parent="PCamManagers" unique_id=400632287 node_paths=PackedStringArray("player", "pcam")]
+script = ExtResource("6_0ne10")
+player = NodePath("../..")
+pcam = NodePath("../../CinematicThirdPersonPCamParent/CinematicThirdPersonPCam")
 hit_noise_amp = 20.0
 hit_noise_freq = 3.0
 kill_noise_dist = 60.0
@@ -213,6 +239,24 @@ align_position_with_view = Callable()
 align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
+[node name="CinematicThirdPersonPCamParent" type="Node3D" parent="." unique_id=1882431338]
+
+[node name="CinematicThirdPersonPCam" type="Node3D" parent="CinematicThirdPersonPCamParent" unique_id=905402500 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
+transform = Transform3D(-0.96754664, -0.0074247997, 0.24187881, 4.6439613e-10, 0.99952066, 0.030585384, -0.24171683, 0.029720066, -0.968195, 4.9661875, 0.62797046, -19.878708)
+script = ExtResource("7_q5fwy")
+follow_mode = 2
+follow_target = NodePath("../../PCamTPCinFollowTargetParent/PCamTPCinFollowTarget")
+look_at_mode = 2
+look_at_target = NodePath("../..")
+tween_resource = SubResource("Resource_m3hf3")
+camera_3d_resource = SubResource("Resource_3ttjc")
+up_target = NodePath("../..")
+noise = ExtResource("11_m3hf3")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
 [node name="PCamFPFollowTargetParent" type="Node3D" parent="." unique_id=1038953343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -2)
 
@@ -227,6 +271,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 35)
 
 [node name="PCamTPCFollowTarget" type="Node3D" parent="PCamTPFollowTargetParent" unique_id=697367516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+
+[node name="PCamTPCinFollowTargetParent" type="Node3D" parent="." unique_id=2086219801]
+
+[node name="PCamTPCinFollowTarget" type="Node3D" parent="PCamTPCinFollowTargetParent" unique_id=1362421572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9661875, 0.62797046, -19.878708)
 
 [node name="PCamLookAtTarget" type="Node3D" parent="." unique_id=285079754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3800032, -2)
