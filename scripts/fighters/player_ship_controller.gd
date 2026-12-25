@@ -55,6 +55,7 @@ signal damage_taken(health : float, damage : float)
 @export var laser_fire_rate := 0.5
 @export var laser_overheat_amount := 4.0
 @export var laser_cooldown_rate := 2.0
+@export var laser_dmg := 5.0
 @export_range(1.0, 10000.0) var targeting_range := 1000.0
 
 @onready var pcam_fp_centrifugal_force_manager := $PCamManagers/PCamFPCentrifugalForceManager
@@ -484,10 +485,11 @@ func _spawn_in_laser_bolts() -> void:
 		# FIXME This is gonna be a problem now that we can play as a Tie fighter, depending on what it's used for
 		laser_bolt.is_player_bolt = faction == GlobalEnums.Faction.REBELS
 		laser_bolt.visible = false
+		laser_bolt.base_damage = laser_dmg
 		await laser_bolt.ready
 		# TODO Figure this out
 		laser_bolt.get_node("MeshInstance3D").mesh.radius = \
-			0.2 if faction == GlobalEnums.Faction.EMPIRE else 0.8
+			0.2 if faction != GlobalEnums.Faction.REBELS else 0.8
 
 
 func _can_fire_laser() -> bool:

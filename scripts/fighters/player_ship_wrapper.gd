@@ -12,6 +12,7 @@ signal damage_taken(health : float, damage : float)
 @export var chosen_model := GlobalEnums.ShipModel.X_WING
 @export var x_wing_scene : PackedScene
 @export var tie_fighter_scene : PackedScene
+@export var virago_scene : PackedScene
 
 var player_ship : PlayerShipController
 
@@ -22,8 +23,11 @@ func _ready() -> void:
 
 
 func _initialize_player_ship() -> void:
-	var chosen_ship_scene = x_wing_scene \
-		if chosen_model == GlobalEnums.ShipModel.X_WING else tie_fighter_scene
+	var chosen_ship_scene = x_wing_scene
+	if chosen_model == GlobalEnums.ShipModel.TIE_FIGHTER:
+		chosen_ship_scene = tie_fighter_scene
+	if chosen_model == GlobalEnums.ShipModel.VIRAGO:
+		chosen_ship_scene = virago_scene
 	player_ship = chosen_ship_scene.instantiate()
 	add_child(player_ship)
 

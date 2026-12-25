@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://d382717qlnunj" path="res://scripts/fighters/player_ship_wrapper.gd" id="1_6hgrg"]
 [ext_resource type="PackedScene" uid="uid://dbx3kkvpant0w" path="res://scenes/fighters/x_wing_player.tscn" id="2_6ynvn"]
 [ext_resource type="PackedScene" uid="uid://cycyfi2ctr66s" path="res://scenes/fighters/tie_fighter_player.tscn" id="3_o8nku"]
+[ext_resource type="PackedScene" uid="uid://bt3at6yj63gca" path="res://scenes/fighters/virago_player.tscn" id="4_cmh56"]
 
 [node name="PlayerShipWrapper" type="Node3D" unique_id=1341479339]
 script = ExtResource("1_6hgrg")
 x_wing_scene = ExtResource("2_6ynvn")
 tie_fighter_scene = ExtResource("3_o8nku")
+virago_scene = ExtResource("4_cmh56")
