@@ -48,12 +48,6 @@ signal damage_taken(health : float, damage : float)
 @export var ascend_descend_speed := 500.0
 @export var level_out_duration := 1.0
 @export var velocity_decay_speed := 50.0
-@export_subgroup("Follow Target Parent", "follow_target_parent_")
-@export var follow_target_parent_yaw_rot_deg := 15.0
-@export var follow_target_parent_pitch_rot_deg := 15.0
-@export var follow_target_parent_roll_rot_deg := 15.0
-@export var follow_target_parent_throttle_distance := 1.0
-@export var follow_target_parent_recenter_duration := 0.15
 
 @export_category("Weapons")
 @export_subgroup("Lasers", "laser_")
