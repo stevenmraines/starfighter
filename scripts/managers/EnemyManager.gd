@@ -5,9 +5,7 @@ class_name EnemyManager
 @export var enemies : Array[CharacterBody3D]
 
 var player : PlayerShipController
-var enemy_targeted : CharacterBody3D:
-	set(value):
-		enemy_targeted = value
+var enemy_targeted : CharacterBody3D
 var enemy_closest_to_reticle : CharacterBody3D
 
 

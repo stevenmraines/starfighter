@@ -31,9 +31,13 @@ signal return_button_up
 @onready var target_candidate_shader := load("res://shaders/spatial/target_candidate.gdshader")
 @onready var targeted_shader := load("res://shaders/spatial/targeted.gdshader")
 
-var player : PlayerShipController
+var target : Node3D:
+	set(value):
+		target = value
+		enemy_manager.enemy_targeted = target
+
 var targets := []
-var target : Node3D
+var player : PlayerShipController
 var throttle_boost_activation_percentage : float
 var mouse_movement := Vector2.ZERO
 var joypad_movement := Vector2.ZERO
@@ -215,7 +219,6 @@ func _choose_target_from_candidates() -> void:
 	
 	if candidate_with_best_dot:
 		target = candidate_with_best_dot
-		enemy_manager.enemy_targeted = target
 
 
 func _update_ui_throttle(percentage_of_max_throttle : float) -> void:
@@ -253,18 +256,14 @@ func _on_laser_bolt_hit(laser_bolt : LaserBolt, collider : Object, shape : Colli
 	collision_fx_emitter.queue_free()
 
 
-func _on_cockpit_target_selected(selected_target):
-	ui.set_selected_target(selected_target)
-
-
 func _on_cockpit_target_cleared():
 	if target:
 		if "clear_material" in target:
 			target.clear_material()
 		else:
 			target.material.next_pass = null
+	
 	target = null
-	enemy_manager.enemy_targeted = null
 	ui.clear_selected_target()
 
 
