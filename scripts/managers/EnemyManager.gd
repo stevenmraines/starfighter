@@ -8,8 +8,6 @@ var player : PlayerShipController
 var enemy_targeted : CharacterBody3D:
 	set(value):
 		enemy_targeted = value
-		# FIXME Can't seem to target the Virago
-		print(enemy_targeted.name if enemy_targeted else "N/A")
 var enemy_closest_to_reticle : CharacterBody3D
 
 

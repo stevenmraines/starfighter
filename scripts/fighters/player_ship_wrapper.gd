@@ -38,8 +38,5 @@ func _connect_signals() -> void:
 	player_ship.throttle_changed.connect(func (p): throttle_changed.emit(p))
 	player_ship.laser_overheat_changed.connect(func (p): laser_overheat_changed.emit(p))
 	player_ship.laser_fired.connect(func (l,o,t,f): laser_fired.emit(l,o,t,f))
-	# FIXME Put this back I guess
-	#player_ship.targeting_button_pressed.connect(func (): targeting_button_pressed.emit())
-	player_ship.targeting_button_released.connect(func (): targeting_button_released.emit())
 	player_ship.target_cleared.connect(func (): target_cleared.emit())
 	player_ship.damage_taken.connect(func (h,d): damage_taken.emit(h,d))

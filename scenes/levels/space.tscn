@@ -213,12 +213,15 @@ metadata/_custom_type_script = "uid://b62s5bmh5yvvq"
 
 [node name="TieFighterRed" parent="Entities" unique_id=1386573940 instance=ExtResource("7_q5onr")]
 transform = Transform3D(39.999996, 0, 0, 0, 40, 0, 0, 0, 39.999996, 1697, 1843, -2215)
+color = Color(1, 0, 0, 1)
 
 [node name="TieFighterGreen" parent="Entities" unique_id=1108574117 instance=ExtResource("7_q5onr")]
 transform = Transform3D(39.999992, 0, 0, 0, 40, 0, 0, 0, 39.999992, 47, 936, -3897)
+color = Color(0, 1, 0, 1)
 
 [node name="TieFighterBlue" parent="Entities" unique_id=626858525 instance=ExtResource("7_q5onr")]
 transform = Transform3D(40, 0, 0, 0, 40.000004, 0, 0, 0, 40, 5750, 355, 38)
+color = Color(0, 0, 1, 1)
 
 [node name="LaserBoltsContainer" type="Node3D" parent="." unique_id=1070767696]
 
@@ -448,7 +451,7 @@ material = SubResource("StandardMaterial3D_rup4s")
 [node name="Timers" type="Node" parent="." unique_id=1517076496]
 
 [node name="RefreshTargetsTimer" type="Timer" parent="Timers" unique_id=470512586]
-wait_time = 0.1
+wait_time = 0.2
 one_shot = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=386058876]

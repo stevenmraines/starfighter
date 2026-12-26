@@ -106,6 +106,10 @@ func _input(event):
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("Target Ahead"):
+		_on_cockpit_targeting_button_released()
+		get_viewport().set_input_as_handled()
+	
 	if event.is_action_released("Settings Menu"):
 		if ! ui.settings.visible:
 			process_mode = Node.PROCESS_MODE_DISABLED
@@ -120,8 +124,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
-	# FIXME Eh, put this back the way it was I guess
-	if Input.is_action_just_pressed("Target Ahead"):
+	if Input.is_action_pressed("Target Ahead"):
 		_on_cockpit_targeting_button_pressed()
 
 
@@ -149,10 +152,12 @@ func _refresh_targets() -> void:
 	for i in range(target_candidates.size()):
 		var candidate = target_candidates[i]
 		var behind = camera.is_position_behind(candidate.global_position)
-		var candidate_screen_space_position = camera.unproject_position(candidate.global_position)
+		var candidate_screen_space_position \
+			= camera.unproject_position(candidate.global_position)
 		var screen_point = Vector2(viewport_size.x / 2, viewport_size.y / 2)
 		var screen_center_position = camera.project_position(screen_point, 0)
-		var screen_to_candidate_distance = (candidate.global_position - screen_center_position).length()
+		var screen_to_candidate_distance = \
+			(candidate.global_position - screen_center_position).length()
 		var x_position = absf(candidate_screen_space_position.x)
 		var y_position = absf(candidate_screen_space_position.y)
 		
@@ -274,19 +279,23 @@ func _on_cockpit_targeting_button_released() -> void:
 
 
 func _on_refresh_targets_timer_timeout() -> void:
+	# Clear targeted shader from existing target
+	if target:
+		if "clear_material" in target:
+			target.clear_material()
+		else:
+			target.material.next_pass = null
+	
+	# Clear highlight on existing target candidates (except for the target)
 	_set_target_candidates_shaders(false)
+	# Refresh list of on-screen target candidates
 	_refresh_targets()
+	# Give them our candidate shader
 	_set_target_candidates_shaders(true)
+	# Pick a new target
 	_choose_target_from_candidates()
 	
-	# FIXME Seems like our target candidates shader is broken now
-	# Clear targeted_shader on all enemies
-	for targetable in get_tree().get_nodes_in_group(TARGETABLE_GROUP):
-		if "clear_material" in targetable:
-			targetable.clear_material()
-		else:
-			targetable.material.next_pass = null
-	
+	# Apply targeted shader to target
 	if target:
 		ui.set_selected_target(target)
 		var shader_material = ShaderMaterial.new()

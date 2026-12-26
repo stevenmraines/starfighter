@@ -111,7 +111,7 @@ metadata/_custom_type_script = "uid://b62s5bmh5yvvq"
 [node name="Entities" type="Node3D" parent="." unique_id=1084814071]
 
 [node name="Player" parent="Entities" unique_id=1341479339 instance=ExtResource("8_t3ahp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -362.7458, 3044.8955, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1288.7622, 2902.1282, -2974.0652)
 
 [node name="Virago" parent="Entities" unique_id=758697020 node_paths=PackedStringArray("player_ship_wrapper", "path_follow") instance=ExtResource("5_t3ahp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468.74933, 3129.474, -1363.1687)
@@ -120,7 +120,7 @@ player_ship_wrapper = NodePath("../Player")
 base_laser_dmg = 7.0
 rear_targeting_aim_assist = 0.95
 rear_targeting_reaction_delay = 0.2
-speed = 0.002
+speed = 0.016
 speed_dist_modifier = 1000.0
 speed_dist_modifier_min_dist = 1500.0
 path_follow = NodePath("../../Path3D/PathFollow3D")
@@ -182,7 +182,7 @@ collision_mask = 8
 [node name="Timers" type="Node" parent="." unique_id=155576095]
 
 [node name="RefreshTargetsTimer" type="Timer" parent="Timers" unique_id=907573327]
-wait_time = 0.1
+wait_time = 0.2
 one_shot = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=278032124]

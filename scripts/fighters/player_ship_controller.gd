@@ -5,7 +5,6 @@ signal direction_changed(direction_vector : Vector2)
 signal throttle_changed(percentage_of_max_throttle : float)
 signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
 signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, default_target : Vector3, firer : Node3D)
-signal targeting_button_released
 signal target_cleared
 #signal targets_cycled
 signal damage_taken(health : float, damage : float)
@@ -160,10 +159,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		tween.set_parallel()
 		tween.tween_property(self, "rotation:x", initial_pitch, level_out_duration)
 		tween.tween_property(self, "rotation:z", initial_roll, level_out_duration)
-		get_viewport().set_input_as_handled()
-	
-	if event.is_action_released("Target Ahead"):
-		targeting_button_released.emit()
 		get_viewport().set_input_as_handled()
 	
 	if event.is_action_released("Clear Target"):
