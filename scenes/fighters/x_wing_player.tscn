@@ -295,7 +295,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="CinematicThirdPersonPCamParent" type="Node3D" parent="." unique_id=1610329443]
 
 [node name="CinematicThirdPersonPCam" type="Node3D" parent="CinematicThirdPersonPCamParent" unique_id=805867930 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
-transform = Transform3D(-0.8834692, -0.002070042, 0.1936113, 1.05050135e-10, 0.9999387, 0.009667226, -0.18373999, 0.009953294, -0.930933, 4.9661875, 0.62797046, -25.878708)
+transform = Transform3D(-0.88231534, -0.002070042, 0.1936113, 1.0491293e-10, 0.9999387, 0.009667226, -0.18350002, 0.009953294, -0.930933, 4.9661875, 0.62797046, -25.878708)
 script = ExtResource("4_uqoiq")
 follow_mode = 2
 follow_target = NodePath("../../PCamTPCinFollowTargetParent/PCamTPCinFollowTarget")

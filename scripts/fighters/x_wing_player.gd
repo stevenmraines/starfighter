@@ -16,6 +16,7 @@ var is_rebel_ship := true
 var engine_light_max_energy : float
 
 
+# TODO Just making a note here to implement in the future: after looking at a clip from Force Awakens it looks like the X-Wing can shoot at least 13-14 bolts/second
 func _ready() -> void:
 	model = GlobalEnums.ShipModel.X_WING
 	faction = GlobalEnums.Faction.REBELS
