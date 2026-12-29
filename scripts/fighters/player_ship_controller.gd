@@ -97,7 +97,7 @@ var invert_y := false
 # Movement
 var mouse_movement := Vector2.ZERO
 var joypad_movement := Vector2.ZERO
-var throttle := 0.0
+var throttle := 0.0 : set = _on_throttle_set
 var initial_pitch := 0.0
 var initial_roll := 0.0
 var previous_roll_direction := 0.0
@@ -534,3 +534,7 @@ func take_weapon_damage(weapon : Object, _collider : Object, _shape : CollisionS
 
 func _is_free_look_active() -> bool:
 	return pcam.look_at_mode == PhantomCamera3D.LookAtMode.NONE
+
+
+func _on_throttle_set(value):
+	throttle = value

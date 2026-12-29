@@ -12,6 +12,7 @@ signal music_changed(title : String)
 @onready var master_volume_slider := %MasterVolumeSlider
 @onready var music_volume_slider := %MusicVolumeSlider
 @onready var sfx_volume_slider := %SFXVolumeSlider
+@onready var enemy_state_button := %EnemyStateButton
 @onready var debug_overlay_button := %DebugOverlayButton
 @onready var invert_x_button := %InvertXButton
 @onready var invert_y_button := %InvertYButton
@@ -40,6 +41,11 @@ func _ready() -> void:
 	sfx_volume_slider.value = AudioServer.get_bus_volume_linear(sfx_bus_index)
 	left_joypad_deadzone.set_deadzone(InputMap.action_get_deadzone("Throttle Up"))
 	right_joypad_deadzone.set_deadzone(InputMap.action_get_deadzone("Pitch Up"))
+	
+	enemy_state_button.add_item(GlobalEnums.BehaviorStateText[GlobalEnums.BehaviorState.IDLE])
+	enemy_state_button.add_item(GlobalEnums.BehaviorStateText[GlobalEnums.BehaviorState.CHASE])
+	enemy_state_button.add_item(GlobalEnums.BehaviorStateText[GlobalEnums.BehaviorState.EVADE])
+	enemy_state_button.selected = 1
 
 
 func _on_master_volume_slider_value_changed(value):
@@ -62,7 +68,11 @@ func _on_quit_button_button_up():
 
 
 func _on_option_button_item_selected(index):
-	var state_name = "Hostile" if index == 0 else "Idle"
+	var state_name = GlobalEnums.BehaviorStateText.IDLE
+	if index == GlobalEnums.BehaviorState.CHASE:
+		state_name = GlobalEnums.BehaviorStateText.CHASE
+	elif index == GlobalEnums.BehaviorState.EVADE:
+		state_name = GlobalEnums.BehaviorStateText.EVADE
 	enemy_behavior_state_changed.emit(state_name)
 
 

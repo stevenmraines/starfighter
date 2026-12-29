@@ -6,8 +6,14 @@ extends PlayerShipController
 @onready var laser_2 := $LaserSpawnPoints/Laser2
 @onready var laser_3 := $LaserSpawnPoints/Laser3
 @onready var laser_4 := $LaserSpawnPoints/Laser4
+@onready var engine_lights := $EngineLights
+@onready var engine_light_tl := $EngineLights/LightTL
+@onready var engine_light_tr := $EngineLights/LightTR
+@onready var engine_light_bl := $EngineLights/LightBL
+@onready var engine_light_br := $EngineLights/LightBR
 
 var is_rebel_ship := true
+var engine_light_max_energy : float
 
 
 func _ready() -> void:
@@ -24,4 +30,20 @@ func _ready() -> void:
 		3: laser_4,
 	}
 	
+	engine_light_max_energy = engine_light_tl.light_energy
+	
 	super()
+
+
+func _on_throttle_set(value):
+	super(value)
+	var ratio_of_max = throttle / max_throttle
+	engine_light_tl.light_energy = ratio_of_max * engine_light_max_energy
+	engine_light_tr.light_energy = ratio_of_max * engine_light_max_energy
+	engine_light_bl.light_energy = ratio_of_max * engine_light_max_energy
+	engine_light_br.light_energy = ratio_of_max * engine_light_max_energy
+
+
+func _switch_camera() -> void:
+	super()
+	engine_lights.visible = ! fp_mesh.visible

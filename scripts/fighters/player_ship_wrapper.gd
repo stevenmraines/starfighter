@@ -5,8 +5,6 @@ signal direction_changed(direction_vector : Vector2)
 signal throttle_changed(percentage_of_max_throttle : float)
 signal laser_overheat_changed(percentage_of_max_laser_overheat : float)
 signal laser_fired(laser_bolt : LaserBolt, origin : Node3D, default_target : Vector3, firer : Node3D)
-signal targeting_button_pressed
-signal targeting_button_released
 signal target_cleared
 signal damage_taken(health : float, damage : float)
 

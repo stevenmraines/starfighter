@@ -122,6 +122,16 @@ func update_enemy_direction_icons(enemies : Array[Node], camera : Camera3D) -> v
 		shader_material.shader = canvas_item_recolor_shader
 		icon.material = shader_material
 		shader_material.set_shader_parameter("color", enemy_icon_color)
+		
+		if get_tree().debug_collisions_hint:
+			var label = Label.new()
+			enemy_direction_icons.add_child(label)
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+			label.add_theme_font_size_override("font_size", 24)
+			label.text = GlobalEnums.BehaviorStateText[enemy.state]
+			await label.resized
+			label.position = icon_center + Vector2(-label.size.x / 2, -label.size.y - 4 - half_icon.y)
 
 
 func show_death_screen(show_screen := true) -> void:

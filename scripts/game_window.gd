@@ -46,6 +46,7 @@ func _on_level_restart_button_up() -> void:
 
 
 func _restart_level() -> void:
+	# TODO Look into get_tree().reload_current_scene()
 	level.queue_free()
 	var new_level = chosen_level_scene.instantiate()
 	new_level.restart_button_up.connect(_on_level_restart_button_up)

@@ -2,19 +2,13 @@
 
 [ext_resource type="Script" uid="uid://b6jyby71r10qn" path="res://scripts/weapons/laser_bolt.gd" id="1_nffx5"]
 [ext_resource type="PackedScene" uid="uid://dounen65h0ov5" path="res://scenes/effects/laser_explosion_fx.tscn" id="2_m5idu"]
+[ext_resource type="Material" uid="uid://dxd5qeekk0g2s" path="res://materials/green_laser_bolt.tres" id="3_rbas5"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_o41lq"]
 radius = 0.2
 height = 36.0
 radial_segments = 12
 rings = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nffx5"]
-transparency = 1
-albedo_color = Color(0.29411766, 1, 0, 1)
-emission_enabled = true
-emission = Color(0, 1, 0, 1)
-emission_energy_multiplier = 2.5
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_m5idu"]
 height = 72.0
@@ -28,7 +22,14 @@ collision_fx_scene = ExtResource("2_m5idu")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=241591244]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -18)
 mesh = SubResource("CapsuleMesh_o41lq")
-surface_material_override/0 = SubResource("StandardMaterial3D_nffx5")
+surface_material_override/0 = ExtResource("3_rbas5")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=808297300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+light_color = Color(0.2901961, 1, 0, 1)
+light_energy = 0.5
+omni_range = 88.433
+omni_attenuation = -0.205
 
 [node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=1367066381]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -18)

@@ -70,6 +70,7 @@ stream_0/stream = ExtResource("12_8q8ki")
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_7fprp")
+health = 1000.0
 collision_damage = 2.5
 max_throttle = 4500.0
 throttle_increment = 6500.0
@@ -104,18 +105,48 @@ light_energy = 0.2
 
 [node name="ThirdPersonMesh" parent="Meshes" unique_id=2033631315 instance=ExtResource("9_pfjuj")]
 transform = Transform3D(-2.4, 0, -3.6238995e-07, 0, 2.4, 0, 3.6238995e-07, 0, -2.4, 0, -1.8908525, 7.688541)
-visible = false
+
+[node name="EngineLights" type="Node3D" parent="." unique_id=1585948741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.098365)
+
+[node name="LightTL" type="OmniLight3D" parent="EngineLights" unique_id=2066361992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.96, 0.20633411)
+light_color = Color(1, 0.45851403, 0.54118675, 1)
+light_energy = 16.0
+omni_range = 1.963
+omni_attenuation = -8.955
+
+[node name="LightTR" type="OmniLight3D" parent="EngineLights" unique_id=35762267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.96, 0.20633411)
+light_color = Color(1, 0.45851403, 0.54118675, 1)
+light_energy = 16.0
+omni_range = 1.963
+omni_attenuation = -8.955
+
+[node name="LightBL" type="OmniLight3D" parent="EngineLights" unique_id=1821503454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -4.8, 0.20633411)
+light_color = Color(1, 0.45851403, 0.54118675, 1)
+light_energy = 16.0
+omni_range = 1.963
+omni_attenuation = -8.955
+
+[node name="LightBR" type="OmniLight3D" parent="EngineLights" unique_id=1393024725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -4.8, 0.20633411)
+light_color = Color(1, 0.45851403, 0.54118675, 1)
+light_energy = 16.0
+omni_range = 1.963
+omni_attenuation = -8.955
 
 [node name="LaserSpawnPoints" type="Node3D" parent="." unique_id=87850683]
 
-[node name="Laser1" type="Node3D" parent="LaserSpawnPoints" unique_id=660347305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.14633, 2.545313, -8.407257)
-
-[node name="Laser2" type="Node3D" parent="LaserSpawnPoints" unique_id=1252425772]
+[node name="Laser1" type="Node3D" parent="LaserSpawnPoints" unique_id=1252425772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.150693, 2.545313, -8.407257)
 
-[node name="Laser3" type="Node3D" parent="LaserSpawnPoints" unique_id=2025201883]
+[node name="Laser2" type="Node3D" parent="LaserSpawnPoints" unique_id=2025201883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.64633, -6.3132143, -8.407257)
+
+[node name="Laser3" type="Node3D" parent="LaserSpawnPoints" unique_id=660347305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.14633, 2.545313, -8.407257)
 
 [node name="Laser4" type="Node3D" parent="LaserSpawnPoints" unique_id=805971046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.650693, -6.3132143, -8.407257)
@@ -264,7 +295,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="CinematicThirdPersonPCamParent" type="Node3D" parent="." unique_id=1610329443]
 
 [node name="CinematicThirdPersonPCam" type="Node3D" parent="CinematicThirdPersonPCamParent" unique_id=805867930 node_paths=PackedStringArray("follow_target", "look_at_target", "up_target")]
-transform = Transform3D(-0.956379, -0.002070042, 0.2007284, 1.13719575e-10, 0.9999387, 0.010022592, -0.19890344, 0.009953294, -0.9651539, 4.9661875, 0.62797046, -25.878708)
+transform = Transform3D(-0.8834692, -0.002070042, 0.1936113, 1.05050135e-10, 0.9999387, 0.009667226, -0.18373999, 0.009953294, -0.930933, 4.9661875, 0.62797046, -25.878708)
 script = ExtResource("4_uqoiq")
 follow_mode = 2
 follow_target = NodePath("../../PCamTPCinFollowTargetParent/PCamTPCinFollowTarget")

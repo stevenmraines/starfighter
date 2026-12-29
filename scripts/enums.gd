@@ -21,6 +21,15 @@ static var ShipModelText := {
 enum BehaviorState {
 	IDLE,
 	CHASE,
-	ATTACK_AND_CHASE,
 	EVADE,
+	DYING,
+	DEAD,
+}
+
+static var BehaviorStateText := {
+	BehaviorState.IDLE: "Idle",
+	BehaviorState.CHASE: "Chase",
+	BehaviorState.EVADE: "Evade",
+	BehaviorState.DYING: "Dying",
+	BehaviorState.DEAD: "Dead",
 }

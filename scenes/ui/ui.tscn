@@ -182,7 +182,7 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
-theme_override_constants/margin_top = 25
+theme_override_constants/margin_top = 65
 
 [node name="TargetNameLabel" type="Label" parent="MarginContainer" unique_id=341210512]
 unique_name_in_owner = true

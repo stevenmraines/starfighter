@@ -15,7 +15,7 @@ signal return_button_up
 
 @onready var camera := $Camera3D
 @onready var terrain := $Terrain
-@onready var enemy_manager := $Managers/EnemyManager
+@onready var enemy_manager := $Managers/NPCManager
 @onready var entities := $Entities
 @onready var player_ship_wrapper := $Entities/Player
 @onready var laser_bolts_container := $LaserBoltsContainer
@@ -60,8 +60,6 @@ func _ready() -> void:
 	
 	_refresh_targets()
 	
-	var targetables = get_tree().get_nodes_in_group(TARGETABLE_GROUP)
-	
 	for node in $Entities.get_children():
 		if "laser_fired" in node and node != player_ship_wrapper:
 			node.laser_fired.connect(_on_enemy_laser_fired)
@@ -71,9 +69,6 @@ func _ready() -> void:
 		
 		if "set_player" in node:
 			node.set_player(player)
-		
-		if node is TieFighter:
-			node.set_allies(targetables.filter(func(t): return t != node and t != player))
 	
 	if ! terrain.visible:
 		for node in terrain.get_children():
@@ -359,13 +354,14 @@ func _on_cockpit_direction_changed(direction_vector):
 func _on_settings_enemy_behavior_state_changed(state_name : String) -> void:
 	for node in get_tree().get_nodes_in_group(TARGETABLE_GROUP):
 		if node is TieFighter:
-			node.state = GlobalEnums.BehaviorState.ATTACK_AND_CHASE if state_name == "Hostile" \
+			node.state = GlobalEnums.BehaviorState.CHASE \
+				if state_name == GlobalEnums.BehaviorStateText.CHASE \
 				else GlobalEnums.BehaviorState.IDLE
 
 
 func _on_settings_debug_overlay_toggled(toggled_on : bool) -> void:
 	debug_overlay.visible = toggled_on
-	player.x_wing_cockpit.visible = ! toggled_on
+	ui.debug_overlay_visible = toggled_on
 
 
 func _on_settings_inversion_toggled(x : bool, y : bool) -> void:

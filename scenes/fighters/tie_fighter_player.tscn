@@ -84,10 +84,41 @@ shape = SubResource("CapsuleShape3D_21buy")
 
 [node name="FirstPersonMesh" parent="Meshes" unique_id=222857795 instance=ExtResource("4_3ttjc")]
 transform = Transform3D(-1.5, 0, -2.2649371e-07, 0, 1.5, 0, 2.2649371e-07, 0, -1.5, 0, 0.22987202, 0.3319984)
+visible = false
 
 [node name="ThirdPersonMesh" parent="Meshes" unique_id=1061558353 instance=ExtResource("5_etfyb")]
 transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 0, -0.10429752, 0.57079816)
-visible = false
+
+[node name="EngineLights" type="Node3D" parent="." unique_id=1484720986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.066, 1.993)
+
+[node name="LightL1" type="OmniLight3D" parent="EngineLights" unique_id=330077309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.285, 0.96, 0.206)
+light_color = Color(1, 0.45851403, 0.54118675, 1)
+light_energy = 2.635
+omni_range = 0.238
+omni_attenuation = 2.941
+
+[node name="LightL2" type="OmniLight3D" parent="EngineLights" unique_id=1610401610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6133482, 0.96, 0.15699673)
+light_color = Color(1, 0.45851403, 0.54118675, 1)
+light_energy = 0.18
+omni_range = 0.708
+omni_attenuation = 3.338
+
+[node name="LightR1" type="OmniLight3D" parent="EngineLights" unique_id=1210041286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.285, 0.96, 0.206)
+light_color = Color(1, 0.45851403, 0.54118675, 1)
+light_energy = 2.635
+omni_range = 0.238
+omni_attenuation = 2.941
+
+[node name="LightR2" type="OmniLight3D" parent="EngineLights" unique_id=325294778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.613, 0.96, 0.157)
+light_color = Color(1, 0.45851403, 0.54118675, 1)
+light_energy = 0.18
+omni_range = 0.708
+omni_attenuation = 3.338
 
 [node name="LaserSpawnPoints" type="Node3D" parent="." unique_id=1084958989]
 

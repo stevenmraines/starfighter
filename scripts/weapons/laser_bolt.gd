@@ -6,18 +6,22 @@ signal hit(laser_bolt : LaserBolt, collider : Object, shape : CollisionShape3D, 
 @export var base_damage := 10.0
 @export var speed := 1000.0
 @export var collision_fx_scene : PackedScene
-@export var player_bolt_color := Color(1.0,0,0)
-@export var enemy_bolt_color := Color(0.29,1.0,0)
+@export var player_bolt_rad := 0.02
+@export var enemy_bolt_rad := 0.1
 
 @export var is_player_bolt := false:
 	set(value):
 		is_player_bolt = value
 		if mesh_instance:
-			mesh_instance.mesh.radius = 0.2 if is_player_bolt else 0.8
+			mesh_instance.mesh.radius \
+				= player_bolt_rad if is_player_bolt else enemy_bolt_rad
 
 @onready var mesh_instance := $MeshInstance3D
+@onready var light := $OmniLight3D
 @onready var shapecast := $ShapeCast3D
 @onready var ttl_timer := $TTLTimer
+@onready var green_laser_bolt_mat := load("res://materials/green_laser_bolt.tres")
+@onready var red_laser_bolt_mat := load("res://materials/red_laser_bolt.tres")
 
 var velocity := Vector3.ZERO
 var target_position : Vector3
@@ -26,12 +30,13 @@ var firer : Node3D
 
 
 func _ready() -> void:
-	var bolt_color = player_bolt_color if is_player_bolt else enemy_bolt_color
-	mesh_instance.get_surface_override_material(0).albedo_color = bolt_color
-	mesh_instance.get_surface_override_material(0).emission = bolt_color
+	var mat : StandardMaterial3D = red_laser_bolt_mat if is_player_bolt \
+		else green_laser_bolt_mat
+	mesh_instance.set_surface_override_material(0, mat)
+	light.light_color = mat.albedo_color
 	# Make the bolts a little thicker because they can look thinner than the
 	# player bolts since they're not being fired from right by the camera
-	mesh_instance.mesh.radius = 0.2 if is_player_bolt else 0.8
+	mesh_instance.mesh.radius = player_bolt_rad if is_player_bolt else enemy_bolt_rad
 
 
 func fire(o : Node3D, t : Vector3, f : Node3D) -> void:

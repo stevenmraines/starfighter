@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://cvgk1u77i7l1e"
 
 PhantomCameraManager="*uid://duq6jhf6unyis"
 Util="*uid://474gmy747rs"
+Draw3D="*uid://iatoa0qdqnlc"
 
 [display]
 

@@ -10,13 +10,13 @@
 [ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://assets/sound_effects/weapons/sci-fi_weapon_laser_small_03.wav" id="7_6c10l"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sqail"]
-radius = 1.187
+radius = 28.519049
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sqail"]
-size = Vector3(0.75, 5, 4.5)
+size = Vector3(20, 100, 90)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_py6ix"]
-size = Vector3(0.75, 5, 4.5)
+size = Vector3(20, 100, 90)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6c10l"]
 streams_count = 3
@@ -83,38 +83,39 @@ _data = {
 }
 
 [node name="TieFighter" type="CharacterBody3D" unique_id=1386573940 groups=["Targetable"]]
-transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 0, 0)
 collision_layer = 9
 collision_mask = 15
 script = ExtResource("1_py6ix")
-state = 0
-speed = 1250.0
-ally_min_distance = 500.0
+health = 70.0
+speed = 830.0
+target_fly_by_radius = 150.0
+target_reticle_threshold = 0.98
+target_begin_fly_by_dist = 2000.0
 max_wander_distance = 15000.0
 laser_bolt_scene = ExtResource("2_7s5ad")
 
 [node name="TIE" parent="." unique_id=1061558353 instance=ExtResource("4_4gysd")]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, 0, 0, 0)
+transform = Transform3D(-13, 0, 1.9629454e-06, 0, 13, 0, -1.9629454e-06, 0, -13, 0, 0, 0)
 
 [node name="CockpitCollisionShape" type="CollisionShape3D" parent="." unique_id=1528952726]
 shape = SubResource("SphereShape3D_sqail")
 
 [node name="LeftWingCollisionShape" type="CollisionShape3D" parent="." unique_id=1156515722]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, 0)
 shape = SubResource("BoxShape3D_sqail")
 
 [node name="RightWingCollisionShape" type="CollisionShape3D" parent="." unique_id=291917470]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, 0)
 shape = SubResource("BoxShape3D_py6ix")
 
 [node name="LeftLaserSpawnPoint" type="Node3D" parent="." unique_id=597062378]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, -0.6, -0.675)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -12.291, -16.854)
 
 [node name="RightLaserSpawnPoint" type="Node3D" parent="." unique_id=329752584]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18994294, -0.6, -0.675)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -12.291, -16.854)
 
 [node name="LaserDefaultTarget" type="Node3D" parent="." unique_id=903088714]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.875, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.291, -1600)
 
 [node name="SFXPlayers" type="Node3D" parent="." unique_id=960595412]
 
@@ -141,7 +142,12 @@ autostart = true
 wait_time = 0.8
 one_shot = true
 
+[node name="EvadeTimer" type="Timer" parent="Timers" unique_id=712456520]
+wait_time = 0.5
+autostart = true
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=109814496]
 libraries/ = SubResource("AnimationLibrary_a7384")
 
 [connection signal="timeout" from="Timers/TargetPositionUpdateTimer" to="." method="_on_target_position_update_timer_timeout"]
+[connection signal="timeout" from="Timers/EvadeTimer" to="." method="_on_evade_timer_timeout"]
