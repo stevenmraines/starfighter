@@ -50,6 +50,7 @@ signal damage_taken(health : float, damage : float)
 @export_category("Weapons")
 @export_subgroup("Lasers", "laser_")
 @export var laser_bolt_scene : PackedScene
+## Number of bolts that are fired per second
 @export var laser_fire_rate := 0.5
 @export var laser_overheat_amount := 4.0
 @export var laser_cooldown_rate := 2.0
@@ -130,6 +131,7 @@ func _ready() -> void:
 	_spawn_in_laser_bolts()
 	# TODO I guess we need to do this for every cam, for free look
 	pcam_parent_initial_orientation = pcam_parent.basis
+	laser_fire_rate_timer.wait_time = 1 / laser_fire_rate
 
 
 func _input(event : InputEvent) -> void:

@@ -10,6 +10,28 @@ height = 36.0
 radial_segments = 12
 rings = 2
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rbas5"]
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rbas5"]
+shading_mode = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o41bc"]
+material = SubResource("StandardMaterial3D_rbas5")
+top_radius = 0.4
+bottom_radius = 0.0
+height = 35.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rbas5"]
+material = ExtResource("3_rbas5")
+top_radius = 1.0
+bottom_radius = 0.2
+height = 36.0
+radial_segments = 8
+rings = 0
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_m5idu"]
 height = 72.0
 radius = 1.5
@@ -21,8 +43,18 @@ collision_fx_scene = ExtResource("2_m5idu")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=241591244]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -18)
+visible = false
 mesh = SubResource("CapsuleMesh_o41lq")
 surface_material_override/0 = ExtResource("3_rbas5")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=673087783]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -18.146126)
+amount = 1
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_rbas5")
+draw_passes = 2
+draw_pass_1 = SubResource("CylinderMesh_o41bc")
+draw_pass_2 = SubResource("CylinderMesh_rbas5")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=808297300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)

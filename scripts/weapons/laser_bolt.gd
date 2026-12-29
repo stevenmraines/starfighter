@@ -17,6 +17,7 @@ signal hit(laser_bolt : LaserBolt, collider : Object, shape : CollisionShape3D, 
 				= player_bolt_rad if is_player_bolt else enemy_bolt_rad
 
 @onready var mesh_instance := $MeshInstance3D
+@onready var particles := $GPUParticles3D
 @onready var light := $OmniLight3D
 @onready var shapecast := $ShapeCast3D
 @onready var ttl_timer := $TTLTimer
@@ -37,6 +38,9 @@ func _ready() -> void:
 	# Make the bolts a little thicker because they can look thinner than the
 	# player bolts since they're not being fired from right by the camera
 	mesh_instance.mesh.radius = player_bolt_rad if is_player_bolt else enemy_bolt_rad
+	# FIXME We're still getting lasers switching from red to green when the enemy fires
+	particles.draw_pass_2.material = mat
+	particles.lifetime = ttl_timer.wait_time
 
 
 func fire(o : Node3D, t : Vector3, f : Node3D) -> void:
