@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_8omac"]
 [ext_resource type="Curve" uid="uid://38kr7draswin" path="res://resources/player_throttle_curve.tres" id="2_n6fy5"]
 [ext_resource type="PackedScene" uid="uid://djoswh6cnnx75" path="res://scenes/fighters/virago_mesh.tscn" id="3_m5j23"]
-[ext_resource type="PackedScene" uid="uid://ci8hxxny2ykxo" path="res://scenes/fighters/virago_cockpit_mesh.tscn" id="4_8omac"]
+[ext_resource type="PackedScene" uid="uid://bqp70ver83p3k" path="res://scenes/fighters/virago_cockpit_mesh_with_textures.tscn" id="4_8omac"]
 [ext_resource type="Script" uid="uid://cov7suk7mj3x3" path="res://scripts/managers/PCamCentrifugalForceManager.gd" id="4_n6fy5"]
 [ext_resource type="Script" uid="uid://cijpmgtiuexxc" path="res://scripts/managers/PCamNoiseManager.gd" id="5_bqibm"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="6_78nlj"]
@@ -80,16 +80,17 @@ shape = SubResource("CapsuleShape3D_66fan")
 
 [node name="Meshes" type="Node3D" parent="." unique_id=251836069]
 
-[node name="FirstPersonMesh" parent="Meshes" unique_id=1525077837 instance=ExtResource("4_8omac")]
-transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.014, 0.292, 2.878)
+[node name="FirstPersonMesh" parent="Meshes" unique_id=52194436 instance=ExtResource("4_8omac")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.024356604, 0.29166317, 2.8778977)
 
 [node name="CockpitLight" type="OmniLight3D" parent="Meshes/FirstPersonMesh" unique_id=1899284394]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.016000498, 0.24824482, 3.2925107)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0019996837, 0.41314632, 3.1966925)
 light_energy = 0.4
-omni_range = 2.243
+omni_range = 14.084
 
 [node name="ThirdPersonMesh" parent="Meshes" unique_id=2081927536 instance=ExtResource("3_m5j23")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0.024356604, 0.29166317, 2.8778977)
+visible = false
 
 [node name="EngineLights" type="Node3D" parent="." unique_id=522265039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25831008, 6.9571505)

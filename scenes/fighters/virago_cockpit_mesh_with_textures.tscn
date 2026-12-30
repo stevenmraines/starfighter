@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bqp70ver83p3k"]
+
+[ext_resource type="PackedScene" uid="uid://bk4b7bsxnpy7i" path="res://assets/models/fighters/virago/virago_cockpit_with_textures.glb" id="1_hyen0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fc2c5"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.47843137)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.0
+
+[node name="virago_cockpit_with_textures" unique_id=52194436 instance=ExtResource("1_hyen0")]
+
+[node name="Body_DarkWindow_0" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body" parent_id_path=PackedInt32Array(792175361) index="0" unique_id=2138952399]
+surface_material_override/0 = SubResource("StandardMaterial3D_fc2c5")
+
+[node name="LowerWings" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body" parent_id_path=PackedInt32Array(792175361) index="6" unique_id=1557661899]
+visible = false
+
+[node name="UpperWings" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode/Body" parent_id_path=PackedInt32Array(792175361) index="9" unique_id=431603939]
+visible = false
+
+[node name="Body_001" parent="Sketchfab_model/b0974f3f17694701a859f782bfb9813c_fbx/RootNode" parent_id_path=PackedInt32Array(857008949) index="1" unique_id=1164185751]
+visible = false
