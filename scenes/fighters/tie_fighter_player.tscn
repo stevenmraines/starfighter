@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cycyfi2ctr66s"]
 
-[ext_resource type="Script" uid="uid://bawnvaf4qlxu7" path="res://scripts/fighters/tie_fighter_player.gd" id="1_jleqr"]
+[ext_resource type="Script" uid="uid://bawnvaf4qlxu7" path="res://scripts/fighters/tie_fighter/tie_fighter_player.gd" id="1_jleqr"]
 [ext_resource type="Curve" uid="uid://38kr7draswin" path="res://resources/player_throttle_curve.tres" id="2_o2esc"]
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_tjyvi"]
 [ext_resource type="PackedScene" uid="uid://bm8ww1x26xn3r" path="res://scenes/fighters/tie_fighter_cockpit_mesh.tscn" id="4_3ttjc"]

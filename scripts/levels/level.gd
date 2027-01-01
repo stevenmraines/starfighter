@@ -48,15 +48,18 @@ const TARGETABLE_GROUP = "Targetable"
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	ui.show_settings_menu(false)
 	player = player_ship_wrapper.player_ship
 	throttle_boost_activation_percentage = player.throttle_boost_activation_percentage
-	settings.enemy_behavior_state_changed.connect(_on_settings_enemy_behavior_state_changed)
+	# FIXME Clean up old enemy state stuff
+	#settings.enemy_behavior_state_changed.connect(_on_settings_enemy_behavior_state_changed)
 	settings.debug_overlay_toggled.connect(_on_settings_debug_overlay_toggled)
 	settings.inversion_toggled.connect(_on_settings_inversion_toggled)
 	settings.joypad_deadzones_changed.connect(_on_settings_joypad_deadzones_changed)
 	settings.get_node("%RestartButton").button_up.connect(_on_main_restart_button_up)
 	settings.get_node("%ReturnButton").button_up.connect(_on_main_return_button_up)
 	settings.music_changed.connect(_on_settings_music_changed)
+	settings.settings_close_requested.connect(_on_settings_close_requested)
 	
 	_refresh_targets()
 	
@@ -109,12 +112,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_cockpit_targeting_button_released()
 		get_viewport().set_input_as_handled()
 	
-	if event.is_action_released("Settings Menu"):
-		if ! ui.settings.visible:
-			process_mode = Node.PROCESS_MODE_DISABLED
-			ui.show_settings_menu(true)
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			get_viewport().set_input_as_handled()
+	if event.is_action_released("Settings Menu") and ! ui.settings.visible:
+		process_mode = Node.PROCESS_MODE_DISABLED
+		ui.show_settings_menu(true)
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_viewport().set_input_as_handled()
 	
 	if event.is_action_released("Mute"):
 		var bus_id = AudioServer.get_bus_index("Master")
@@ -341,22 +343,18 @@ func _on_main_return_button_up() -> void:
 	return_button_up.emit()
 
 
-func _on_main_settings_menu_hidden():
-	process_mode = Node.PROCESS_MODE_INHERIT
-	ui.show_settings_menu(false)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-
 func _on_cockpit_direction_changed(direction_vector):
 	ui.set_direction_indicator(direction_vector)
 
 
-func _on_settings_enemy_behavior_state_changed(state_name : String) -> void:
-	for node in get_tree().get_nodes_in_group(TARGETABLE_GROUP):
-		if node is TieFighter:
-			node.state = GlobalEnums.BehaviorState.CHASE \
-				if state_name == GlobalEnums.BehaviorStateText.CHASE \
-				else GlobalEnums.BehaviorState.IDLE
+func _on_settings_enemy_behavior_state_changed(_state_name : String) -> void:
+	pass
+	# FIXME Clean up old enemy state stuff
+	#for node in get_tree().get_nodes_in_group(TARGETABLE_GROUP):
+		#if node is TieFighter:
+			#node.state = GlobalEnums.BehaviorState.CHASE \
+				#if state_name == GlobalEnums.BehaviorStateText.CHASE \
+				#else GlobalEnums.BehaviorState.IDLE
 
 
 func _on_settings_debug_overlay_toggled(toggled_on : bool) -> void:
@@ -393,3 +391,9 @@ func _on_settings_music_changed(title : String) -> void:
 		battle_music_player.stream = top_gun_theme
 	
 	battle_music_player.play()
+
+
+func _on_settings_close_requested() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
+	ui.show_settings_menu(false)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cgksv6lni474f"]
 
 [ext_resource type="PackedScene" uid="uid://djoswh6cnnx75" path="res://scenes/fighters/virago_mesh.tscn" id="1_e76d8"]
-[ext_resource type="Script" uid="uid://3w6jrylsu0xm" path="res://scripts/fighters/virago_enemy.gd" id="1_liaiu"]
+[ext_resource type="Script" uid="uid://3w6jrylsu0xm" path="res://scripts/fighters/virago/virago_enemy.gd" id="1_liaiu"]
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_6kjpp"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="3_fws4p"]
 [ext_resource type="PackedScene" uid="uid://dounen65h0ov5" path="res://scenes/effects/laser_explosion_fx.tscn" id="3_l3pbk"]

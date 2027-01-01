@@ -1,10 +1,11 @@
 extends Control
 
-signal enemy_behavior_state_changed(state_name : String)
+#signal enemy_behavior_state_changed(state_name : String)
 signal debug_overlay_toggled(toggled_on : bool)
 signal inversion_toggled(x : bool, y : bool)
 signal joypad_deadzones_changed(left : float, right : bool)
 signal music_changed(title : String)
+signal settings_close_requested
 
 @export var songs : Dictionary[String, AudioStream]
 
@@ -42,10 +43,16 @@ func _ready() -> void:
 	left_joypad_deadzone.set_deadzone(InputMap.action_get_deadzone("Throttle Up"))
 	right_joypad_deadzone.set_deadzone(InputMap.action_get_deadzone("Pitch Up"))
 	
-	enemy_state_button.add_item(GlobalEnums.BehaviorStateText[GlobalEnums.BehaviorState.IDLE])
-	enemy_state_button.add_item(GlobalEnums.BehaviorStateText[GlobalEnums.BehaviorState.CHASE])
-	enemy_state_button.add_item(GlobalEnums.BehaviorStateText[GlobalEnums.BehaviorState.EVADE])
-	enemy_state_button.selected = 1
+	#enemy_state_button.add_item(GlobalEnums.BehaviorStateText[GlobalEnums.BehaviorState.IDLE])
+	#enemy_state_button.add_item(GlobalEnums.BehaviorStateText[GlobalEnums.BehaviorState.CHASE])
+	#enemy_state_button.add_item(GlobalEnums.BehaviorStateText[GlobalEnums.BehaviorState.EVADE])
+	#enemy_state_button.selected = 1
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("Settings Menu"):
+		settings_close_requested.emit()
+		get_viewport().set_input_as_handled()
 
 
 func _on_master_volume_slider_value_changed(value):
@@ -67,13 +74,15 @@ func _on_quit_button_button_up():
 	get_tree().quit()
 
 
-func _on_option_button_item_selected(index):
-	var state_name = GlobalEnums.BehaviorStateText.IDLE
-	if index == GlobalEnums.BehaviorState.CHASE:
-		state_name = GlobalEnums.BehaviorStateText.CHASE
-	elif index == GlobalEnums.BehaviorState.EVADE:
-		state_name = GlobalEnums.BehaviorStateText.EVADE
-	enemy_behavior_state_changed.emit(state_name)
+func _on_option_button_item_selected(_index):
+	pass
+	# FIXME Clean up old enemy state stuff
+	#var state_name = GlobalEnums.BehaviorStateText.IDLE
+	#if index == GlobalEnums.BehaviorState.CHASE:
+		#state_name = GlobalEnums.BehaviorStateText.CHASE
+	#elif index == GlobalEnums.BehaviorState.EVADE:
+		#state_name = GlobalEnums.BehaviorStateText.EVADE
+	#enemy_behavior_state_changed.emit(state_name)
 
 
 func _on_check_button_toggled(toggled_on: bool) -> void:

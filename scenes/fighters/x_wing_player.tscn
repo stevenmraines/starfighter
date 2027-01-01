@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dbx3kkvpant0w"]
 
-[ext_resource type="Script" uid="uid://p7j7vkjkhhbb" path="res://scripts/fighters/x_wing_player.gd" id="1_7fprp"]
+[ext_resource type="Script" uid="uid://p7j7vkjkhhbb" path="res://scripts/fighters/x_wing/x_wing_player.gd" id="1_7fprp"]
 [ext_resource type="Curve" uid="uid://38kr7draswin" path="res://resources/player_throttle_curve.tres" id="2_7fprp"]
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_8mh4x"]
 [ext_resource type="Script" uid="uid://cijpmgtiuexxc" path="res://scripts/managers/PCamNoiseManager.gd" id="3_ucfm8"]
@@ -250,9 +250,6 @@ tween_on_load = false
 camera_3d_resource = SubResource("Resource_02yy8")
 up_target = NodePath("../../PCamFPFollowTargetParent")
 noise = SubResource("Resource_declv")
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="DistantThirdPersonPCamParent" type="Node3D" parent="." unique_id=1426471808]
@@ -269,9 +266,6 @@ tween_on_load = false
 camera_3d_resource = SubResource("Resource_wc1vk")
 up_target = NodePath("../../PCamTPFollowTargetParent")
 noise = ExtResource("12_ucfm8")
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="CloseThirdPersonPCamParent" type="Node3D" parent="." unique_id=1464635982]
@@ -288,9 +282,6 @@ tween_on_load = false
 camera_3d_resource = SubResource("Resource_71pk7")
 up_target = NodePath("../../PCamTPFollowTargetParent")
 noise = ExtResource("12_ucfm8")
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="CinematicThirdPersonPCamParent" type="Node3D" parent="." unique_id=1610329443]
@@ -306,9 +297,6 @@ tween_resource = SubResource("Resource_ucfm8")
 camera_3d_resource = SubResource("Resource_uqoiq")
 up_target = NodePath("../..")
 noise = ExtResource("12_ucfm8")
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="PCamFPFollowTargetParent" type="Node3D" parent="." unique_id=2004826905]
