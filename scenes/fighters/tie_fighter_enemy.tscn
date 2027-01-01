@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dhu0l1qt37ndf"]
 
-[ext_resource type="Script" uid="uid://cqbnehpcvp7tu" path="res://scripts/fighters/tie_fighter_enemy.gd" id="1_py6ix"]
+[ext_resource type="Script" uid="uid://cqbnehpcvp7tu" path="res://scripts/fighters/tie_fighter/tie_fighter_enemy.gd" id="1_py6ix"]
 [ext_resource type="PackedScene" uid="uid://cbo3ag8yax0sg" path="res://scenes/weapons/laser_bolt.tscn" id="2_7s5ad"]
 [ext_resource type="AudioStream" uid="uid://bs03kg7olnu0r" path="res://assets/sound_effects/explosions_and_impacts/Dynamite Explosion 1.mp3" id="3_2otqw"]
 [ext_resource type="PackedScene" uid="uid://f5qwfxxykwsw" path="res://scenes/fighters/tie_fighter_mesh_high_poly.tscn" id="4_4gysd"]
@@ -8,6 +8,19 @@
 [ext_resource type="AudioStream" uid="uid://6gnhmdl1pijm" path="res://assets/sound_effects/explosions_and_impacts/EXPLOSION Bang Blast 03.wav" id="5_7s5ad"]
 [ext_resource type="PackedScene" uid="uid://dounen65h0ov5" path="res://scenes/effects/laser_explosion_fx.tscn" id="6_m7fab"]
 [ext_resource type="AudioStream" uid="uid://cwwovjoeeyhhu" path="res://assets/sound_effects/weapons/sci-fi_weapon_laser_small_03.wav" id="7_6c10l"]
+[ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="9_tajh8"]
+[ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="11_gg1ji"]
+[ext_resource type="Script" uid="uid://brav5d4q4g6ix" path="res://scripts/fighters/conditions/is_facing_target.gd" id="12_40cxn"]
+[ext_resource type="Script" uid="uid://5a4xkdfctwr4" path="res://scripts/fighters/conditions/has_health.gd" id="12_ko0ys"]
+[ext_resource type="Script" uid="uid://c7h7wdnb0srau" path="res://scripts/fighters/actions/fire_lasers.gd" id="13_eqhef"]
+[ext_resource type="Script" uid="uid://bkr7qj44253ue" path="res://addons/beehave/nodes/composites/simple_parallel.gd" id="13_gg1ji"]
+[ext_resource type="Script" uid="uid://crkjak4kyv56m" path="res://addons/beehave/nodes/decorators/inverter.gd" id="13_ko0ys"]
+[ext_resource type="Script" uid="uid://yo5yybn6akwu" path="res://scripts/fighters/actions/chase_target.gd" id="14_re6ii"]
+[ext_resource type="Script" uid="uid://3jtfa5r7siyl" path="res://scripts/fighters/conditions/is_within_target_fly_by_dist.gd" id="15_h1mnh"]
+[ext_resource type="Script" uid="uid://8hn4kne15ac5" path="res://addons/beehave/nodes/composites/selector.gd" id="15_q61m7"]
+[ext_resource type="Script" uid="uid://bpifu2ekbmtel" path="res://scripts/fighters/actions/face_target.gd" id="16_1gpfu"]
+[ext_resource type="Script" uid="uid://b7872b86oqxgy" path="res://scripts/fighters/actions/fly_by_target.gd" id="16_bifhs"]
+[ext_resource type="Script" uid="uid://cejgs5au8fos4" path="res://scripts/fighters/actions/face_target_fly_by_dest.gd" id="16_d0sbj"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sqail"]
 radius = 28.519049
@@ -88,8 +101,8 @@ collision_mask = 15
 script = ExtResource("1_py6ix")
 health = 70.0
 speed = 830.0
-target_fly_by_radius = 150.0
 target_reticle_threshold = 0.98
+target_fly_by_radius = 150.0
 target_begin_fly_by_dist = 2000.0
 max_wander_distance = 15000.0
 laser_bolt_scene = ExtResource("2_7s5ad")
@@ -132,22 +145,81 @@ bus = &"Sound Effects"
 
 [node name="ExplosionFXEmitter" parent="." unique_id=1808616371 instance=ExtResource("6_m7fab")]
 
-[node name="Timers" type="Node" parent="." unique_id=575007808]
+[node name="BeehaveTree" type="Node" parent="." unique_id=1873605801 node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("9_tajh8")
+blackboard = NodePath("@Node@48619")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
-[node name="TargetPositionUpdateTimer" type="Timer" parent="Timers" unique_id=211958591]
-wait_time = 0.5
-autostart = true
+[node name="SequenceComposite" type="Node" parent="BeehaveTree" unique_id=2065269219]
+script = ExtResource("11_gg1ji")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
 
-[node name="LaserFireRateTimer" type="Timer" parent="Timers" unique_id=1030982640]
-wait_time = 0.8
-one_shot = true
+[node name="HasHealth" type="Node" parent="BeehaveTree/SequenceComposite" unique_id=1279537876]
+script = ExtResource("12_ko0ys")
+metadata/_custom_type_script = "uid://5a4xkdfctwr4"
 
-[node name="EvadeTimer" type="Timer" parent="Timers" unique_id=712456520]
-wait_time = 0.5
-autostart = true
+[node name="SimpleParallelComposite" type="Node" parent="BeehaveTree/SequenceComposite" unique_id=1369529904]
+script = ExtResource("13_gg1ji")
+metadata/_custom_type_script = "uid://bkr7qj44253ue"
+
+[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite" unique_id=475737271]
+script = ExtResource("11_gg1ji")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="FaceTarget" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite" unique_id=345374000]
+script = ExtResource("16_1gpfu")
+metadata/_custom_type_script = "uid://bpifu2ekbmtel"
+
+[node name="SelectorComposite" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite" unique_id=1802062409]
+script = ExtResource("15_q61m7")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SelectorComposite" unique_id=2134805541]
+script = ExtResource("11_gg1ji")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="IsWithinTargetFlyByDist" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SelectorComposite/SequenceComposite" unique_id=611128024]
+script = ExtResource("15_h1mnh")
+metadata/_custom_type_script = "uid://3jtfa5r7siyl"
+
+[node name="FaceTargetFlyByDest" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SelectorComposite/SequenceComposite" unique_id=1599100454]
+script = ExtResource("16_d0sbj")
+metadata/_custom_type_script = "uid://cejgs5au8fos4"
+
+[node name="FlyByTarget" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SelectorComposite/SequenceComposite" unique_id=1602913083]
+script = ExtResource("16_bifhs")
+metadata/_custom_type_script = "uid://b7872b86oqxgy"
+
+[node name="SequenceComposite2" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SelectorComposite" unique_id=860659383]
+script = ExtResource("11_gg1ji")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="InverterDecorator" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SelectorComposite/SequenceComposite2" unique_id=1338172019]
+script = ExtResource("13_ko0ys")
+metadata/_custom_type_script = "uid://crkjak4kyv56m"
+
+[node name="IsWithinTargetFlyByDist" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SelectorComposite/SequenceComposite2/InverterDecorator" unique_id=816282497]
+script = ExtResource("15_h1mnh")
+metadata/_custom_type_script = "uid://3jtfa5r7siyl"
+
+[node name="ChaseTarget" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SelectorComposite/SequenceComposite2" unique_id=908764714]
+script = ExtResource("14_re6ii")
+metadata/_custom_type_script = "uid://yo5yybn6akwu"
+
+[node name="SequenceComposite2" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite" unique_id=507598030]
+script = ExtResource("11_gg1ji")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="IsFacingTarget" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite2" unique_id=951048520]
+script = ExtResource("12_40cxn")
+metadata/_custom_type_script = "uid://brav5d4q4g6ix"
+
+[node name="FireLasers" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite2" unique_id=495355446]
+script = ExtResource("13_eqhef")
+fire_rate_per_sec = 5
+burst_fire_delay_sec = 0.8
+metadata/_custom_type_script = "uid://c7h7wdnb0srau"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=109814496]
 libraries/ = SubResource("AnimationLibrary_a7384")
-
-[connection signal="timeout" from="Timers/TargetPositionUpdateTimer" to="." method="_on_target_position_update_timer_timeout"]
-[connection signal="timeout" from="Timers/EvadeTimer" to="." method="_on_evade_timer_timeout"]

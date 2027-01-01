@@ -123,15 +123,16 @@ func update_enemy_direction_icons(enemies : Array[Node], camera : Camera3D) -> v
 		icon.material = shader_material
 		shader_material.set_shader_parameter("color", enemy_icon_color)
 		
-		if get_tree().debug_collisions_hint:
-			var label = Label.new()
-			enemy_direction_icons.add_child(label)
-			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-			label.add_theme_font_size_override("font_size", 24)
-			label.text = GlobalEnums.BehaviorStateText[enemy.state]
-			await label.resized
-			label.position = icon_center + Vector2(-label.size.x / 2, -label.size.y - 4 - half_icon.y)
+		# FIXME Clean up old enemy state stuff
+		#if get_tree().debug_collisions_hint:
+			#var label = Label.new()
+			#enemy_direction_icons.add_child(label)
+			#label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			#label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+			#label.add_theme_font_size_override("font_size", 24)
+			#label.text = GlobalEnums.BehaviorStateText[enemy.state]
+			#await label.resized
+			#label.position = icon_center + Vector2(-label.size.x / 2, -label.size.y - 4 - half_icon.y)
 
 
 func show_death_screen(show_screen := true) -> void:
@@ -141,3 +142,6 @@ func show_death_screen(show_screen := true) -> void:
 func show_settings_menu(show_settings := true) -> void:
 	speed_boost_vfx.material.set_shader_parameter("animate", ! show_settings)
 	settings.visible = show_settings
+	# FIXME Use get_tree().paused
+	settings.process_mode = Node.PROCESS_MODE_INHERIT if show_settings \
+		else Node.PROCESS_MODE_DISABLED

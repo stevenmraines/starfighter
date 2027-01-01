@@ -17,19 +17,3 @@ static var ShipModelText := {
 	ShipModel.TIE_FIGHTER: "TIE Fighter",
 	ShipModel.VIRAGO: "The Virago",
 }
-
-enum BehaviorState {
-	IDLE,
-	CHASE,
-	EVADE,
-	DYING,
-	DEAD,
-}
-
-static var BehaviorStateText := {
-	BehaviorState.IDLE: "Idle",
-	BehaviorState.CHASE: "Chase",
-	BehaviorState.EVADE: "Evade",
-	BehaviorState.DYING: "Dying",
-	BehaviorState.DEAD: "Dead",
-}
